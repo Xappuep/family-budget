@@ -1,9 +1,9 @@
 # Android Roadmap — этапы 10.1 … 10.14
 
 **10.1 DONE** (03.12.2026).
-**10.2 IN PROGRESS** · **10.2.1 DONE** (03.12.2026) · **10.2.2–10.2.9 PLANNED** · **10.3–10.14 PLANNED**.
-**Этап 9 OPTIONAL**. PWA **0–8.2 DONE**.
-Архитектура утверждена **03.12.2026**. Матрица стека утверждена приёмкой **10.2.1** (`STAGE_10_2_1_PREFLIGHT.md` §4).
+**10.2 IN PROGRESS** · **10.2.1 DONE** (03.12.2026) · **10.2.2 DONE** (03.12.2026) · **10.2.3–10.2.9 PLANNED** · **10.3–10.14 PLANNED**.
+**Этап 9 OPTIONAL**. PWA **0–8.2 DONE**. **R11 CLOSED**.
+Архитектура утверждена **03.12.2026**. Матрица стека — **10.2.1**. Каркас — `STAGE_10_2_2_ANDROID_SCAFFOLD.md`.
 
 ### Scope первого полноценного APK (утверждено)
 
@@ -45,12 +45,15 @@
 | **Приёмка** | Владелец 03.12.2026 |
 | **Следующий** | 10.2.2 — только по отдельному заданию |
 
-#### 10.2.2 — Создание базового Android-проекта — PLANNED
+#### 10.2.2 — Создание базового Android-проекта — DONE (03.12.2026)
 
 | | |
 |--|--|
-| **Готовность** | `android/` + pins 10.2.1; классификация 14 Lint warnings + 1 hint; Lifecycle resolved; Debug/Release; install/run на Redmi |
-| **Приёмка** | Зелёное; PWA не затронута; **R11** до первого push с `android/` |
+| **Готовность** | `android/` + pins 10.2.1; Lint классифицирован; Lifecycle **2.9.4**; Debug/Release/R8/lint/tests OK; merged manifest; Auto Backup rules; OSS notices |
+| **Проверки владельца** | BlueStacks **PASS 14/14**; Redmi **PASS 10/10**; system bars OK; данные PWA OK после Pages deploy |
+| **Pages / R11** | Actions allowlist deploy SUCCESS ([run 47206049882](https://github.com/Xappuep/family-budget/actions/runs/47206049882)); R11 **CLOSED** |
+| **Отчёт** | `docs/android/STAGE_10_2_2_ANDROID_SCAFFOLD.md` |
+| **Приёмка** | Владелец 03.12.2026. Следующий: 10.2.3 только по отдельному заданию. R24 и др. открыты |
 
 #### 10.2.3 — Room, SQLCipher и Android Keystore — PLANNED
 
@@ -126,6 +129,7 @@
 | **Объём** | фильтры; создание/редактирование/удаление с confirm; financial reset; light/dark; one-hand |
 | **Зависимости** | 10.3 |
 | **Приёмка** | чеклист inventory §1–6 + print entry-point stub/report action |
+| **Замечания дизайна с 10.2.2 (перенесены, не делались в каркасе)** | Компактность информационных карточек; расположение кнопки добавления операции; индивидуальная цветовая гамма; компоновка главного экрана |
 
 ---
 

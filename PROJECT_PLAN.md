@@ -628,7 +628,7 @@ Voice habits: localStorage.
 | Подэтап | Название | Статус | Критерии готовности / приёмки |
 |---------|----------|--------|-------------------------------|
 | **10.2.1** | Подготовка среды и проверка совместимости | **DONE** (03.12.2026) | Приёмка владельцем. Утверждённая матрица + внешний stack-probe зафиксированы в `STAGE_10_2_1_PREFLIGHT.md`. Android-проект в репозитории не создавался |
-| **10.2.2** | Создание базового Android-проекта | PLANNED | Каталог `android/`; pins 10.2.1; Compose scaffold; Lint-классификация; Lifecycle resolved; Debug/Release; install на Redmi; **R11 до push**. Только по отдельному заданию |
+| **10.2.2** | Создание базового Android-проекта | **DONE** (03.12.2026) | Приёмка владельцем. BlueStacks 14/14; Redmi 10/10; unit 3/0; lint 0e/18w; R11 CLOSED (Actions Pages). См. `STAGE_10_2_2_ANDROID_SCAFFOLD.md` |
 | **10.2.3** | Room, SQLCipher и Android Keystore | PLANNED | Encrypted DB open; Keystore-wrapped DEK; fail-closed при ошибке расшифровки; backup exclusion; практические проверки R24 |
 | **10.2.4** | Структура финансовой базы | PLANNED | Room entities/DAO под schemaVersion 2; Long-копейки; без calc-порта |
 | **10.2.5** | Импорт JSON PWA 8.2 | PLANNED | Synth/test import; без ×100; без silent account fallback; content verification |
@@ -669,7 +669,7 @@ Voice habits: localStorage.
 | Room | 2.6.1 (+ `room.generateKotlin=true`) |
 | SQLCipher CE / AndroidX SQLite | 4.21.0 / 2.7.0 |
 | DataStore / Coroutines | 1.1.1 / 1.10.1 |
-| Lifecycle direct / resolved | 2.8.7 / 2.9.4 |
+| Lifecycle (каталог / resolved) | **2.9.4** / 2.9.4 (явное выравнивание в 10.2.2) |
 | Activity Compose | 1.9.3 |
 | minSdk / targetSdk / compileSdk | 26 / 35 / 36 |
 | Gradle JVM (успешный Release/R8) | `-Xmx4096m -XX:MaxMetaspaceSize=1024m` |
@@ -691,15 +691,18 @@ Voice habits: localStorage.
 * 10.13 Виджеты
 * 10.14 Приёмка и APK
 
-Итог статусов после приёмки 10.2.1:
+Итог статусов после приёмки 10.2.2:
 
 * Этапы 0–8.2 — DONE
 * Этап 9 — OPTIONAL
 * Этап 10.1 — DONE (03.12.2026)
 * Этап 10.2 — IN PROGRESS
 * Подэтап 10.2.1 — DONE (03.12.2026)
-* Подэтапы 10.2.2–10.2.9 — PLANNED
+* Подэтап 10.2.2 — DONE (03.12.2026)
+* Подэтапы 10.2.3–10.2.9 — PLANNED
 * Этапы 10.3–10.14 — PLANNED
+* R11 — CLOSED; R24/R5/R6/R27/R18/R12 — OPEN
+* Репозиторий публичный до 10.14 (решение владельца)
 
 ---
 
@@ -731,7 +734,7 @@ Voice habits: localStorage.
 5. Новые продуктовые сущности Android **без** ломки PWA financial schemaVersion 2.
 6. Исходники в `android/` того же репозитория; Pages — только PWA allowlist.
 
-Подэтап **10.2.1** принят 03.12.2026. Подэтап **10.2.2** — только по отдельному заданию владельца. Pre-flight: `docs/android/STAGE_10_2_1_PREFLIGHT.md`. R11 — до первого push с `android/`.
+Подэтап **10.2.1** принят 03.12.2026. Подэтап **10.2.2** принят 03.12.2026; отчёт: `docs/android/STAGE_10_2_2_ANDROID_SCAFFOLD.md`. R11 закрыт после успешного Actions Pages deploy. Следующий: **10.2.3** — только по отдельному заданию.
 
 ---
 
@@ -778,3 +781,4 @@ Voice habits: localStorage.
 | 2026-08-09 | Этап 8.2 | Offline signed user licenses + local License Manager; installation-bound FB2 FULL_APP; owner remains unbound | Физическая приёмка успешно завершена. `npm test` — 138/138 до приёмки. Этап 9 не выполнялся |
 | 2026-12-03 | Этап 10.1 | Аудит и проектирование native Android: docs/android/*; независимая проверка документации; устранение замечаний; утверждение архитектуры владельцем (SQLCipher CE + Keystore, signed owner grant, schema v2, полный scope APK) | Приёмка владельцем 03.12.2026 — DONE. `npm test` 138/138. Код PWA не менялся. Этап 9 OPTIONAL. Этап 10.2 не начинался |
 | 2026-12-03 | Этап 10.2.1 | Pre-flight: матрица AGP 8.10.1 / Gradle 8.11.1 / Kotlin 2.2.10 / SQLCipher CE 4.21.0 / Room 2.6.1+generateKotlin / compileSdk 36; внешний stack-probe (debug/release/R8/lint/tests); Pages allowlist→deploy-pages | Приёмка владельцем 03.12.2026 — DONE. `npm test` 138/138. Код PWA не менялся. R24/R11 и др. открыты. 10.2.2 не начат |
+| 2026-12-03 | Этап 10.2.2 | Базовый Android-проект `android/`: pins 10.2.1, Compose shell, DataStore темы, backup/dataExtraction, OSS notices; Pages allowlist; BlueStacks 14/14; Redmi 10/10 | DONE — приёмка владельцем. R11 CLOSED (Actions deploy 47206049882). Repo public до 10.14. R24 и др. открыты |

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Семейный бюджет</string>
+    <string name="nav_home">Главная</string>
+    <string name="nav_operations">Операции</string>
+    <string name="nav_add">Добавить</string>
+    <string name="nav_goals">Цели</string>
+    <string name="nav_more">Ещё</string>
+    <string name="scaffold_notice">Финансовый функционал ещё не реализован (этап 10.2.2 — каркас).</string>
+    <string name="home_balances">Остатки</string>
+    <string name="home_income">Доходы</string>
+    <string name="home_expense">Расходы</string>
+    <string name="home_accounts">Счета</string>
+    <string name="home_recent">Последние операции</string>
+    <string name="placeholder_dash">—</string>
+    <string name="add_sheet_title">Быстрое добавление</string>
+    <string name="add_sheet_body">Создание операций будет доступно на следующих этапах. Сейчас запись не создаётся.</string>
+    <string name="add_sheet_close">Закрыть</string>
+    <string name="more_settings">Настройки</string>
+    <string name="more_theme">Тема оформления</string>
+    <string name="theme_system">Системная</string>
+    <string name="theme_light">Светлая</string>
+    <string name="theme_dark">Тёмная</string>
+    <string name="more_licenses">Лицензии сторонних библиотек</string>
+    <string name="more_about">О приложении</string>
+    <string name="about_version">Техническая версия %1$s (%2$d). Не публичный релиз. PWA 8.2 сохраняется отдельно.</string>
+    <string name="stub_operations">Список операций появится после реализации финансовых экранов.</string>
+    <string name="stub_goals">Цели появятся на следующих этапах.</string>
+    <string name="back">Назад</string>
+</resources>

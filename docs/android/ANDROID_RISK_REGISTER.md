@@ -57,8 +57,9 @@
 
 ## R11. Pages отдаёт android/
 
-**Митигация:** allowlist-only PWA publish. Механизм: GitHub Actions → allowlist → `upload-pages-artifact` → `deploy-pages` (`STAGE_10_2_1_PREFLIGHT.md`). **Устранить до первого push с `android/`** (подэтап 10.2.2).
-**Статус:** **открыт** до практической проверки публикации.
+**Митигация:** allowlist-only PWA publish. GitHub Actions → allowlist → `upload-pages-artifact` → `deploy-pages`.
+**Закрытие:** 04.12.2026. Source = GitHub Actions (`build_type: workflow`). Успешный deploy: https://github.com/Xappuep/family-budget/actions/runs/47206049882 (commit `050c9e0`). PWA URL https://xappuep.github.io/family-budget/ доступен; `/android/` → 404; SW RELEASE `20260809-3`; владелец подтвердил сохранность финансовых данных. Репозиторий public до 10.14 по решению владельца.
+**Статус:** **CLOSED**.
 
 ## R12. MIUI notifications
 

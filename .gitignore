@@ -1,1 +1,25 @@
 .local-secrets/
+
+# Android (stage 10.2+)
+android/.gradle/
+android/**/build/
+android/local.properties
+android/**/*.apk
+android/**/*.aab
+android/**/*.jks
+android/**/*.keystore
+android/signing.properties
+android/keystore.properties
+android/.idea/
+android/*.iml
+android/captures/
+android/.cxx/
+android/.externalNativeBuild/
+
+# Local review packs / temp
+docs/android/stage-*-owner-review-pack.zip
+.pages-artifact/
+.pages-artifact-*.sha256.txt
+*.apk
+*.aab
+android/out-*.txt

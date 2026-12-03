@@ -1,0 +1,65 @@
+# Isolated PWA publish for GitHub Pages (R11).
+# Artifact is built ONLY from scripts/pages-allowlist.txt (never a full-repo copy).
+# Deployment becomes effective after the owner switches Pages source to GitHub Actions.
+#
+# Flow: allowlist → verify → upload-pages-artifact → deploy-pages
+name: Deploy PWA to GitHub Pages (allowlist)
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build allowlist artifact
+        run: node scripts/build-pages-artifact.mjs
+
+      - name: Verify artifact
+        run: node scripts/verify-pages-artifact.mjs .pages-artifact
+
+      - name: Fail if forbidden paths leaked into artifact
+        run: |
+          set -e
+          if [ -e .pages-artifact/android ]; then
+            echo "FAIL: android/ must not be published to Pages"
+            exit 1
+          fi
+          if [ -e .pages-artifact/.local-secrets ]; then
+            echo "FAIL: .local-secrets/ must not be published to Pages"
+            exit 1
+          fi
+          if find .pages-artifact \( -iname '*.apk' -o -iname '*.aab' -o -iname '*.jks' -o -iname '*.keystore' -o -iname '*.zip' -o -iname 'local.properties' -o -iname 'signing.properties' \) | grep -q .; then
+            echo "FAIL: forbidden binary/config files in Pages artifact"
+            exit 1
+          fi
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .pages-artifact
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,8 +1,10 @@
 # Android Architecture — Family Budget (проектирование 10.1)
 
-Статус этапа 10.1: **DONE** (приёмка владельцем **03.12.2026**).
-Android-проект создаётся начиная с этапа **10.2** (пока не начат).
+Статус этапа 10.1: **DONE** (03.12.2026).
+Этап **10.2** — IN PROGRESS; подэтап **10.2.1** — **DONE** (приёмка **03.12.2026**).
+Android-проект **ещё не** создан (10.2.2 — по отдельному заданию).
 Дата согласования архитектуры: **03.12.2026**.
+**Утверждённые pins** (`STAGE_10_2_1_PREFLIGHT.md` §4): JDK Temurin **17.0.20**; Gradle **8.11.1**; AGP **8.10.1**; Kotlin / Compose Compiler **2.2.10**; KSP **2.2.10-2.0.2**; Compose BOM **2025.10.01** (UI **1.9.4**, Material3 **1.4.0**); Room **2.6.1** + `room.generateKotlin=true`; SQLCipher CE **4.21.0**; AndroidX SQLite **2.7.0**; DataStore **1.1.1**; Coroutines **1.10.1**; Lifecycle direct **2.8.7** / resolved **2.9.4**; Activity Compose **1.9.3**; minSdk **26** / targetSdk **35** / compileSdk **36**.
 
 Целевое устройство приёмки: **Xiaomi Redmi Note 10 Pro, Android 13 (API 33)**.
 Дистрибуция: **прямое распространение APK** (local-first).
@@ -33,7 +35,7 @@ Android-проект создаётся начиная с этапа **10.2** (�
 | 18 | K1 + FB2 совместимость; Android Installation ID; installation-bound; re-issue PWA→Android | **Утверждено** |
 | 19 | Trial 7 суток; после trial — просмотр, экспорт, удаление | **Утверждено** |
 | 20 | Pages: публикация **только** PWA-артефактов по allowlist | **Утверждено** (внедрение — до первого push `android/`, не в 10.1) |
-| 21 | Pins версий зависимостей | Зафиксировать **в начале 10.2** после проверки совместимости |
+| 21 | Pins версий зависимостей | **Утверждено 10.2.1** (03.12.2026) — см. `STAGE_10_2_1_PREFLIGHT.md` §4 |
 
 ### 0.1. Согласованные исключения из архитектурных запретов (только Android)
 
@@ -72,8 +74,9 @@ Android-проект создаётся начиная с этапа **10.2** (�
 | Prefs | DataStore |
 | Speech | SpeechRecognizer (offline не обещать) |
 | Biometric | BiometricPrompt |
-| Min SDK | 26+ (покрывает Android 13 на целевом устройстве) |
+| Min / target / compile SDK | **26 / 35 / 36** (утверждено 10.2.1) |
 | applicationId | `com.xappuep.familybudget` |
+| Version pins | AGP **8.10.1**, Gradle **8.11.1**, Kotlin **2.2.10**, SQLCipher CE **4.21.0**, Room **2.6.1**+generateKotlin |
 
 ---
 

@@ -1,9 +1,9 @@
 # Android Roadmap — этапы 10.1 … 10.14
 
-**10.1 DONE** (приёмка владельцем **03.12.2026**). **10.2–10.14 PLANNED**.
+**10.1 DONE** (03.12.2026).
+**10.2 IN PROGRESS** · **10.2.1 DONE** (03.12.2026) · **10.2.2–10.2.9 PLANNED** · **10.3–10.14 PLANNED**.
 **Этап 9 OPTIONAL**. PWA **0–8.2 DONE**.
-Архитектура утверждена владельцем **03.12.2026** (см. `ANDROID_ARCHITECTURE.md` §0).
-Независимая проверка документации выполнена; замечания устранены. Регрессия PWA при планировании: **138 pass / 0 fail**.
+Архитектура утверждена **03.12.2026**. Матрица стека утверждена приёмкой **10.2.1** (`STAGE_10_2_1_PREFLIGHT.md` §4).
 
 ### Scope первого полноценного APK (утверждено)
 
@@ -23,20 +23,83 @@
 
 ---
 
-## 10.2 — Хранилище и миграция данных
+## 10.2 — Хранилище и миграция данных — IN PROGRESS
 
 | | |
 |--|--|
 | **Цель** | Каркас `android/`, Room+SQLCipher CE, **точный импорт** PWA JSON schemaVersion **2** |
-| **Объём** | pre-flight совместимости (SQLCipher/AGP/16KB pages/…); структура Room; атомарный import финансов + VoiceHabit; fail-closed; preview; content verification; Auto Backup exclusion с создания проекта |
 | **Зависимости** | Приёмка 10.1 |
 | **Не входит** | Порт финансового ядра; golden calc; UI продукта; пользовательский Replace реальных данных |
 | **Replace** | До 10.12 — **запрещён** на пользовательской БД; в 10.2 только synth/test DB |
-| **Автотесты** | atomic rollback; habits absent/empty/full/corrupt; ID uniqueness; no ×100; no account fallback; any bad row aborts all |
-| **Физические** | synth import на Redmi Note 10 Pro |
-| **Приёмка 10.2** | поштучное сравнение; stable order; import report |
+| **Приёмка 10.2** | после 10.2.9: поштучное сравнение; stable order; import report на Redmi |
 
-**Явно не требовать** в 10.2: calc parity — **10.3**.
+**Явно не требовать** в 10.2: calc parity — **10.3**. Объём **10.3–10.14** не меняется.
+
+### Подэтапы 10.2
+
+#### 10.2.1 — Подготовка среды и проверка совместимости — DONE (03.12.2026)
+
+| | |
+|--|--|
+| **Готовность** | Утверждённая матрица; внешний stack-probe (AAR/debug/release/R8/lint/tests) |
+| **Приёмка** | Владелец 03.12.2026 |
+| **Следующий** | 10.2.2 — только по отдельному заданию |
+
+#### 10.2.2 — Создание базового Android-проекта — PLANNED
+
+| | |
+|--|--|
+| **Готовность** | `android/` + pins 10.2.1; классификация 14 Lint warnings + 1 hint; Lifecycle resolved; Debug/Release; install/run на Redmi |
+| **Приёмка** | Зелёное; PWA не затронута; **R11** до первого push с `android/` |
+
+#### 10.2.3 — Room, SQLCipher и Android Keystore — PLANNED
+
+| | |
+|--|--|
+| **Готовность** | Encrypted DB create/write/read/reopen; wrong key fail; Keystore error без wipe; APK upgrade сохраняет данные; backup/dataExtraction rules; **все** native libs 16KB ELF; `zipalign -c -P 16`; runtime 16KB — когда доступно |
+| **Приёмка** | Практические испытания зафиксированы; **R24 не закрывать** без них |
+
+#### 10.2.4 — Структура финансовой базы — PLANNED
+
+| | |
+|--|--|
+| **Готовность** | Entities/DAO под schemaVersion 2; Long-копейки; связи без silent fallback |
+| **Приёмка** | Схема покрывает inventory финансов; без calc-порта |
+
+#### 10.2.5 — Импорт JSON PWA 8.2 — PLANNED
+
+| | |
+|--|--|
+| **Готовность** | Парсер schemaVersion 2; synth import; no ×100; ID uniqueness |
+| **Приёмка** | Content verification на synth fixtures |
+
+#### 10.2.6 — Перенос голосовых привычек — PLANNED
+
+| | |
+|--|--|
+| **Готовность** | Habits в encrypted DB; сценарии absent/empty/full/corrupt |
+| **Приёмка** | Атомарные правила миграции habits соблюдены |
+
+#### 10.2.7 — Мастер импорта и отчёт о переносе — PLANNED
+
+| | |
+|--|--|
+| **Готовность** | UX: file → validate → preview → confirm → report |
+| **Приёмка** | Нет автосохранения plaintext; отчёт полон |
+
+#### 10.2.8 — Целостность, атомарность, повторный импорт — PLANNED
+
+| | |
+|--|--|
+| **Готовность** | Автотесты: any bad row abort all; rollback; re-import |
+| **Приёмка** | Тесты зелёные на согласованных fixtures |
+
+#### 10.2.9 — Физическая проверка APK и приёмка — PLANNED
+
+| | |
+|--|--|
+| **Готовность** | Synth import на Redmi Note 10 Pro; smoke APK |
+| **Приёмка** | Владелец принимает этап 10.2 |
 
 ---
 
@@ -193,5 +256,5 @@
 
 ## Критический путь
 
-`10.1 DONE → 10.2 (pre-flight SQLCipher + …) → 10.3 → 10.4 → … → 10.14`
+`10.1 DONE → 10.2.1 (pre-flight) → 10.2.2…10.2.9 → 10.3 → … → 10.14`
 Параллелить 10.5+ после 10.4 можно по ресурсам; scope APK не сокращать молча.

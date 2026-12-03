@@ -617,7 +617,27 @@ Voice habits: localStorage.
 * регрессия PWA на момент планирования: **`npm test` — 138 pass / 0 fail**;
 * Android-проект в рамках 10.1 не создавался; код PWA / RELEASE / K1 не изменялись.
 
-Следующий этап: **10.2** «Хранилище и миграция данных» — PLANNED (не начат при закрытии 10.1).
+Следующий этап: **10.2** «Хранилище и миграция данных» — начат по разрешению владельца после приёмки 10.1.
+
+#### Этап 10.2. Хранилище и миграция данных — IN PROGRESS
+
+Цель: каркас `android/`, Room + SQLCipher CE + Keystore, точный атомарный импорт PWA JSON `schemaVersion` **2** (без порта calc-ядра — это 10.3).
+
+Подэтапы:
+
+| Подэтап | Название | Статус | Критерии готовности / приёмки |
+|---------|----------|--------|-------------------------------|
+| **10.2.1** | Подготовка среды и проверка совместимости | **DONE** (03.12.2026) | Приёмка владельцем. Утверждённая матрица + внешний stack-probe зафиксированы в `STAGE_10_2_1_PREFLIGHT.md`. Android-проект в репозитории не создавался |
+| **10.2.2** | Создание базового Android-проекта | PLANNED | Каталог `android/`; pins 10.2.1; Compose scaffold; Lint-классификация; Lifecycle resolved; Debug/Release; install на Redmi; **R11 до push**. Только по отдельному заданию |
+| **10.2.3** | Room, SQLCipher и Android Keystore | PLANNED | Encrypted DB open; Keystore-wrapped DEK; fail-closed при ошибке расшифровки; backup exclusion; практические проверки R24 |
+| **10.2.4** | Структура финансовой базы | PLANNED | Room entities/DAO под schemaVersion 2; Long-копейки; без calc-порта |
+| **10.2.5** | Импорт JSON PWA 8.2 | PLANNED | Synth/test import; без ×100; без silent account fallback; content verification |
+| **10.2.6** | Перенос голосовых привычек | PLANNED | Habits в той же encrypted DB; absent/empty/full/corrupt → атомарные правила |
+| **10.2.7** | Мастер импорта и отчёт о переносе | PLANNED | Preview → confirm → report; без автосохранения plaintext JSON |
+| **10.2.8** | Целостность, атомарность, повторный импорт | PLANNED | Любая bad row abort all; rollback; re-import tests |
+| **10.2.9** | Физическая проверка APK и приёмка | PLANNED | Synth import на Redmi Note 10 Pro; приёмка 10.2 владельцем |
+
+Ограничения 10.2: Replace пользовательской БД запрещён до 10.12; только synth/test DB; calc golden — 10.3; этап 9 не начинать.
 
 #### Утверждённая архитектура Android (03.12.2026)
 
@@ -634,13 +654,30 @@ Voice habits: localStorage.
 * PWA 8.2 сохранить; полный согласованный scope первого APK; этап 9 OPTIONAL;
 * signed owner grant; K1+FB2; Android Installation ID; installation-bound; re-issue; trial 7d;
 * Pages: allowlist только PWA-артефактов (внедрение до первого push `android/`, не в 10.1);
-* pins зависимостей — в начале 10.2 после pre-flight совместимости (в т.ч. 16 KB pages).
+* pins зависимостей — **утверждены приёмкой 10.2.1** (см. `STAGE_10_2_1_PREFLIGHT.md` §4): AGP 8.10.1, Gradle 8.11.1, Kotlin 2.2.10, SQLCipher CE 4.21.0, Room 2.6.1 + `room.generateKotlin=true`, compileSdk 36 / targetSdk 35 / minSdk 26.
 
-#### Этапы 10.2–10.14 — PLANNED
+#### Утверждённая матрица 10.2.1 (03.12.2026)
 
-См. `docs/android/ANDROID_ROADMAP.md`:
+| Компонент | Версия |
+|-----------|--------|
+| JDK Temurin | 17.0.20 |
+| Gradle Wrapper | 8.11.1 |
+| AGP | 8.10.1 |
+| Kotlin / Compose Compiler | 2.2.10 |
+| KSP | 2.2.10-2.0.2 |
+| Compose BOM / UI / Material3 | 2025.10.01 / 1.9.4 / 1.4.0 |
+| Room | 2.6.1 (+ `room.generateKotlin=true`) |
+| SQLCipher CE / AndroidX SQLite | 4.21.0 / 2.7.0 |
+| DataStore / Coroutines | 1.1.1 / 1.10.1 |
+| Lifecycle direct / resolved | 2.8.7 / 2.9.4 |
+| Activity Compose | 1.9.3 |
+| minSdk / targetSdk / compileSdk | 26 / 35 / 36 |
+| Gradle JVM (успешный Release/R8) | `-Xmx4096m -XX:MaxMetaspaceSize=1024m` |
 
-* 10.2 Хранилище и миграция (SQLCipher pre-flight; без calc-ядра; Replace user DB запрещён до 10.12)
+#### Этапы 10.3–10.14 — PLANNED
+
+Объём этапов **10.3–10.14** не изменяется. См. `docs/android/ANDROID_ROADMAP.md`:
+
 * 10.3 Финансовое ядро (golden JS↔Kotlin)
 * 10.4 Основной интерфейс
 * 10.5 Голосовой ввод
@@ -654,12 +691,15 @@ Voice habits: localStorage.
 * 10.13 Виджеты
 * 10.14 Приёмка и APK
 
-Итог статусов после приёмки 10.1:
+Итог статусов после приёмки 10.2.1:
 
 * Этапы 0–8.2 — DONE
 * Этап 9 — OPTIONAL
 * Этап 10.1 — DONE (03.12.2026)
-* Этапы 10.2–10.14 — PLANNED
+* Этап 10.2 — IN PROGRESS
+* Подэтап 10.2.1 — DONE (03.12.2026)
+* Подэтапы 10.2.2–10.2.9 — PLANNED
+* Этапы 10.3–10.14 — PLANNED
 
 ---
 
@@ -691,7 +731,7 @@ Voice habits: localStorage.
 5. Новые продуктовые сущности Android **без** ломки PWA financial schemaVersion 2.
 6. Исходники в `android/` того же репозитория; Pages — только PWA allowlist.
 
-Этап 10.2 начинается только по отдельному заданию владельца после закрытия 10.1.
+Подэтап **10.2.1** принят 03.12.2026. Подэтап **10.2.2** — только по отдельному заданию владельца. Pre-flight: `docs/android/STAGE_10_2_1_PREFLIGHT.md`. R11 — до первого push с `android/`.
 
 ---
 
@@ -737,3 +777,4 @@ Voice habits: localStorage.
 | 2026-08-09 | Этап 8.1 | Trial / access control / promo / legal: write guards, More+desktop access UI, export warning, reset preserves license | Пользовательская проверка на Android успешно завершена. `npm test` — 95/95. Этап 9 не выполнялся |
 | 2026-08-09 | Этап 8.2 | Offline signed user licenses + local License Manager; installation-bound FB2 FULL_APP; owner remains unbound | Физическая приёмка успешно завершена. `npm test` — 138/138 до приёмки. Этап 9 не выполнялся |
 | 2026-12-03 | Этап 10.1 | Аудит и проектирование native Android: docs/android/*; независимая проверка документации; устранение замечаний; утверждение архитектуры владельцем (SQLCipher CE + Keystore, signed owner grant, schema v2, полный scope APK) | Приёмка владельцем 03.12.2026 — DONE. `npm test` 138/138. Код PWA не менялся. Этап 9 OPTIONAL. Этап 10.2 не начинался |
+| 2026-12-03 | Этап 10.2.1 | Pre-flight: матрица AGP 8.10.1 / Gradle 8.11.1 / Kotlin 2.2.10 / SQLCipher CE 4.21.0 / Room 2.6.1+generateKotlin / compileSdk 36; внешний stack-probe (debug/release/R8/lint/tests); Pages allowlist→deploy-pages | Приёмка владельцем 03.12.2026 — DONE. `npm test` 138/138. Код PWA не менялся. R24/R11 и др. открыты. 10.2.2 не начат |

@@ -57,8 +57,8 @@
 
 ## R11. Pages отдаёт android/
 
-**Митигация:** **утверждён** allowlist-only PWA publish; внедрить до первого push `android/`; не менять в 10.1.
-**Статус:** принцип утверждён; внедрение pending.
+**Митигация:** allowlist-only PWA publish. Механизм: GitHub Actions → allowlist → `upload-pages-artifact` → `deploy-pages` (`STAGE_10_2_1_PREFLIGHT.md`). **Устранить до первого push с `android/`** (подэтап 10.2.2).
+**Статус:** **открыт** до практической проверки публикации.
 
 ## R12. MIUI notifications
 
@@ -122,8 +122,8 @@
 
 ## R24. SQLCipher CE / 16KB pages / license / version pins
 
-**Митигация:** pre-flight в начале 10.2 до создания проекта; pins после проверки.
-**Статус:** **технический риск 10.2** (утверждена технология, не pins).
+**Митигация:** утверждённый стек 10.2.1 (SQLCipher CE **4.21.0**, sqlite **2.7.0**, Room **2.6.1**+generateKotlin, AGP **8.10.1**, compileSdk **36**) — сборка probe OK. Runtime SQLCipher / Keystore / 16 KB pages — **10.2.2–10.2.3**; на устройстве **не** подтверждено.
+**Статус:** **открыт**.
 
 ## R25. Scope cut
 

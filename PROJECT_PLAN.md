@@ -592,6 +592,75 @@ Voice habits: localStorage.
 
 До отдельного решения проект остаётся local-first.
 
+### Этап 10. Нативное Android-приложение
+
+Владелец проекта согласовал развитие «Семейный бюджет» как самостоятельного нативного Android-приложения (APK), parallel к сохранённой PWA 8.2.
+
+Документы проектирования:
+
+* `docs/android/ANDROID_ARCHITECTURE.md`
+* `docs/android/PWA_FEATURE_INVENTORY.md`
+* `docs/android/DATA_MIGRATION_PLAN.md`
+* `docs/android/ANDROID_ROADMAP.md`
+* `docs/android/ANDROID_RISK_REGISTER.md`
+
+#### Этап 10.1. Аудит и проектирование Android — DONE
+
+Дата приёмки владельцем: **03.12.2026**.
+
+Цель: полная инвентаризация PWA 8.2, архитектура Kotlin/Compose/Room, план миграции JSON, лицензирование FB2 на Android, риски, roadmap 10.2–10.14.
+
+Выполнено:
+
+* независимая проверка документации (owner-review-pack) и устранение замечаний;
+* утверждение архитектурных решений владельцем 03.12.2026 (SQLCipher CE + Keystore, signed owner grant, schemaVersion 2 only, полный scope первого APK и др.);
+* регрессия PWA на момент планирования: **`npm test` — 138 pass / 0 fail**;
+* Android-проект в рамках 10.1 не создавался; код PWA / RELEASE / K1 не изменялись.
+
+Следующий этап: **10.2** «Хранилище и миграция данных» — PLANNED (не начат при закрытии 10.1).
+
+#### Утверждённая архитектура Android (03.12.2026)
+
+Полный перечень: `docs/android/ANDROID_ARCHITECTURE.md` §0.
+
+Кратко:
+
+* репозиторий `Xappuep/family-budget`, каталог `android/`;
+* Kotlin + Jetpack Compose + Material 3; UI/Domain/Data; DataStore;
+* Room + **SQLCipher Community Edition**; ключ рабочей БД через **Android Keystore**;
+* `applicationId` `com.xappuep.familybudget`; приёмка Redmi Note 10 Pro / Android 13;
+* деньги: `Long` копейки; import только PWA **schemaVersion 2** (v1 не в первом APK);
+* APK sideload; local-first; без backend/регистрации/платных API/телеметрии;
+* PWA 8.2 сохранить; полный согласованный scope первого APK; этап 9 OPTIONAL;
+* signed owner grant; K1+FB2; Android Installation ID; installation-bound; re-issue; trial 7d;
+* Pages: allowlist только PWA-артефактов (внедрение до первого push `android/`, не в 10.1);
+* pins зависимостей — в начале 10.2 после pre-flight совместимости (в т.ч. 16 KB pages).
+
+#### Этапы 10.2–10.14 — PLANNED
+
+См. `docs/android/ANDROID_ROADMAP.md`:
+
+* 10.2 Хранилище и миграция (SQLCipher pre-flight; без calc-ядра; Replace user DB запрещён до 10.12)
+* 10.3 Финансовое ядро (golden JS↔Kotlin)
+* 10.4 Основной интерфейс
+* 10.5 Голосовой ввод
+* 10.6 Лицензирование
+* 10.7 Расширенная аналитика (+ отчёт/PDF/печать)
+* 10.8 Категории и шаблоны
+* 10.9 Планирование бюджета
+* 10.10 Регулярные операции
+* 10.11 Прогноз и сверка
+* 10.12 Защита и backup (форматы A/B; user Replace)
+* 10.13 Виджеты
+* 10.14 Приёмка и APK
+
+Итог статусов после приёмки 10.1:
+
+* Этапы 0–8.2 — DONE
+* Этап 9 — OPTIONAL
+* Этап 10.1 — DONE (03.12.2026)
+* Этапы 10.2–10.14 — PLANNED
+
 ---
 
 ## Архитектурные запреты
@@ -610,6 +679,19 @@ Voice habits: localStorage.
 * переходить на React/Vue/Angular;
 * переходить на React Native/Expo;
 * менять архитектуру проекта только ради моды или «современности».
+
+### Согласованные исключения только для каталога `android/` (03.12.2026)
+
+Глобальные запреты для **действующей PWA** сохраняются. Для native Android согласовано:
+
+1. Kotlin + Jetpack Compose + Material 3 (не React Native / Expo).
+2. Room + SQLCipher Community Edition (+ Keystore для ключа рабочей БД).
+3. Android permissions (микрофон, уведомления, биометрия) с объяснением и opt-in.
+4. Отдельный APK signing keystore ≠ K1.
+5. Новые продуктовые сущности Android **без** ломки PWA financial schemaVersion 2.
+6. Исходники в `android/` того же репозитория; Pages — только PWA allowlist.
+
+Этап 10.2 начинается только по отдельному заданию владельца после закрытия 10.1.
 
 ---
 
@@ -654,3 +736,4 @@ Voice habits: localStorage.
 | 2026-08-08 | Этап 8 | IndexedDB primary persistence + auto migration from legacy localStorage; race fix pending save vs reset | Пользовательская проверка на Android успешно завершена. `npm test` — 73/73. Этап 9 не выполнялся |
 | 2026-08-09 | Этап 8.1 | Trial / access control / promo / legal: write guards, More+desktop access UI, export warning, reset preserves license | Пользовательская проверка на Android успешно завершена. `npm test` — 95/95. Этап 9 не выполнялся |
 | 2026-08-09 | Этап 8.2 | Offline signed user licenses + local License Manager; installation-bound FB2 FULL_APP; owner remains unbound | Физическая приёмка успешно завершена. `npm test` — 138/138 до приёмки. Этап 9 не выполнялся |
+| 2026-12-03 | Этап 10.1 | Аудит и проектирование native Android: docs/android/*; независимая проверка документации; устранение замечаний; утверждение архитектуры владельцем (SQLCipher CE + Keystore, signed owner grant, schema v2, полный scope APK) | Приёмка владельцем 03.12.2026 — DONE. `npm test` 138/138. Код PWA не менялся. Этап 9 OPTIONAL. Этап 10.2 не начинался |

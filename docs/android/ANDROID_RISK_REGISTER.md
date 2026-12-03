@@ -1,0 +1,141 @@
+# Android Risk Register — этап 10.1
+
+Дата согласования архитектуры: **03.12.2026**.
+Секреты не включаются.
+
+---
+
+## R1. Потеря данных при миграции
+
+**Митигация:** JSON only; atomic fail-closed; scenarios A/B/C; PWA retained.
+**Статус:** план обновлён.
+
+## R2. Смешение test / cutover; ops после export
+
+**Митигация:** A/B/C; final export only at C.
+**Статус:** ок.
+
+## R3. ×100 / угадывание единиц
+
+**Митигация:** только schemaVersion 2 в первом APK; v1 out of scope.
+**Статус:** утверждено.
+
+## R4. JS↔Kotlin calc drift
+
+**Митигация:** golden 10.3; same asOf date.
+**Статус:** 10.2/10.3 split.
+
+## R5. ECDSA P1363 vs DER
+
+**Митигация:** crypto vectors; 10.6.
+**Статус:** открыт технически.
+
+## R6. Owner hash forge
+
+**Митигация:** **утверждено** signed owner grant на Android; PWA 8.2 не менять сейчас.
+**Статус:** утверждено 03.12.2026.
+
+## R7. Installation wipe / re-issue
+
+**Митигация:** re-issue FB2.
+**Статус:** известно.
+
+## R8. K1 / keystore leak
+
+**Митигация:** no private in APK; keystores вне git.
+**Статус:** политика.
+
+## R9. Auto Backup
+
+**Митигация:** exclude с создания проекта.
+**Статус:** утверждено.
+
+## R10. Keystore-only backup brick
+
+**Митигация:** passphrase/recovery для переносимой копии A.
+**Статус:** 10.12 + SQLCipher pre-flight.
+
+## R11. Pages отдаёт android/
+
+**Митигация:** **утверждён** allowlist-only PWA publish; внедрить до первого push `android/`; не менять в 10.1.
+**Статус:** принцип утверждён; внедрение pending.
+
+## R12. MIUI notifications
+
+**Митигация:** physical tests.
+**Статус:** открыт.
+
+## R13. Speech offline
+
+**Митигация:** не обещать.
+**Статус:** ок.
+
+## R14. Soft DRM
+
+**Митигация:** Legal.
+**Статус:** ок.
+
+## R15. Destructive migration / auto-wipe encrypted DB
+
+**Митигация:** forbid wipe on decrypt failure; show recovery path.
+**Статус:** утверждено в ARCHITECTURE §4.1.
+
+## R16. applicationId drift
+
+**Митигация:** `com.xappuep.familybudget` утверждён.
+**Статус:** утверждено.
+
+## R17. Dual maintenance / limited reverse export
+
+**Митигация:** форматы A/B; явные ограничения; no sync.
+**Статус:** DATA_MIGRATION_PLAN §6.4–6.5.
+
+## R18. Legal APK
+
+**Митигация:** draft к 10.14.
+**Статус:** открыт.
+
+## R19. Category merge
+
+**Митигация:** confirm; 10.8.
+**Статус:** roadmap.
+
+## R20. Recurring double-post
+
+**Митигация:** dedup; 10.10.
+**Статус:** roadmap.
+
+## R21. Потеря voice habits
+
+**Митигация:** atomic; corrupt→abort all; absent+Replace→явное предупреждение.
+**Статус:** уточнено.
+
+## R22. Silent account fallback
+
+**Митигация:** unknown FK → abort **всего** импорта.
+**Статус:** уточнено.
+
+## R23. Plaintext import copies
+
+**Митигация:** не автосохранять; synth до hardening.
+**Статус:** ок.
+
+## R24. SQLCipher CE / 16KB pages / license / version pins
+
+**Митигация:** pre-flight в начале 10.2 до создания проекта; pins после проверки.
+**Статус:** **технический риск 10.2** (утверждена технология, не pins).
+
+## R25. Scope cut
+
+**Митигация:** запрещён без решения владельца.
+**Статус:** утверждено.
+
+## R26. Replace без backup
+
+**Митигация:** user Replace запрещён до 10.12 protected backup; 10.2 только synth.
+**Статус:** противоречие устранено.
+
+## R27. Корректировки сверки в аварийном экспорте B
+
+**Митигация:** не маскировать под ordinary I/E; warn + keep copy A.
+**Статус:** правило на 10.11/10.12.

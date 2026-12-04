@@ -80,6 +80,41 @@ class FinanceRepository(
             goals = goals.count(),
             contributions = contributions.count(),
         )
+
+    suspend fun getAllAccounts() = accounts.getAll()
+
+    suspend fun getAllTransfers() = transfers.getAll()
+
+    suspend fun getAllTransactions() = transactions.getAll()
+
+    suspend fun getAllGoals() = goals.getAll()
+
+    suspend fun getAllContributions() = contributions.getAll()
+
+    /**
+     * Atomic replace of finance tables for **isolated synthetic** import tests only.
+     * User Replace of non-empty production DB is forbidden until 10.12.
+     */
+    suspend fun replaceAllFinance(
+        accountsIn: List<AccountEntity>,
+        transfersIn: List<TransferEntity>,
+        transactionsIn: List<TransactionEntity>,
+        goalsIn: List<GoalEntity>,
+        contributionsIn: List<ContributionEntity>,
+    ) {
+        db.withTransaction {
+            contributions.deleteAll()
+            transfers.deleteAll()
+            transactions.deleteAll()
+            goals.deleteAll()
+            accounts.deleteAll()
+            accountsIn.forEach { accounts.insert(it) }
+            goalsIn.forEach { insertGoal(it) }
+            transactionsIn.forEach { insertTransaction(it) }
+            transfersIn.forEach { insertTransfer(it) }
+            contributionsIn.forEach { insertContribution(it) }
+        }
+    }
 }
 
 data class FinanceCounts(

@@ -113,8 +113,8 @@
 
 ## R22. Silent account fallback
 
-**Митигация:** unknown FK → abort **всего** импорта.
-**Статус:** уточнено.
+**Митигация:** unknown FK → abort **всего** импорта (`PwaFinanceValidator`, без fallback на основной счёт).
+**Статус:** подтверждено приёмкой 10.2.5 (synth + Redmi self-check). Пользовательский мастер/Replace — 10.2.7 / 10.12.
 
 ## R23. Plaintext import copies
 

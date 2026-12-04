@@ -1,7 +1,7 @@
 ﻿# Android Roadmap — этапы 10.1 … 10.14
 
 **10.1 DONE** (03.12.2026).
-**10.2 IN PROGRESS** · **10.2.1 DONE** · **10.2.2 DONE** · **10.2.3 DONE** · **10.2.4 DONE** (04.12.2026) · **10.2.5–10.2.9 PLANNED** · **10.3–10.14 PLANNED**.
+**10.2 IN PROGRESS** · **10.2.1–10.2.5 DONE** · **10.2.6–10.2.9 PLANNED** · **10.3–10.14 PLANNED**.
 **Этап 9 OPTIONAL**. PWA **0–8.2 DONE**. **R11 CLOSED**. **R24 OPEN**.
 Архитектура утверждена **03.12.2026**. Матрица стека — **10.2.1**. Каркас — `STAGE_10_2_2_ANDROID_SCAFFOLD.md`.
 
@@ -71,12 +71,13 @@
 | **Отчёт** | `docs/android/STAGE_10_2_4_FINANCIAL_SCHEMA.md` |
 | **Приёмка** | Владелец 04.12.2026. **R24 OPEN**. SafeInteger + global ID — на **10.2.5**. Следующий: 10.2.5 по разрешению |
 
-#### 10.2.5 — Импорт JSON PWA 8.2 — PLANNED
+#### 10.2.5 — Импорт JSON PWA 8.2 — DONE (04.12.2026)
 
 | | |
 |--|--|
-| **Готовность** | Парсер schemaVersion 2; synth import; no ×100; ID uniqueness |
-| **Приёмка** | Content verification на synth fixtures |
+| **Готовность** | schemaVersion 2; Long/SafeInteger; global ID; sourceIndex; FK reject; unit 23/23; Redmi 0.1.5(6) 5/0/1; controls PASS; npm 138; Pages 36 |
+| **Отчёт** | `docs/android/STAGE_10_2_5_PWA_JSON_IMPORT.md` |
+| **Приёмка** | Владелец 04.12.2026. Ложный NOT_TESTED (id vs payload) — fix в 0.1.6(7), проверка на 10.2.6. Instrumented emulator NOT TESTED. **R24 OPEN**. Следующий: 10.2.6 по разрешению |
 
 #### 10.2.6 — Перенос голосовых привычек — PLANNED
 

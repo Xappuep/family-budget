@@ -18,6 +18,9 @@ interface AccountDao {
 
     @Query("SELECT COUNT(*) FROM accounts")
     suspend fun count(): Int
+
+    @Query("DELETE FROM accounts")
+    suspend fun deleteAll(): Int
 }
 
 @Dao
@@ -33,6 +36,9 @@ interface TransferDao {
 
     @Query("SELECT COUNT(*) FROM transfers")
     suspend fun count(): Int
+
+    @Query("DELETE FROM transfers")
+    suspend fun deleteAll(): Int
 }
 
 @Dao
@@ -48,6 +54,9 @@ interface TransactionDao {
 
     @Query("SELECT COUNT(*) FROM transactions")
     suspend fun count(): Int
+
+    @Query("DELETE FROM transactions")
+    suspend fun deleteAll(): Int
 }
 
 @Dao
@@ -63,6 +72,9 @@ interface GoalDao {
 
     @Query("SELECT COUNT(*) FROM goals")
     suspend fun count(): Int
+
+    @Query("DELETE FROM goals")
+    suspend fun deleteAll(): Int
 }
 
 @Dao
@@ -83,4 +95,7 @@ interface ContributionDao {
 
     @Query("SELECT COUNT(*) FROM contributions")
     suspend fun count(): Int
+
+    @Query("DELETE FROM contributions")
+    suspend fun deleteAll(): Int
 }

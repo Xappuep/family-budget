@@ -55,6 +55,9 @@ class SecureStorageDiagnosticsActivity : ComponentActivity() {
                     onFinanceCheck = {
                         FinanceSchemaSelfCheck(app.secureStorage).run()
                     },
+                    onImportCheck = {
+                        FinanceImportSelfCheck(this, app.secureStorage).run()
+                    },
                     onRefreshProduction = { app.retrySecureStorage() },
                 )
             }
@@ -69,6 +72,7 @@ private fun DiagnosticsScreen(
     onRunAll: suspend () -> List<SecureStorageCheckResult>,
     onVerifyControls: suspend () -> SecureStorageCheckResult,
     onFinanceCheck: suspend () -> List<SecureStorageCheckResult>,
+    onImportCheck: suspend () -> List<SecureStorageCheckResult>,
     onRefreshProduction: () -> Unit,
 ) {
     var running by remember { mutableStateOf(false) }
@@ -172,6 +176,34 @@ private fun DiagnosticsScreen(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Text("Проверить финансовые таблицы")
+            }
+            Button(
+                onClick = {
+                    if (running) return@Button
+                    running = true
+                    statusLine = "Проверка импорта JSON…"
+                    scope.launch {
+                        try {
+                            results = onImportCheck()
+                            val pass = results.count { it.status == SecureStorageCheckResult.Status.PASS }
+                            val fail = results.count { it.status == SecureStorageCheckResult.Status.FAIL }
+                            val nt =
+                                results.count {
+                                    it.status == SecureStorageCheckResult.Status.NOT_TESTED
+                                }
+                            statusLine = "Импорт: PASS=$pass FAIL=$fail NOT_TESTED=$nt"
+                        } catch (t: Throwable) {
+                            statusLine = "Сбой: ${t.message ?: t::class.java.simpleName}"
+                        } finally {
+                            onRefreshProduction()
+                            running = false
+                        }
+                    }
+                },
+                enabled = !running,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text("Проверить импорт JSON")
             }
             Text(text = statusLine, style = MaterialTheme.typography.bodyMedium)
             HorizontalDivider()

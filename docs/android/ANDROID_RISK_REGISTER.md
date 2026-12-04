@@ -130,7 +130,7 @@
 - **Остаток:** runtime поведение на устройстве/эмуляторе с **PAGE_SIZE=16KB** — **NOT TESTED** (нет подходящего окружения; Redmi = 4KB).
 - **Меры:** при появлении 16KB test device/emulator — smoke open DB + self-check/instrumented; до 10.14 не закрывать R24 без этого доказательства; следить за обновлениями sqlcipher-android/NDK alignment.
 
-**Статус:** **OPEN**. См. `STAGE_10_2_3_ENCRYPTED_STORAGE.md`.
+**Статус:** **OPEN**. См. `STAGE_10_2_3_ENCRYPTED_STORAGE.md` / `STAGE_10_2_4_FINANCIAL_SCHEMA.md`. После приёмки 10.2.4: Room v3 + sourceIndex; Redmi finance PASS; остаточный риск 16KB runtime **не** снят.
 
 ## R25. Scope cut
 

@@ -52,6 +52,9 @@ class SecureStorageDiagnosticsActivity : ComponentActivity() {
                     onVerifyControls = {
                         SecureStorageSelfCheckRunner(this, app.secureStorage).verifyControlMarkers()
                     },
+                    onFinanceCheck = {
+                        FinanceSchemaSelfCheck(app.secureStorage).run()
+                    },
                     onRefreshProduction = { app.retrySecureStorage() },
                 )
             }
@@ -65,6 +68,7 @@ private fun DiagnosticsScreen(
     onBack: () -> Unit,
     onRunAll: suspend () -> List<SecureStorageCheckResult>,
     onVerifyControls: suspend () -> SecureStorageCheckResult,
+    onFinanceCheck: suspend () -> List<SecureStorageCheckResult>,
     onRefreshProduction: () -> Unit,
 ) {
     var running by remember { mutableStateOf(false) }
@@ -144,6 +148,30 @@ private fun DiagnosticsScreen(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Text("Проверить контрольные записи")
+            }
+            Button(
+                onClick = {
+                    if (running) return@Button
+                    running = true
+                    statusLine = "Проверка финансовых таблиц…"
+                    scope.launch {
+                        try {
+                            results = onFinanceCheck()
+                            val pass = results.count { it.status == SecureStorageCheckResult.Status.PASS }
+                            val fail = results.count { it.status == SecureStorageCheckResult.Status.FAIL }
+                            statusLine = "Финансы: PASS=$pass FAIL=$fail"
+                        } catch (t: Throwable) {
+                            statusLine = "Сбой: ${t.message ?: t::class.java.simpleName}"
+                        } finally {
+                            onRefreshProduction()
+                            running = false
+                        }
+                    }
+                },
+                enabled = !running,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text("Проверить финансовые таблицы")
             }
             Text(text = statusLine, style = MaterialTheme.typography.bodyMedium)
             HorizontalDivider()

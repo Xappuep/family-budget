@@ -3,6 +3,8 @@ package com.xappuep.familybudget.data.secure
 import android.content.Context
 import androidx.room.Room
 import androidx.sqlite.db.SupportSQLiteDatabase
+import com.xappuep.familybudget.data.finance.FinanceMigrations
+import com.xappuep.familybudget.data.finance.FinanceRepository
 import java.util.concurrent.atomic.AtomicReference
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
@@ -70,6 +72,10 @@ class EncryptedDatabaseProvider(
                         paths.databaseFile.absolutePath,
                     )
                         .openHelperFactory(factory)
+                        .addMigrations(
+                            FinanceMigrations.MIGRATION_1_2,
+                            FinanceMigrations.MIGRATION_2_3,
+                        )
                         // Fail-closed: no fallbackToDestructiveMigration / no auto wipe.
                         .build()
 
@@ -134,4 +140,7 @@ class EncryptedDatabaseProvider(
 
     /** Test helper: exposes paths without opening. */
     fun pathsForTests(): SecureStoragePaths = paths
+
+    fun financeRepositoryOrNull(): FinanceRepository? =
+        databaseRef.get()?.let { FinanceRepository(it) }
 }

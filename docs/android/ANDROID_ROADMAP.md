@@ -1,7 +1,7 @@
 ﻿# Android Roadmap — этапы 10.1 … 10.14
 
 **10.1 DONE** (03.12.2026).
-**10.2 IN PROGRESS** · **10.2.1 DONE** · **10.2.2 DONE** · **10.2.3 DONE** (04.12.2026) · **10.2.4–10.2.9 PLANNED** · **10.3–10.14 PLANNED**.
+**10.2 IN PROGRESS** · **10.2.1 DONE** · **10.2.2 DONE** · **10.2.3 DONE** · **10.2.4 DONE** (04.12.2026) · **10.2.5–10.2.9 PLANNED** · **10.3–10.14 PLANNED**.
 **Этап 9 OPTIONAL**. PWA **0–8.2 DONE**. **R11 CLOSED**. **R24 OPEN**.
 Архитектура утверждена **03.12.2026**. Матрица стека — **10.2.1**. Каркас — `STAGE_10_2_2_ANDROID_SCAFFOLD.md`.
 
@@ -63,12 +63,13 @@
 | **Отчёт** | `docs/android/STAGE_10_2_3_ENCRYPTED_STORAGE.md` |
 | **Приёмка** | Владелец 04.12.2026. **R24 OPEN** (runtime 16KB). Следующий: 10.2.4 только по разрешению |
 
-#### 10.2.4 — Структура финансовой базы — PLANNED
+#### 10.2.4 — Структура финансовой базы — DONE (04.12.2026)
 
 | | |
 |--|--|
-| **Готовность** | Entities/DAO под schemaVersion 2; Long-копейки; связи без silent fallback |
-| **Приёмка** | Схема покрывает inventory финансов; без calc-порта |
+| **Готовность** | Room v3; 5 finance tables; Long-копейки; `sourceIndex`; `MIGRATION_1_2`+`2_3`; emulator 4/4; Redmi 0.1.4(5) finance **4/0**, v2→v3 PASS, labels PASS, markers сохранены |
+| **Отчёт** | `docs/android/STAGE_10_2_4_FINANCIAL_SCHEMA.md` |
+| **Приёмка** | Владелец 04.12.2026. **R24 OPEN**. SafeInteger + global ID — на **10.2.5**. Следующий: 10.2.5 по разрешению |
 
 #### 10.2.5 — Импорт JSON PWA 8.2 — PLANNED
 

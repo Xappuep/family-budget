@@ -1,8 +1,8 @@
 # Android Architecture — Family Budget (проектирование 10.1)
 
 Статус этапа 10.1: **DONE** (03.12.2026).
-Этап **10.2** — IN PROGRESS; **10.2.1 DONE**; **10.2.2 DONE** (03.12.2026); **10.2.3 DONE** (04.12.2026).
-Android-проект: каталог `android/` (каркас 10.2.2 опубликован).
+Этап **10.2** — IN PROGRESS; **10.2.1–10.2.4 DONE** (10.2.4 — 04.12.2026).
+Android-проект: каталог `android/` (каркас 10.2.2; encrypted storage 10.2.3; financial schema Room v3 — 10.2.4).
 Дата согласования архитектуры: **03.12.2026**.
 **Утверждённые pins** (`STAGE_10_2_1_PREFLIGHT.md` §4): JDK Temurin **17.0.20**; Gradle **8.11.1**; AGP **8.10.1**; Kotlin / Compose Compiler **2.2.10**; KSP **2.2.10-2.0.2**; Compose BOM **2025.10.01** (UI **1.9.4**, Material3 **1.4.0**); Room **2.6.1** + `room.generateKotlin=true`; SQLCipher CE **4.21.0**; AndroidX SQLite **2.7.0**; DataStore **1.1.1**; Coroutines **1.10.1**; Lifecycle **2.9.4**; Activity Compose **1.9.3**; minSdk **26** / targetSdk **35** / compileSdk **36**.
 
@@ -122,7 +122,12 @@ android/
 
 С создания Android-проекта исключить: финансовую БД, Installation ID, license material, секреты PIN/ключей.
 
-### 4.3. Import JSON
+### 4.3. Financial schema (Room v3, этап 10.2.4)
+
+В той же SQLCipher БД (`MIGRATION_1_2` + `MIGRATION_2_3`): `accounts`, `transfers`, `transactions`, `goals`, `contributions` + `storage_probe`.  
+Вклады/кредиты = `goals.type`; категории/члены семьи = free-text. Деньги = `Long` копейки. `sourceIndex` = индекс массива PWA (stable order). FK `NO_ACTION`. Room version ≠ PWA `schemaVersion`. На **10.2.5** обязательны SafeInteger и глобальная уникальность ID. Подробности: `STAGE_10_2_4_FINANCIAL_SCHEMA.md`.
+
+### 4.4. Import JSON
 
 Не автосохранять постоянные plaintext-копии import JSON. До hardening — преимущественно синтетические данные.
 

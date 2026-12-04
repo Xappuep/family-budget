@@ -103,7 +103,7 @@ class VoiceHabitsSelfCheck(
                     it.storageProbeDao().upsert(StorageProbeEntity("vh-probe", "KEEP", "vh", 1L))
                 }
                 val finance = provider.financeRepositoryOrNull()!!
-                val importer = PwaFinanceImporter(finance)
+                val importer = PwaFinanceImporter(finance, syntheticPaths = paths)
 
                 results +=
                     case("vh_import", "Импорт финансов + словаря, поля и порядок") {

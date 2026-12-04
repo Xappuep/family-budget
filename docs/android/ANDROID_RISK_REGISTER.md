@@ -109,17 +109,17 @@
 ## R21. Потеря voice habits
 
 **Митигация:** atomic `replaceAllFinanceAndHabits`; corrupt→abort all; ABSENT+existing→`IMPORT_CANCELLED` без confirm.
-**Статус:** митигация данных подтверждена приёмкой 10.2.6 (Redmi 9/0/0). UI-предупреждение/мастер — 10.2.7; user Replace — 10.12.
+**Статус:** митигация данных подтверждена 10.2.6; UI-предупреждение/мастер подтверждены приёмкой 10.2.7 (Redmi 0.1.10/11). User Replace — 10.12.
 
 ## R22. Silent account fallback
 
 **Митигация:** unknown FK → abort **всего** импорта (`PwaFinanceValidator`, без fallback на основной счёт).
-**Статус:** подтверждено приёмкой 10.2.5; повторно на Redmi при 10.2.6 (JSON import 6/6). Пользовательский мастер/Replace — 10.2.7 / 10.12.
+**Статус:** подтверждено 10.2.5/10.2.6; мастер 10.2.7 не использует silent fallback. User Replace — 10.12.
 
 ## R23. Plaintext import copies
 
-**Митигация:** не автосохранять; synth до hardening.
-**Статус:** ок.
+**Митигация:** SAF + in-memory bytes; мастер 10.2.7 не сохраняет постоянную plaintext-копию; запись только в synth.
+**Статус:** подтверждено приёмкой 10.2.7 (Redmi).
 
 ## R24. SQLCipher CE / 16KB pages / license / version pins
 
@@ -130,7 +130,7 @@
 - **Остаток:** runtime поведение на устройстве/эмуляторе с **PAGE_SIZE=16KB** — **NOT TESTED** (нет подходящего окружения; Redmi = 4KB).
 - **Меры:** при появлении 16KB test device/emulator — smoke open DB + self-check/instrumented; до 10.14 не закрывать R24 без этого доказательства; следить за обновлениями sqlcipher-android/NDK alignment.
 
-**Статус:** **OPEN**. После приёмки 10.2.6: Room v4 + voice_habits; Redmi 0.1.8(9) 9/0/0; остаточный риск 16KB runtime **не** снят. Instrumented emulator 10.2.5/10.2.6 — NOT TESTED.
+**Статус:** **OPEN**. После приёмки 10.2.7: мастер импорта на synth; Redmi 0.1.10(11) PASS; остаточный риск 16KB runtime **не** снят. Instrumented emulator 10.2.5–10.2.7 — NOT TESTED.
 
 ## R25. Scope cut
 

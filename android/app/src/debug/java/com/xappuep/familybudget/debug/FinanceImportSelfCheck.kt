@@ -66,7 +66,7 @@ class FinanceImportSelfCheck(
                     )
                 }
                 val finance = provider.financeRepositoryOrNull()!!
-                val importer = PwaFinanceImporter(finance)
+                val importer = PwaFinanceImporter(finance, syntheticPaths = paths)
 
                 results +=
                     case("imp_ok", "Успешный импорт + поля/копейки/порядок") {

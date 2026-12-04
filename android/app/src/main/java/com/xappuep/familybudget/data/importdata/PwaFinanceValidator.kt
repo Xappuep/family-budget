@@ -21,7 +21,8 @@ object PwaFinanceValidator {
             throw PwaImportException(
                 messageRu =
                     if (formatVersion == 1) {
-                        "Формат schemaVersion/version 1 не поддерживается. Требуется version=2."
+                        "Резервная копия формата version 1 не поддерживается. " +
+                            "Получите совместимую копию (version 2) из актуальной веб-версии приложения."
                     } else {
                         "Неподдерживаемая версия резервной копии: $formatVersion. Требуется 2."
                     },
@@ -34,7 +35,13 @@ object PwaFinanceValidator {
         val schemaVersion = data.requireInt("schemaVersion", "data")
         if (schemaVersion != PwaImportLimits.SCHEMA_VERSION) {
             throw PwaImportException(
-                messageRu = "Неподдерживаемый data.schemaVersion=$schemaVersion. Требуется 2.",
+                messageRu =
+                    if (schemaVersion == 1) {
+                        "data.schemaVersion 1 не поддерживается. " +
+                            "Получите совместимую резервную копию (schemaVersion 2) из актуальной веб-версии."
+                    } else {
+                        "Неподдерживаемый data.schemaVersion=$schemaVersion. Требуется 2."
+                    },
                 section = "data",
                 field = "schemaVersion",
             )

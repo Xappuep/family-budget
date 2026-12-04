@@ -1,13 +1,18 @@
 package com.xappuep.familybudget.data.importdata
 
 import com.xappuep.familybudget.data.finance.FinanceRepository
+import com.xappuep.familybudget.data.secure.SecureStoragePaths
 import com.xappuep.familybudget.data.voice.VoiceHabitEntity
 
 /**
  * Parse → validate finance + voiceHabits → one Room transaction write (isolated synth DB).
+ *
+ * [syntheticPaths] must be synthetic-isolated until stage 10.12. Production Replace is refused
+ * at this service layer even if UI is bypassed (including Debug).
  */
 class PwaFinanceImporter(
     private val finance: FinanceRepository,
+    private val syntheticPaths: SecureStoragePaths? = null,
 ) {
     fun validateOnly(utf8Bytes: ByteArray): ValidatedPwaFinance {
         val root = PwaStrictJson.parseUtf8(utf8Bytes)
@@ -23,6 +28,11 @@ class PwaFinanceImporter(
         validated: ValidatedPwaFinance,
         options: PwaImportOptions = PwaImportOptions(),
     ): PwaImportResult {
+        if (syntheticPaths == null || !syntheticPaths.isSyntheticIsolated) {
+            return ImportReplacePolicy.failureForbidden()
+        }
+        ImportReplacePolicy.requireSyntheticIsolated(syntheticPaths)
+
         val existingHabits = finance.voiceHabitCount()
         val (habitsToWrite, clearHabits, outcome, importedCount) =
             when (val vh = validated.voiceHabits) {
@@ -102,7 +112,7 @@ class PwaFinanceImporter(
                 messageRu = "Ошибка записи в защищённую БД. Выполнен откат транзакции.",
                 section = "database",
                 field = null,
-                voiceHabitsOutcome = VoiceHabitsOutcome.CORRUPT,
+                voiceHabitsOutcome = null,
                 rollbackOccurred = true,
                 formatVersion = validated.formatVersion,
                 schemaVersion = validated.schemaVersion,
@@ -150,4 +160,11 @@ class PwaFinanceImporter(
         val outcome: VoiceHabitsOutcome,
         val importedCount: Int,
     )
+
+    companion object {
+        fun validateStatic(utf8Bytes: ByteArray): ValidatedPwaFinance {
+            val root = PwaStrictJson.parseUtf8(utf8Bytes)
+            return PwaFinanceValidator.validate(root)
+        }
+    }
 }

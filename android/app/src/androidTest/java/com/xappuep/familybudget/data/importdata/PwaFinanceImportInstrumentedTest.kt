@@ -67,7 +67,7 @@ class PwaFinanceImportInstrumentedTest {
                 it.storageProbeDao().upsert(StorageProbeEntity("probe-keep", "CTRL", "x", 1L))
             }
             val finance = p.financeRepositoryOrNull()!!
-            val importer = PwaFinanceImporter(finance)
+            val importer = PwaFinanceImporter(finance, syntheticPaths = p.pathsForTests())
             val result = importer.importText(PwaImportFixtures.VALID_V2)
             assertTrue(result is PwaImportResult.Success)
             val ok = result as PwaImportResult.Success
@@ -92,7 +92,7 @@ class PwaFinanceImportInstrumentedTest {
             val p = newProvider()
             p.open()
             val finance = p.financeRepositoryOrNull()!!
-            val importer = PwaFinanceImporter(finance)
+            val importer = PwaFinanceImporter(finance, syntheticPaths = p.pathsForTests())
             val result = importer.importText(PwaImportFixtures.VALID_WITH_VOICE_HABITS)
             assertTrue(result is PwaImportResult.Success)
             val ok = result as PwaImportResult.Success
@@ -111,7 +111,7 @@ class PwaFinanceImportInstrumentedTest {
             val p = newProvider()
             p.open()
             val finance = p.financeRepositoryOrNull()!!
-            val importer = PwaFinanceImporter(finance)
+            val importer = PwaFinanceImporter(finance, syntheticPaths = p.pathsForTests())
             val result = importer.importText(PwaImportFixtures.withCorruptVoiceHabits())
             assertTrue(result is PwaImportResult.Failure)
             assertEquals(0, finance.counts().accounts)
@@ -145,7 +145,7 @@ class PwaFinanceImportInstrumentedTest {
                 clearHabits = true,
             )
             assertEquals(1, finance.voiceHabitCount())
-            val importer = PwaFinanceImporter(finance)
+            val importer = PwaFinanceImporter(finance, syntheticPaths = p.pathsForTests())
             val cancelled = importer.importText(PwaImportFixtures.VALID_V2)
             assertTrue(cancelled is PwaImportResult.Failure)
             assertEquals(
@@ -212,7 +212,7 @@ class PwaFinanceImportInstrumentedTest {
                 it.storageProbeDao().upsert(StorageProbeEntity("probe-2", "CTRL2", "y", 2L))
             }
             val finance = p.financeRepositoryOrNull()!!
-            val importer = PwaFinanceImporter(finance)
+            val importer = PwaFinanceImporter(finance, syntheticPaths = p.pathsForTests())
             val result = importer.importText(PwaImportFixtures.withUnknownAccount())
             assertTrue(result is PwaImportResult.Failure)
             assertEquals(0, finance.counts().accounts)
@@ -225,7 +225,7 @@ class PwaFinanceImportInstrumentedTest {
         runBlocking {
             val p = newProvider()
             p.open()
-            val importer = PwaFinanceImporter(p.financeRepositoryOrNull()!!)
+            val importer = PwaFinanceImporter(p.financeRepositoryOrNull()!!, syntheticPaths = p.pathsForTests())
             assertTrue(
                 importer.importText(PwaImportFixtures.withCrossTableDuplicateId()) is
                     PwaImportResult.Failure,

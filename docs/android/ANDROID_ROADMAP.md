@@ -1,7 +1,7 @@
 ﻿# Android Roadmap — этапы 10.1 … 10.14
 
 **10.1 DONE** (03.12.2026).
-**10.2 IN PROGRESS** · **10.2.1–10.2.6 DONE** · **10.2.7 IN PROGRESS** (после публикации 10.2.6) · **10.2.8–10.2.9 PLANNED** · **10.3–10.14 PLANNED**.
+**10.2 IN PROGRESS** · **10.2.1–10.2.7 DONE** · **10.2.8 IN PROGRESS** (после публикации 10.2.7) · **10.2.9 PLANNED** · **10.3–10.14 PLANNED**.
 **Этап 9 OPTIONAL**. PWA **0–8.2 DONE**. **R11 CLOSED**. **R24 OPEN**.
 Архитектура утверждена **03.12.2026**. Матрица стека — **10.2.1**. Каркас — `STAGE_10_2_2_ANDROID_SCAFFOLD.md`.
 
@@ -87,19 +87,20 @@
 | **Отчёт** | `docs/android/STAGE_10_2_6_VOICE_HABITS_MIGRATION.md` |
 | **Приёмка** | Владелец 04.12.2026. Instrumented emulator / runtime 16KB — **NOT TESTED**. **R24 OPEN**. Следующий: 10.2.7 по разрешению |
 
-#### 10.2.7 — Мастер импорта и отчёт о переносе — IN PROGRESS
+#### 10.2.7 — Мастер импорта и отчёт о переносе — DONE (04.12.2026)
 
 | | |
 |--|--|
-| **Готовность** | UX: file → validate → preview → confirm → report; только synth/test DB |
-| **Приёмка** | Нет автосохранения plaintext; отчёт полон; user Replace запрещён |
+| **Готовность** | SAF→preview→confirm→synth report; Redmi 0.1.10(11) PASS; lifecycle fix; unit 37/37; Release DEX clean |
+| **Отчёт** | `docs/android/STAGE_10_2_7_IMPORT_WIZARD.md` |
+| **Приёмка** | Владелец 04.12.2026. Instrumented / runtime 16KB — **NOT TESTED**. **R24 OPEN**. Следующий: 10.2.8 по разрешению |
 
-#### 10.2.8 — Целостность, атомарность, повторный импорт — PLANNED
+#### 10.2.8 — Целостность, атомарность, повторный импорт — IN PROGRESS
 
 | | |
 |--|--|
-| **Готовность** | Автотесты: any bad row abort all; rollback; re-import |
-| **Приёмка** | Тесты зелёные на согласованных fixtures |
+| **Готовность** | Поэлементная сверка; матрица отказов; реальный rollback; повторный импорт; Debug self-check |
+| **Приёмка** | Матрица отказов + повторный импорт на synth; основная БД не затронута |
 
 #### 10.2.9 — Физическая проверка APK и приёмка — PLANNED
 

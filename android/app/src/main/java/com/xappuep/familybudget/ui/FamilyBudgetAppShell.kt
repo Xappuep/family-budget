@@ -33,6 +33,7 @@ import com.xappuep.familybudget.data.preferences.ThemeMode
 import com.xappuep.familybudget.ui.navigation.AppDestination
 import com.xappuep.familybudget.ui.screens.GoalsScreen
 import com.xappuep.familybudget.ui.screens.HomeScreen
+import com.xappuep.familybudget.ui.screens.ImportWizardScreen
 import com.xappuep.familybudget.ui.screens.LicensesScreen
 import com.xappuep.familybudget.ui.screens.MoreScreen
 import com.xappuep.familybudget.ui.screens.OperationsScreen
@@ -48,15 +49,26 @@ fun FamilyBudgetAppShell(
     var destination by rememberSaveable { mutableStateOf(AppDestination.HOME) }
     var showAddDialog by rememberSaveable { mutableStateOf(false) }
     var showLicenses by rememberSaveable { mutableStateOf(false) }
+    var showImport by rememberSaveable { mutableStateOf(false) }
 
-    BackHandler(enabled = showLicenses) {
+    BackHandler(enabled = showImport) {
+        showImport = false
+    }
+    BackHandler(enabled = !showImport && showLicenses) {
         showLicenses = false
     }
-    BackHandler(enabled = !showLicenses && showAddDialog) {
+    BackHandler(enabled = !showImport && !showLicenses && showAddDialog) {
         showAddDialog = false
     }
-    BackHandler(enabled = !showLicenses && !showAddDialog && destination != AppDestination.HOME) {
+    BackHandler(
+        enabled = !showImport && !showLicenses && !showAddDialog && destination != AppDestination.HOME,
+    ) {
         destination = AppDestination.HOME
+    }
+
+    if (showImport) {
+        ImportWizardScreen(onBack = { showImport = false })
+        return
     }
 
     if (showLicenses) {
@@ -120,6 +132,7 @@ fun FamilyBudgetAppShell(
                     themeMode = themeMode,
                     onThemeModeChange = onThemeModeChange,
                     onOpenLicenses = { showLicenses = true },
+                    onOpenImport = { showImport = true },
                     storageStatus = storageStatus,
                     onRetryStorage = onRetryStorage,
                     modifier = contentModifier,

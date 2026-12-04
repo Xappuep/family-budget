@@ -9,14 +9,20 @@ import java.io.File
  */
 class SecureStoragePaths(
     context: Context,
-    /** Optional isolated subdirectory for instrumented destructive tests. */
+    /** Optional isolated subdirectory for instrumented destructive tests / import wizard synth. */
     testNamespace: String? = null,
 ) {
+    /** Production path when null/blank; synthetic isolated when set. */
+    val testNamespace: String? = testNamespace?.takeIf { it.isNotBlank() }
+
+    /** True only for namespaced synth/test storage — required for Replace until 10.12. */
+    val isSyntheticIsolated: Boolean = this.testNamespace != null
+
     private val root: File =
-        if (testNamespace.isNullOrBlank()) {
+        if (this.testNamespace == null) {
             File(context.applicationContext.noBackupFilesDir, DIR_NAME).also { it.mkdirs() }
         } else {
-            File(context.applicationContext.noBackupFilesDir, "$DIR_NAME/$testNamespace").also { it.mkdirs() }
+            File(context.applicationContext.noBackupFilesDir, "$DIR_NAME/${this.testNamespace}").also { it.mkdirs() }
         }
     val dekContainerFile: File = File(root, DEK_FILE)
     val dekContainerTempFile: File = File(root, DEK_TEMP_FILE)

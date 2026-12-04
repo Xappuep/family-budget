@@ -1,6 +1,7 @@
 package com.xappuep.familybudget
 
 import android.app.Application
+import com.xappuep.familybudget.data.importdata.ImportWizardService
 import com.xappuep.familybudget.data.preferences.ThemePreferencesRepository
 import com.xappuep.familybudget.data.secure.EncryptedDatabaseProvider
 import com.xappuep.familybudget.data.secure.SecureStorageGateway
@@ -22,6 +23,10 @@ class FamilyBudgetApp : Application() {
     lateinit var secureStorage: SecureStorageGateway
         private set
 
+    /** Survives wizard ViewModel / screen close until explicit «Сбросить тестовое хранилище». */
+    lateinit var importWizardService: ImportWizardService
+        private set
+
     private val _storageStatus = MutableStateFlow<StorageUiStatus>(StorageUiStatus.Initializing)
     val storageStatus: StateFlow<StorageUiStatus> = _storageStatus.asStateFlow()
 
@@ -30,6 +35,7 @@ class FamilyBudgetApp : Application() {
         themePreferencesRepository = ThemePreferencesRepository(this)
         val provider = EncryptedDatabaseProvider(this)
         secureStorage = provider
+        importWizardService = ImportWizardService(this, secureStorage)
         appScope.launch { openStorage(provider) }
     }
 

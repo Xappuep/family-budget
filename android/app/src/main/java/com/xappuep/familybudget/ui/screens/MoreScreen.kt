@@ -34,6 +34,7 @@ fun MoreScreen(
     themeMode: ThemeMode,
     onThemeModeChange: (ThemeMode) -> Unit,
     onOpenLicenses: () -> Unit,
+    onOpenImport: () -> Unit,
     storageStatus: StorageUiStatus,
     onRetryStorage: () -> Unit,
     modifier: Modifier = Modifier,
@@ -127,6 +128,21 @@ fun MoreScreen(
                 Text("Открыть проверку защищённого хранилища")
             }
         }
+        HorizontalDivider()
+        Text(
+            text = stringResource(R.string.more_import),
+            style = MaterialTheme.typography.titleMedium,
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .clickable(onClick = onOpenImport)
+                    .padding(vertical = 12.dp),
+        )
+        Text(
+            text = stringResource(R.string.import_wizard_subtitle),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
         HorizontalDivider()
         Text(
             text = stringResource(R.string.more_licenses),

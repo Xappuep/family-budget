@@ -1,0 +1,28 @@
+{
+  "application": "Семейный бюджет",
+  "version": 2,
+  "exportedAt": "2026-12-04T18:00:00.000Z",
+  "data": {
+    "schemaVersion": 2,
+    "accounts": [
+      {"id": "acc-main", "name": "Основной", "openingBalance": 100000},
+      {"id": "acc-save", "name": "Накопления", "openingBalance": 0, "createdAt": "2026-01-01T00:00:00.000Z"}
+    ],
+    "transfers": [
+      {"id": "tr-1", "date": "2026-11-01", "fromAccountId": "acc-main", "toAccountId": "acc-save", "amount": 50000, "comment": "перевод"},
+      {"id": "tr-2", "date": "2026-11-01", "fromAccountId": "acc-main", "toAccountId": "acc-save", "amount": 1000, "comment": "тот же день без createdAt"}
+    ],
+    "transactions": [
+      {"id": "tx-in", "date": "2026-11-01", "type": "income", "amount": 200000, "accountId": "acc-main", "category": "Зарплата", "member": "Анна", "comment": "ноябрь"},
+      {"id": "tx-ex", "date": "2026-11-01", "type": "expense", "amount": 25050, "accountId": "acc-main", "category": "Продукты", "member": "", "comment": ""}
+    ],
+    "goals": [
+      {"id": "g-dep", "type": "deposit", "name": "Вклад", "target": 1000000, "initialAmount": 100000, "deadline": "2027-12-01", "comment": "банк", "openedAt": "2026-01-01", "balanceAsOf": "2026-11-01", "capitalization": "monthly", "annualRate": 12.5},
+      {"id": "g-cred", "type": "credit", "name": "Кредит", "target": 500000, "initialAmount": 0, "deadline": "", "comment": "", "openedAt": "2026-06-01", "balanceAsOf": "2026-06-01", "capitalization": "none", "annualRate": 9}
+    ],
+    "contributions": [
+      {"id": "c-1", "goalId": "g-dep", "accountId": "acc-main", "date": "2026-11-01", "amount": 10000, "source": "премия", "comment": "пополнение"},
+      {"id": "c-2", "goalId": "g-cred", "accountId": "acc-main", "date": "2026-11-01", "amount": 15000, "source": "", "comment": "платёж"}
+    ]
+  }
+}

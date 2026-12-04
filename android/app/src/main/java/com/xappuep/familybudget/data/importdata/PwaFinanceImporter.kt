@@ -1,10 +1,10 @@
 package com.xappuep.familybudget.data.importdata
 
 import com.xappuep.familybudget.data.finance.FinanceRepository
+import com.xappuep.familybudget.data.voice.VoiceHabitEntity
 
 /**
- * Parse → validate → atomic write into an **isolated** encrypted finance repository.
- * Does not import voiceHabits (10.2.6). Does not Replace production user DB.
+ * Parse → validate finance + voiceHabits → one Room transaction write (isolated synth DB).
  */
 class PwaFinanceImporter(
     private val finance: FinanceRepository,
@@ -19,16 +19,60 @@ class PwaFinanceImporter(
         return PwaFinanceValidator.validate(root)
     }
 
-    suspend fun importValidated(validated: ValidatedPwaFinance): PwaImportResult {
-        // voiceHabits present → finance write still allowed only in isolated synth tests;
-        // report status PRESENT_NOT_IMPORTED (full archive not complete).
+    suspend fun importValidated(
+        validated: ValidatedPwaFinance,
+        options: PwaImportOptions = PwaImportOptions(),
+    ): PwaImportResult {
+        val existingHabits = finance.voiceHabitCount()
+        val (habitsToWrite, clearHabits, outcome, importedCount) =
+            when (val vh = validated.voiceHabits) {
+                is VoiceHabitsParseResult.Absent -> {
+                    if (existingHabits > 0 && !options.confirmClearHabitsWhenAbsent) {
+                        return PwaImportResult.Failure(
+                            messageRu =
+                                "voiceHabits отсутствует, а в БД уже есть словарь. " +
+                                    "Требуется явное подтверждение очистки или отмена.",
+                            section = "voiceHabits",
+                            field = null,
+                            voiceHabitsOutcome = VoiceHabitsOutcome.IMPORT_CANCELLED,
+                            rollbackOccurred = false,
+                            formatVersion = validated.formatVersion,
+                            schemaVersion = validated.schemaVersion,
+                        )
+                    }
+                    val outcome =
+                        if (existingHabits > 0) {
+                            VoiceHabitsOutcome.ABSENT_WITH_EXISTING_CLEARED
+                        } else {
+                            VoiceHabitsOutcome.ABSENT
+                        }
+                    HabitWritePlan(emptyList(), clearHabits = true, outcome, 0)
+                }
+                is VoiceHabitsParseResult.Empty ->
+                    HabitWritePlan(
+                        emptyList(),
+                        clearHabits = true,
+                        VoiceHabitsOutcome.EMPTY,
+                        0,
+                    )
+                is VoiceHabitsParseResult.Present ->
+                    HabitWritePlan(
+                        vh.habits,
+                        clearHabits = true,
+                        VoiceHabitsOutcome.IMPORTED,
+                        vh.habits.size,
+                    )
+            }
+
         return try {
-            finance.replaceAllFinance(
+            finance.replaceAllFinanceAndHabits(
                 accountsIn = validated.accounts,
                 transfersIn = validated.transfers,
                 transactionsIn = validated.transactions,
                 goalsIn = validated.goals,
                 contributionsIn = validated.contributions,
+                habitsIn = habitsToWrite,
+                clearHabits = clearHabits,
             )
             val written =
                 PwaImportCounts(
@@ -37,6 +81,7 @@ class PwaFinanceImporter(
                     transactions = validated.transactions.size,
                     goals = validated.goals.size,
                     contributions = validated.contributions.size,
+                    voiceHabits = importedCount,
                 )
             PwaImportResult.Success(
                 formatVersion = validated.formatVersion,
@@ -46,7 +91,8 @@ class PwaFinanceImporter(
                 validated = written,
                 written = written,
                 moneySums = validated.moneySums,
-                voiceHabits = validated.voiceHabits,
+                voiceHabitsOutcome = outcome,
+                voiceHabitsImported = importedCount,
                 defaultsApplied = validated.defaultsApplied,
                 referentialIntegrityOk = true,
                 rollbackOccurred = false,
@@ -56,7 +102,7 @@ class PwaFinanceImporter(
                 messageRu = "Ошибка записи в защищённую БД. Выполнен откат транзакции.",
                 section = "database",
                 field = null,
-                voiceHabits = validated.voiceHabits,
+                voiceHabitsOutcome = VoiceHabitsOutcome.CORRUPT,
                 rollbackOccurred = true,
                 formatVersion = validated.formatVersion,
                 schemaVersion = validated.schemaVersion,
@@ -64,31 +110,44 @@ class PwaFinanceImporter(
         }
     }
 
-    suspend fun importUtf8(utf8Bytes: ByteArray): PwaImportResult =
+    suspend fun importUtf8(
+        utf8Bytes: ByteArray,
+        options: PwaImportOptions = PwaImportOptions(),
+    ): PwaImportResult =
         try {
-            val validated = validateOnly(utf8Bytes)
-            importValidated(validated)
+            importValidated(validateOnly(utf8Bytes), options)
         } catch (e: PwaImportException) {
             PwaImportResult.Failure(
                 messageRu = e.messageRu,
                 section = e.section,
                 field = e.field,
-                voiceHabits = null,
+                voiceHabitsOutcome =
+                    if (e.section == "voiceHabits") VoiceHabitsOutcome.CORRUPT else null,
                 rollbackOccurred = false,
             )
         }
 
-    suspend fun importText(jsonText: String): PwaImportResult =
+    suspend fun importText(
+        jsonText: String,
+        options: PwaImportOptions = PwaImportOptions(),
+    ): PwaImportResult =
         try {
-            val validated = validateOnly(jsonText)
-            importValidated(validated)
+            importValidated(validateOnly(jsonText), options)
         } catch (e: PwaImportException) {
             PwaImportResult.Failure(
                 messageRu = e.messageRu,
                 section = e.section,
                 field = e.field,
-                voiceHabits = null,
+                voiceHabitsOutcome =
+                    if (e.section == "voiceHabits") VoiceHabitsOutcome.CORRUPT else null,
                 rollbackOccurred = false,
             )
         }
+
+    private data class HabitWritePlan(
+        val habits: List<VoiceHabitEntity>,
+        val clearHabits: Boolean,
+        val outcome: VoiceHabitsOutcome,
+        val importedCount: Int,
+    )
 }

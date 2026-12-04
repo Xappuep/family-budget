@@ -631,9 +631,9 @@ Voice habits: localStorage.
 | **10.2.2** | Создание базового Android-проекта | **DONE** (03.12.2026) | Приёмка владельцем. BlueStacks 14/14; Redmi 10/10; unit 3/0; lint 0e/18w; R11 CLOSED (Actions Pages). См. `STAGE_10_2_2_ANDROID_SCAFFOLD.md` |
 | **10.2.3** | Room, SQLCipher и Android Keystore | **DONE** (04.12.2026) | Приёмка владельцем. Unit 6/6; emulator instrumented 5/5; Redmi self-check/reboot/Upgrade B/Release R8; тема; npm 138; ELF/zipalign. Runtime 16KB / Upgrade A / androidTest на Redmi — NOT TESTED. R24 OPEN. См. `STAGE_10_2_3_ENCRYPTED_STORAGE.md` |
 | **10.2.4** | Структура финансовой базы | **DONE** (04.12.2026) | Приёмка владельцем. Room v3; 5 finance tables; Long-копейки; sourceIndex; MIGRATION_1_2+2_3; emulator 4/4; Redmi 0.1.4(5) 4/0 + markers + v2→v3. SafeInteger/global ID — 10.2.5. См. `STAGE_10_2_4_FINANCIAL_SCHEMA.md` |
-| **10.2.5** | Импорт JSON PWA 8.2 | **DONE** (04.12.2026) | Приёмка. schemaVersion 2; Long/SafeInteger; global ID; sourceIndex; FK reject; unit 23/23; Redmi 5/0/1 (ложный NOT_TESTED id vs payload — fix v7, проверка на 10.2.6). См. `STAGE_10_2_5_PWA_JSON_IMPORT.md` |
-| **10.2.6** | Перенос голосовых привычек | PLANNED | Habits в той же encrypted DB; absent/empty/full/corrupt → атомарные правила |
-| **10.2.7** | Мастер импорта и отчёт о переносе | PLANNED | Preview → confirm → report; без автосохранения plaintext JSON |
+| **10.2.5** | Импорт JSON PWA 8.2 | **DONE** (04.12.2026) | Приёмка. schemaVersion 2; Long/SafeInteger; global ID; sourceIndex; FK reject; unit 23/23; Redmi 5/0/1; id/payload fix подтверждён на 10.2.6 (JSON 6/6). См. `STAGE_10_2_5_PWA_JSON_IMPORT.md` |
+| **10.2.6** | Перенос голосовых привычек | **DONE** (04.12.2026) | Приёмка. Room v4; атомарный импорт; unit 27/27; Redmi 0.1.8(9) 9/0/0; Release DEX clean. Instrumented/16KB NOT TESTED. См. `STAGE_10_2_6_VOICE_HABITS_MIGRATION.md` |
+| **10.2.7** | Мастер импорта и отчёт о переносе | **IN PROGRESS** | Preview → confirm → report; только synth/test DB; без автосохранения plaintext JSON |
 | **10.2.8** | Целостность, атомарность, повторный импорт | PLANNED | Любая bad row abort all; rollback; re-import tests |
 | **10.2.9** | Физическая проверка APK и приёмка | PLANNED | Synth import на Redmi Note 10 Pro; приёмка 10.2 владельцем |
 
@@ -702,7 +702,9 @@ Voice habits: localStorage.
 * Подэтап 10.2.3 — DONE (04.12.2026)
 * Подэтап 10.2.4 — DONE (04.12.2026)
 * Подэтап 10.2.5 — DONE (04.12.2026)
-* Подэтапы 10.2.6–10.2.9 — PLANNED
+* Подэтап 10.2.6 — DONE (04.12.2026)
+* Подэтап 10.2.7 — IN PROGRESS (после публикации 10.2.6)
+* Подэтапы 10.2.8–10.2.9 — PLANNED
 * Этапы 10.3–10.14 — PLANNED
 * R11 — CLOSED; R24 — OPEN (runtime 16KB page size NOT TESTED); R5/R6/R27/R18/R12 — OPEN
 * Репозиторий публичный до 10.14 (решение владельца)
@@ -737,7 +739,7 @@ Voice habits: localStorage.
 5. Новые продуктовые сущности Android **без** ломки PWA financial schemaVersion 2.
 6. Исходники в `android/` того же репозитория; Pages — только PWA allowlist.
 
-Подэтап **10.2.1** принят 03.12.2026. Подэтап **10.2.2** принят 03.12.2026. Подэтап **10.2.3** принят 04.12.2026; отчёт: `docs/android/STAGE_10_2_3_ENCRYPTED_STORAGE.md`. Подэтап **10.2.4** принят 04.12.2026; отчёт: `docs/android/STAGE_10_2_4_FINANCIAL_SCHEMA.md`. Подэтап **10.2.5** принят 04.12.2026; отчёт: `docs/android/STAGE_10_2_5_PWA_JSON_IMPORT.md`. R24 OPEN (runtime 16KB NOT TESTED).
+Подэтап **10.2.1** принят 03.12.2026. Подэтап **10.2.2** принят 03.12.2026. Подэтап **10.2.3** принят 04.12.2026; отчёт: `docs/android/STAGE_10_2_3_ENCRYPTED_STORAGE.md`. Подэтап **10.2.4** принят 04.12.2026; отчёт: `docs/android/STAGE_10_2_4_FINANCIAL_SCHEMA.md`. Подэтап **10.2.5** принят 04.12.2026; отчёт: `docs/android/STAGE_10_2_5_PWA_JSON_IMPORT.md`. Подэтап **10.2.6** принят 04.12.2026; отчёт: `docs/android/STAGE_10_2_6_VOICE_HABITS_MIGRATION.md`. Подэтап **10.2.7** в работе. R24 OPEN (runtime 16KB NOT TESTED).
 
 ---
 
@@ -787,4 +789,5 @@ Voice habits: localStorage.
 | 2026-12-03 | Этап 10.2.2 | Базовый Android-проект `android/`: pins 10.2.1, Compose shell, DataStore темы, backup/dataExtraction, OSS notices; Pages allowlist; BlueStacks 14/14; Redmi 10/10 | DONE — приёмка владельцем. R11 CLOSED (Actions deploy 47206049882). Repo public до 10.14. R24 и др. открыты |
 | 2026-12-04 | Этап 10.2.3 | Room + SQLCipher CE + Keystore DEK; probe schema; Debug self-check; fail-closed; Redmi reboot/Upgrade B/Release R8; emulator instrumented 5/5; unit 6/6 | DONE — приёмка владельцем. Runtime 16KB / Upgrade A / androidTest на Redmi NOT TESTED. R24 OPEN. `npm test` 138/138 |
 | 2026-12-04 | Этап 10.2.4 | Финансовая схема Room v3; 5 tables; Long-копейки; sourceIndex; MIGRATION_1_2+2_3; Redmi 0.1.4(5) 4/0 + markers + v2→v3; emulator 4/4 | DONE — приёмка владельцем. SafeInteger/global ID → 10.2.5. R24 OPEN |
-| 2026-12-04 | Этап 10.2.5 | Импорт JSON schemaVersion 2; SafeInteger; global ID; sourceIndex; Redmi 5/0/1; unit 23/23; fix id vs payload в 0.1.6(7) | DONE — приёмка. v7 на Redmi не ставили (проверка на 10.2.6). Instrumented emulator NOT TESTED. R24 OPEN |
+| 2026-12-04 | Этап 10.2.5 | Импорт JSON schemaVersion 2; SafeInteger; global ID; sourceIndex; Redmi 5/0/1; unit 23/23; fix id vs payload в 0.1.6(7) | DONE — приёмка. id/payload + JSON 6/6 подтверждены на Redmi при 10.2.6. Instrumented emulator NOT TESTED. R24 OPEN |
+| 2026-12-04 | Этап 10.2.6 | Room v4 voice_habits; атомарный импорт; unit 27/27; Redmi 0.1.8(9) 9/0/0; fix диагностики v8→v9 | DONE — приёмка владельцем. Instrumented/16KB NOT TESTED. R24 OPEN |

@@ -348,7 +348,7 @@ class FinancialSchemaInstrumentedTest {
             p.withDatabase { db ->
                 db.openHelper.writableDatabase.query("PRAGMA user_version").use { c ->
                     assertTrue(c.moveToFirst())
-                    assertEquals(3, c.getInt(0))
+                    assertEquals(4, c.getInt(0))
                 }
             }
         }

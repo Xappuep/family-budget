@@ -37,10 +37,60 @@ object PwaImportFixtures {
         }
         """.trimIndent()
 
-    val VALID_WITH_VOICE_HABITS: String =
+    val VALID_WITH_EMPTY_VOICE_HABITS: String =
         VALID_V2.replace(
             "\n}",
             ",\n  \"voiceHabits\": { \"version\": 1, \"mappings\": [] }\n}",
+        )
+
+    val VALID_WITH_VOICE_HABITS: String =
+        VALID_V2.replace(
+            "\n}",
+            """,
+  "voiceHabits": {
+    "version": 1,
+    "mappings": [
+      {
+        "id": "habit-1",
+        "phrase": "Лента",
+        "normalizedPhrase": "лента",
+        "category": "Продукты",
+        "createdAt": "2026-01-15T10:00:00.000Z",
+        "updatedAt": "2026-01-15T10:00:00.000Z"
+      },
+      {
+        "id": "habit-2",
+        "phrase": "Яндекс Такси",
+        "normalizedPhrase": "яндекс такси",
+        "category": "Транспорт",
+        "createdAt": "2026-02-01T12:00:00.000Z",
+        "updatedAt": "2026-03-01T12:00:00.000Z"
+      }
+    ]
+  }
+}
+""",
+        )
+
+    fun withCorruptVoiceHabits(): String =
+        VALID_V2.replace(
+            "\n}",
+            ",\n  \"voiceHabits\": { \"version\": 1, \"mappings\": [{\"id\":\"h1\"}] }\n}",
+        )
+
+    fun withVoiceHabitsNull(): String =
+        VALID_V2.replace("\n}", ",\n  \"voiceHabits\": null\n}")
+
+    fun withDuplicateHabitNormalized(): String =
+        VALID_WITH_VOICE_HABITS.replace(
+            "\"id\": \"habit-2\"",
+            "\"id\": \"habit-2\"",
+        ).replace(
+            "\"normalizedPhrase\": \"яндекс такси\"",
+            "\"normalizedPhrase\": \"лента\"",
+        ).replace(
+            "\"phrase\": \"Яндекс Такси\"",
+            "\"phrase\": \"Лента\"",
         )
 
     fun withVersion(version: Int): String =

@@ -179,4 +179,33 @@ object FinanceMigrations {
                 )
             }
         }
+
+    /** 10.2.6: voice_habits table (dictionary version 1 ≠ PWA schemaVersion / Room). */
+    val MIGRATION_3_4: Migration =
+        object : Migration(3, 4) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    """
+                    CREATE TABLE IF NOT EXISTS `voice_habits` (
+                      `id` TEXT NOT NULL,
+                      `phrase` TEXT NOT NULL,
+                      `normalizedPhrase` TEXT NOT NULL,
+                      `category` TEXT NOT NULL,
+                      `createdAt` TEXT NOT NULL,
+                      `updatedAt` TEXT NOT NULL,
+                      `sourceIndex` INTEGER NOT NULL,
+                      PRIMARY KEY(`id`)
+                    )
+                    """.trimIndent(),
+                )
+                db.execSQL(
+                    "CREATE UNIQUE INDEX IF NOT EXISTS `index_voice_habits_normalizedPhrase` " +
+                        "ON `voice_habits` (`normalizedPhrase`)",
+                )
+                db.execSQL(
+                    "CREATE INDEX IF NOT EXISTS `index_voice_habits_sourceIndex` " +
+                        "ON `voice_habits` (`sourceIndex`)",
+                )
+            }
+        }
 }

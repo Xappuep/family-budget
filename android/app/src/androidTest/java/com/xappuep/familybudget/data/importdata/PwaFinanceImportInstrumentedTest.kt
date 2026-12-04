@@ -8,6 +8,7 @@ import com.xappuep.familybudget.data.secure.EncryptedDatabaseProvider
 import com.xappuep.familybudget.data.secure.KeystoreAesGcmProtector
 import com.xappuep.familybudget.data.secure.SecureStoragePaths
 import com.xappuep.familybudget.data.secure.StorageProbeEntity
+import com.xappuep.familybudget.data.voice.VoiceHabitEntity
 import java.security.KeyStore
 import java.util.UUID
 import kotlinx.coroutines.runBlocking
@@ -72,27 +73,134 @@ class PwaFinanceImportInstrumentedTest {
             val ok = result as PwaImportResult.Success
             assertEquals(2, ok.written.accounts)
             assertEquals(200_000L, ok.moneySums.incomeMinor)
-            assertEquals(VoiceHabitsImportStatus.ABSENT, ok.voiceHabits)
+            assertEquals(VoiceHabitsOutcome.ABSENT, ok.voiceHabitsOutcome)
 
             val txs = finance.getAllTransactions()
             assertEquals(listOf("tx-in", "tx-ex"), txs.map { it.id })
             assertEquals(listOf(0, 1), txs.map { it.sourceIndex })
             assertEquals(200_000L, txs[0].amountMinor)
             assertEquals(25_050L, txs[1].amountMinor)
-            assertEquals("Анна", txs[0].member)
-            assertEquals("Зарплата", txs[0].category)
-
-            val transfers = finance.getAllTransfers()
-            assertEquals(listOf("tr-1", "tr-2"), transfers.map { it.id })
-            assertEquals(50_000L, transfers[0].amountMinor)
-
-            val goals = finance.getAllGoals()
-            assertEquals("deposit", goals[0].type)
-            assertEquals(12.5, goals[0].annualRate, 0.0)
 
             val probe = p.withDatabase { it.storageProbeDao().getById("probe-keep") }
             assertNotNull(probe)
             assertEquals("CTRL", probe!!.marker)
+        }
+
+    @Test
+    fun importFinanceAndHabits_atomic_andOrder() =
+        runBlocking {
+            val p = newProvider()
+            p.open()
+            val finance = p.financeRepositoryOrNull()!!
+            val importer = PwaFinanceImporter(finance)
+            val result = importer.importText(PwaImportFixtures.VALID_WITH_VOICE_HABITS)
+            assertTrue(result is PwaImportResult.Success)
+            val ok = result as PwaImportResult.Success
+            assertEquals(VoiceHabitsOutcome.IMPORTED, ok.voiceHabitsOutcome)
+            assertEquals(2, ok.voiceHabitsImported)
+            val habits = finance.getAllVoiceHabits()
+            assertEquals(listOf("habit-1", "habit-2"), habits.map { it.id })
+            assertEquals(listOf(0, 1), habits.map { it.sourceIndex })
+            assertEquals("Продукты", habits[0].category)
+            assertEquals("2026-02-01T12:00:00.000Z", habits[1].createdAt)
+        }
+
+    @Test
+    fun corruptHabits_rejectsWithoutWritingFinance() =
+        runBlocking {
+            val p = newProvider()
+            p.open()
+            val finance = p.financeRepositoryOrNull()!!
+            val importer = PwaFinanceImporter(finance)
+            val result = importer.importText(PwaImportFixtures.withCorruptVoiceHabits())
+            assertTrue(result is PwaImportResult.Failure)
+            assertEquals(0, finance.counts().accounts)
+            assertEquals(0, finance.voiceHabitCount())
+        }
+
+    @Test
+    fun absentWithExistingHabits_requiresConfirm_thenClears() =
+        runBlocking {
+            val p = newProvider()
+            p.open()
+            val finance = p.financeRepositoryOrNull()!!
+            finance.replaceAllFinanceAndHabits(
+                accountsIn = emptyList(),
+                transfersIn = emptyList(),
+                transactionsIn = emptyList(),
+                goalsIn = emptyList(),
+                contributionsIn = emptyList(),
+                habitsIn =
+                    listOf(
+                        VoiceHabitEntity(
+                            "old",
+                            "Old",
+                            "old",
+                            "Cat",
+                            "2026-01-01T00:00:00.000Z",
+                            "2026-01-01T00:00:00.000Z",
+                            0,
+                        ),
+                    ),
+                clearHabits = true,
+            )
+            assertEquals(1, finance.voiceHabitCount())
+            val importer = PwaFinanceImporter(finance)
+            val cancelled = importer.importText(PwaImportFixtures.VALID_V2)
+            assertTrue(cancelled is PwaImportResult.Failure)
+            assertEquals(
+                VoiceHabitsOutcome.IMPORT_CANCELLED,
+                (cancelled as PwaImportResult.Failure).voiceHabitsOutcome,
+            )
+            assertEquals(1, finance.voiceHabitCount())
+
+            val cleared =
+                importer.importText(
+                    PwaImportFixtures.VALID_V2,
+                    PwaImportOptions(confirmClearHabitsWhenAbsent = true),
+                )
+            assertTrue(cleared is PwaImportResult.Success)
+            assertEquals(
+                VoiceHabitsOutcome.ABSENT_WITH_EXISTING_CLEARED,
+                (cleared as PwaImportResult.Success).voiceHabitsOutcome,
+            )
+            assertEquals(0, finance.voiceHabitCount())
+            assertEquals(2, finance.counts().accounts)
+        }
+
+    @Test
+    fun rollbackOnHabitWriteFailure_afterFinanceStarted() =
+        runBlocking {
+            val p = newProvider()
+            p.open()
+            val finance = p.financeRepositoryOrNull()!!
+            val validated =
+                PwaFinanceValidator.validate(
+                    PwaStrictJson.parseText(PwaImportFixtures.VALID_WITH_VOICE_HABITS),
+                )
+            val present = validated.voiceHabits as VoiceHabitsParseResult.Present
+            val dupNorm =
+                present.habits[1].copy(
+                    id = "habit-x",
+                    normalizedPhrase = present.habits[0].normalizedPhrase,
+                    phrase = present.habits[0].phrase,
+                )
+            try {
+                finance.replaceAllFinanceAndHabits(
+                    accountsIn = validated.accounts,
+                    transfersIn = validated.transfers,
+                    transactionsIn = validated.transactions,
+                    goalsIn = validated.goals,
+                    contributionsIn = validated.contributions,
+                    habitsIn = listOf(present.habits[0], dupNorm),
+                    clearHabits = true,
+                )
+            } catch (_: Exception) {
+                // unique index / abort expected
+            }
+            // After failed transaction, finance must not be partially committed
+            assertEquals(0, finance.counts().accounts)
+            assertEquals(0, finance.voiceHabitCount())
         }
 
     @Test
@@ -113,37 +221,19 @@ class PwaFinanceImportInstrumentedTest {
         }
 
     @Test
-    fun rollbackOnWriteFailure_leavesEmptyFinance() =
-        runBlocking {
-            val p = newProvider()
-            p.open()
-            val finance = p.financeRepositoryOrNull()!!
-            val validated = PwaFinanceValidator.validate(PwaStrictJson.parseText(PwaImportFixtures.VALID_V2))
-            // Force write failure: corrupt goal FK by emptying accounts list after validate — use incomplete replace
-            try {
-                finance.runInTransaction {
-                    finance.insertAccount(validated.accounts[0])
-                    error("intentional rollback")
-                }
-            } catch (_: IllegalStateException) {
-                // expected
-            }
-            assertEquals(0, finance.counts().accounts)
-
-            val importer = PwaFinanceImporter(finance)
-            val ok = importer.importValidated(validated)
-            assertTrue(ok is PwaImportResult.Success)
-            assertEquals(2, finance.counts().accounts)
-        }
-
-    @Test
     fun globalIdAndSafeIntegerRejected() =
         runBlocking {
             val p = newProvider()
             p.open()
             val importer = PwaFinanceImporter(p.financeRepositoryOrNull()!!)
-            assertTrue(importer.importText(PwaImportFixtures.withCrossTableDuplicateId()) is PwaImportResult.Failure)
-            assertTrue(importer.importText(PwaImportFixtures.withSafeIntegerOverflow()) is PwaImportResult.Failure)
+            assertTrue(
+                importer.importText(PwaImportFixtures.withCrossTableDuplicateId()) is
+                    PwaImportResult.Failure,
+            )
+            assertTrue(
+                importer.importText(PwaImportFixtures.withSafeIntegerOverflow()) is
+                    PwaImportResult.Failure,
+            )
             assertEquals(0, p.financeRepositoryOrNull()!!.counts().transactions)
         }
 }

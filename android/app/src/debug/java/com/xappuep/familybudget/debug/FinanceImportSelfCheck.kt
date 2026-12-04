@@ -4,7 +4,7 @@ import android.content.Context
 import com.xappuep.familybudget.data.importdata.PwaFinanceImporter
 import com.xappuep.familybudget.data.importdata.PwaImportFixtures
 import com.xappuep.familybudget.data.importdata.PwaImportResult
-import com.xappuep.familybudget.data.importdata.VoiceHabitsImportStatus
+import com.xappuep.familybudget.data.importdata.VoiceHabitsOutcome
 import com.xappuep.familybudget.data.secure.DatabaseKeyManager
 import com.xappuep.familybudget.data.secure.DekContainerStore
 import com.xappuep.familybudget.data.secure.EncryptedDatabaseProvider
@@ -18,6 +18,7 @@ import kotlinx.coroutines.withContext
 
 /**
  * Debug-only JSON import smoke on an **isolated** encrypted DB (not production finance tables).
+ * Also re-checks production control markers using correct id vs payload contract (10.2.5 fix).
  */
 class FinanceImportSelfCheck(
     private val context: Context,
@@ -78,7 +79,7 @@ class FinanceImportSelfCheck(
                         require(txs.map { it.id } == listOf("tx-in", "tx-ex"))
                         require(txs.map { it.sourceIndex } == listOf(0, 1))
                         require(txs[0].amountMinor == 200_000L)
-                        "counts=${ok.written}; voice=${ok.voiceHabits}"
+                        "counts=${ok.written}; voice=${ok.voiceHabitsOutcome}"
                     }
 
                 results +=
@@ -96,13 +97,14 @@ class FinanceImportSelfCheck(
                     }
 
                 results +=
-                    case("imp_voice_status", "voiceHabits present → PRESENT_NOT_IMPORTED") {
+                    case("imp_voice_imported", "voiceHabits PRESENT → IMPORTED") {
                         val r = importer.importText(PwaImportFixtures.VALID_WITH_VOICE_HABITS)
                         require(r is PwaImportResult.Success)
                         require(
-                            (r as PwaImportResult.Success).voiceHabits ==
-                                VoiceHabitsImportStatus.PRESENT_NOT_IMPORTED,
+                            (r as PwaImportResult.Success).voiceHabitsOutcome ==
+                                VoiceHabitsOutcome.IMPORTED,
                         )
+                        require(r.voiceHabitsImported == 2)
                         "ok"
                     }
 
@@ -115,13 +117,8 @@ class FinanceImportSelfCheck(
                     }
 
                 results +=
-                    case("imp_prod_controls", "Контрольные записи production на месте") {
-                        // IDs are fixed (ctrl_reboot_v1 / ctrl_upgrade_v1);
-                        // reboot-ctrl@… / upgrade-ctrl@… live in payload, not id.
-                        // Same contract as SecureStorageSelfCheckRunner.verifyControlMarkers().
-                        require(productionStorage.isAvailable()) {
-                            "production storage недоступно"
-                        }
+                    case("imp_prod_controls", "Контрольные записи production (id≠payload)") {
+                        require(productionStorage.isAvailable()) { "production storage недоступно" }
                         val (reboot, upgrade) =
                             productionStorage.withDatabase { db ->
                                 val dao = db.storageProbeDao()
@@ -135,16 +132,10 @@ class FinanceImportSelfCheck(
                         require(
                             reboot.marker == SecureStorageSelfCheckRunner.CONTROL_MARKER &&
                                 upgrade.marker == SecureStorageSelfCheckRunner.CONTROL_MARKER,
-                        ) {
-                            "marker контрольных записей повреждён"
-                        }
-                        require(reboot.payload.startsWith("reboot-ctrl@")) {
-                            "неожиданный reboot.payload"
-                        }
-                        require(upgrade.payload.startsWith("upgrade-ctrl@")) {
-                            "неожиданный upgrade.payload"
-                        }
-                        "id ok; payload reboot=${reboot.payload}; upgrade=${upgrade.payload}"
+                        )
+                        require(reboot.payload.startsWith("reboot-ctrl@"))
+                        require(upgrade.payload.startsWith("upgrade-ctrl@"))
+                        "payload reboot=${reboot.payload}; upgrade=${upgrade.payload}"
                     }
             } finally {
                 runCatching { provider.close() }

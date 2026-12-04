@@ -21,19 +21,47 @@ class PwaFinanceValidatorTest {
         assertEquals(1, v.transfers[1].sourceIndex)
         assertEquals(null, v.transfers[1].createdAt)
         assertEquals(12.5, v.goals[0].annualRate, 0.0)
-        assertEquals(VoiceHabitsImportStatus.ABSENT, v.voiceHabits)
+        assertTrue(v.voiceHabits is VoiceHabitsParseResult.Absent)
         assertEquals(200_000L, v.moneySums.incomeMinor)
         assertEquals(25_050L, v.moneySums.expenseMinor)
         assertEquals(51_000L, v.moneySums.transfersMinor)
     }
 
     @Test
-    fun voiceHabitsPresent_statusNotImported() {
+    fun voiceHabitsPresent_parsesMappings() {
         val v =
             PwaFinanceValidator.validate(
                 PwaStrictJson.parseText(PwaImportFixtures.VALID_WITH_VOICE_HABITS),
             )
-        assertEquals(VoiceHabitsImportStatus.PRESENT_NOT_IMPORTED, v.voiceHabits)
+        val present = v.voiceHabits as VoiceHabitsParseResult.Present
+        assertEquals(2, present.habits.size)
+        assertEquals("лента", present.habits[0].normalizedPhrase)
+        assertEquals(0, present.habits[0].sourceIndex)
+        assertEquals(1, present.habits[1].sourceIndex)
+    }
+
+    @Test
+    fun voiceHabitsEmpty() {
+        val v =
+            PwaFinanceValidator.validate(
+                PwaStrictJson.parseText(PwaImportFixtures.VALID_WITH_EMPTY_VOICE_HABITS),
+            )
+        assertTrue(v.voiceHabits is VoiceHabitsParseResult.Empty)
+    }
+
+    @Test
+    fun rejectCorruptVoiceHabits() {
+        expectFail(PwaImportFixtures.withCorruptVoiceHabits())
+    }
+
+    @Test
+    fun rejectVoiceHabitsNull() {
+        expectFail(PwaImportFixtures.withVoiceHabitsNull())
+    }
+
+    @Test
+    fun rejectDuplicateNormalizedPhrase() {
+        expectFail(PwaImportFixtures.withDuplicateHabitNormalized())
     }
 
     @Test

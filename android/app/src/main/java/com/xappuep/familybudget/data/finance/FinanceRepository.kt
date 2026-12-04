@@ -1,11 +1,11 @@
 package com.xappuep.familybudget.data.finance
 
-import com.xappuep.familybudget.data.secure.EncryptedDatabase
 import androidx.room.withTransaction
+import com.xappuep.familybudget.data.secure.EncryptedDatabase
+import com.xappuep.familybudget.data.voice.VoiceHabitEntity
 
 /**
- * Data-layer access to financial tables inside the encrypted Room DB.
- * No UI; import orchestration is 10.2.5.
+ * Data-layer access to financial (+ voice habit) tables inside the encrypted Room DB.
  */
 class FinanceRepository(
     private val db: EncryptedDatabase,
@@ -15,6 +15,7 @@ class FinanceRepository(
     private val transactions get() = db.transactionDao()
     private val goals get() = db.goalDao()
     private val contributions get() = db.contributionDao()
+    private val voiceHabits get() = db.voiceHabitDao()
 
     suspend fun insertAccount(entity: AccountEntity) = accounts.insert(entity)
 
@@ -58,6 +59,8 @@ class FinanceRepository(
         contributions.insert(entity)
     }
 
+    suspend fun insertVoiceHabit(entity: VoiceHabitEntity) = voiceHabits.insert(entity)
+
     suspend fun <T> runInTransaction(block: suspend () -> T): T = db.withTransaction(block)
 
     suspend fun getAccount(id: String) = accounts.getById(id)
@@ -72,6 +75,10 @@ class FinanceRepository(
 
     suspend fun contributionsForGoal(goalId: String) = contributions.getByGoalId(goalId)
 
+    suspend fun voiceHabitCount() = voiceHabits.count()
+
+    suspend fun getAllVoiceHabits() = voiceHabits.getAll()
+
     suspend fun counts(): FinanceCounts =
         FinanceCounts(
             accounts = accounts.count(),
@@ -79,6 +86,7 @@ class FinanceRepository(
             transactions = transactions.count(),
             goals = goals.count(),
             contributions = contributions.count(),
+            voiceHabits = voiceHabits.count(),
         )
 
     suspend fun getAllAccounts() = accounts.getAll()
@@ -92,15 +100,17 @@ class FinanceRepository(
     suspend fun getAllContributions() = contributions.getAll()
 
     /**
-     * Atomic replace of finance tables for **isolated synthetic** import tests only.
+     * Atomic replace of finance + voice habits for **isolated synthetic** import only.
      * User Replace of non-empty production DB is forbidden until 10.12.
      */
-    suspend fun replaceAllFinance(
+    suspend fun replaceAllFinanceAndHabits(
         accountsIn: List<AccountEntity>,
         transfersIn: List<TransferEntity>,
         transactionsIn: List<TransactionEntity>,
         goalsIn: List<GoalEntity>,
         contributionsIn: List<ContributionEntity>,
+        habitsIn: List<VoiceHabitEntity>,
+        clearHabits: Boolean,
     ) {
         db.withTransaction {
             contributions.deleteAll()
@@ -108,11 +118,17 @@ class FinanceRepository(
             transactions.deleteAll()
             goals.deleteAll()
             accounts.deleteAll()
+            if (clearHabits) {
+                voiceHabits.deleteAll()
+            }
             accountsIn.forEach { accounts.insert(it) }
             goalsIn.forEach { insertGoal(it) }
             transactionsIn.forEach { insertTransaction(it) }
             transfersIn.forEach { insertTransfer(it) }
             contributionsIn.forEach { insertContribution(it) }
+            if (clearHabits) {
+                habitsIn.forEach { voiceHabits.insert(it) }
+            }
         }
     }
 }
@@ -123,4 +139,5 @@ data class FinanceCounts(
     val transactions: Int,
     val goals: Int,
     val contributions: Int,
+    val voiceHabits: Int = 0,
 )

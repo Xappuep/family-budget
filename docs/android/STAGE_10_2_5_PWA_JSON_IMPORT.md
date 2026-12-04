@@ -37,7 +37,8 @@
 ### Ложный NOT_TESTED=1
 
 Диагностика `imp_prod_controls` сравнивала **id** с `reboot-ctrl@…` / `upgrade-ctrl@…`, тогда как это значения **payload**; id = `ctrl_reboot_v1` / `ctrl_upgrade_v1`.  
-Исправление в Debug **0.1.6 (7)** реализовано; отдельная установка v7 на Redmi **не** проводилась по решению владельца. Проверка исправления — на физической приёмке **10.2.6**.
+Исправление в Debug **0.1.6 (7)** реализовано; отдельная установка v7 на Redmi **не** проводилась по решению владельца.  
+**Подтверждено на Redmi при приёмке 10.2.6** (Debug 0.1.8 / 9): диагностика id vs payload — **PASS**; импорт JSON self-check — **6/6 PASS**.
 
 ---
 
@@ -64,8 +65,9 @@ voiceHabits на 10.2.5: только статус `ABSENT` / `PRESENT_NOT_IMPOR
 |----|--------|
 | **R11** | **CLOSED** |
 | **R24** | **OPEN** |
-| voiceHabits write | → 10.2.6 |
-| Instrumented import emulator | NOT TESTED → следующие совместные испытания |
+| voiceHabits write | **DONE** на 10.2.6 |
+| id/payload diagnostic | **PASS** на Redmi при 10.2.6 (JSON import 6/6) |
+| Instrumented import emulator | **NOT TESTED** → следующие совместные испытания |
 
 ---
 

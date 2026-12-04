@@ -75,6 +75,7 @@ class EncryptedDatabaseProvider(
                         .addMigrations(
                             FinanceMigrations.MIGRATION_1_2,
                             FinanceMigrations.MIGRATION_2_3,
+                            FinanceMigrations.MIGRATION_3_4,
                         )
                         // Fail-closed: no fallbackToDestructiveMigration / no auto wipe.
                         .build()

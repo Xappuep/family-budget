@@ -5,6 +5,7 @@ import com.xappuep.familybudget.data.finance.ContributionEntity
 import com.xappuep.familybudget.data.finance.GoalEntity
 import com.xappuep.familybudget.data.finance.TransactionEntity
 import com.xappuep.familybudget.data.finance.TransferEntity
+import com.xappuep.familybudget.data.voice.VoiceHabitEntity
 
 data class ValidatedPwaFinance(
     val application: String?,
@@ -16,7 +17,7 @@ data class ValidatedPwaFinance(
     val transactions: List<TransactionEntity>,
     val goals: List<GoalEntity>,
     val contributions: List<ContributionEntity>,
-    val voiceHabits: VoiceHabitsImportStatus,
+    val voiceHabits: VoiceHabitsParseResult,
     val defaultsApplied: List<String>,
     val moneySums: PwaImportMoneySums,
 )

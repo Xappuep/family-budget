@@ -47,7 +47,8 @@ object PwaFinanceValidator {
             )
         }
 
-        val voiceHabits = voiceHabitsStatus(obj)
+        // Strict voiceHabits: ABSENT / EMPTY / PRESENT or throw CORRUPT
+        val voiceHabits = PwaVoiceHabitsValidator.classify(obj)
 
         val accountsNode = data.requireArr("accounts", "data")
         val transfersNode = data.requireArr("transfers", "data")
@@ -134,15 +135,6 @@ object PwaFinanceValidator {
             defaultsApplied = defaults,
             moneySums = moneySums,
         )
-    }
-
-    private fun voiceHabitsStatus(root: JsonNode.Obj): VoiceHabitsImportStatus {
-        if (!root.map.containsKey("voiceHabits")) return VoiceHabitsImportStatus.ABSENT
-        return when (val node = root.map.getValue("voiceHabits")) {
-            is JsonNode.Obj, is JsonNode.Arr, JsonNode.Null ->
-                VoiceHabitsImportStatus.PRESENT_NOT_IMPORTED
-            else -> VoiceHabitsImportStatus.PRESENT_INVALID_SHAPE
-        }
     }
 
     private fun collectIds(

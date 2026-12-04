@@ -1,14 +1,27 @@
 package com.xappuep.familybudget.data.importdata
 
-enum class VoiceHabitsImportStatus {
-    /** Key absent from root JSON. */
+/**
+ * Outcome of voiceHabits handling for a completed or cancelled import attempt.
+ * Dictionary version (1) ≠ financial schemaVersion ≠ Room version.
+ */
+enum class VoiceHabitsOutcome {
+    /** Key absent; DB had no habits (or first fill). */
     ABSENT,
 
-    /** Key present; full habits import deferred to 10.2.6. */
-    PRESENT_NOT_IMPORTED,
+    /** Key present, version 1, mappings empty. */
+    EMPTY,
 
-    /** Key present but not a usable object/array shape for later stage. */
-    PRESENT_INVALID_SHAPE,
+    /** Non-empty mappings imported. */
+    IMPORTED,
+
+    /** Key absent; existing habits cleared after explicit confirm (synth Replace policy). */
+    ABSENT_WITH_EXISTING_CLEARED,
+
+    /** Key absent; existing habits present; no confirm → cancelled before write. */
+    IMPORT_CANCELLED,
+
+    /** Key present but invalid (reported via Failure; kept for typing). */
+    CORRUPT,
 }
 
 data class PwaImportMoneySums(
@@ -27,6 +40,7 @@ data class PwaImportCounts(
     val transactions: Int,
     val goals: Int,
     val contributions: Int,
+    val voiceHabits: Int = 0,
 )
 
 sealed class PwaImportResult {
@@ -38,7 +52,8 @@ sealed class PwaImportResult {
         val validated: PwaImportCounts,
         val written: PwaImportCounts,
         val moneySums: PwaImportMoneySums,
-        val voiceHabits: VoiceHabitsImportStatus,
+        val voiceHabitsOutcome: VoiceHabitsOutcome,
+        val voiceHabitsImported: Int,
         val defaultsApplied: List<String>,
         val referentialIntegrityOk: Boolean,
         val rollbackOccurred: Boolean = false,
@@ -48,9 +63,19 @@ sealed class PwaImportResult {
         val messageRu: String,
         val section: String?,
         val field: String?,
-        val voiceHabits: VoiceHabitsImportStatus?,
+        val voiceHabitsOutcome: VoiceHabitsOutcome?,
         val rollbackOccurred: Boolean,
         val formatVersion: Int? = null,
         val schemaVersion: Int? = null,
     ) : PwaImportResult()
 }
+
+/** Options for isolated synth import / future wizard (10.2.7). */
+data class PwaImportOptions(
+    /**
+     * When voiceHabits key is ABSENT and DB already has habits:
+     * true → clear habits in the same transaction (report ABSENT_WITH_EXISTING_CLEARED);
+     * false → cancel before write (IMPORT_CANCELLED).
+     */
+    val confirmClearHabitsWhenAbsent: Boolean = false,
+)

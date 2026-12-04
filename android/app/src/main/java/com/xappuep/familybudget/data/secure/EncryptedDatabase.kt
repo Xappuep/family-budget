@@ -12,13 +12,15 @@ import com.xappuep.familybudget.data.finance.TransactionDao
 import com.xappuep.familybudget.data.finance.TransactionEntity
 import com.xappuep.familybudget.data.finance.TransferDao
 import com.xappuep.familybudget.data.finance.TransferEntity
+import com.xappuep.familybudget.data.voice.VoiceHabitDao
+import com.xappuep.familybudget.data.voice.VoiceHabitEntity
 
 /**
  * Encrypted Room database (SQLCipher).
- * v1: synthetic probe (10.2.3).
- * v2: + financial tables mapped from PWA schemaVersion 2 (10.2.4).
- * v3: + sourceIndex for PWA array order / stable tie-break (10.2.4).
- * Room version ≠ PWA backup schemaVersion.
+ * v1: probe (10.2.3).
+ * v2: + finance (10.2.4).
+ * v3: + sourceIndex (10.2.4).
+ * v4: + voice_habits (10.2.6). Dictionary version ≠ financial schemaVersion ≠ Room version.
  */
 @Database(
     entities = [
@@ -28,8 +30,9 @@ import com.xappuep.familybudget.data.finance.TransferEntity
         TransactionEntity::class,
         GoalEntity::class,
         ContributionEntity::class,
+        VoiceHabitEntity::class,
     ],
-    version = 3,
+    version = 4,
     exportSchema = true,
 )
 abstract class EncryptedDatabase : RoomDatabase() {
@@ -44,4 +47,6 @@ abstract class EncryptedDatabase : RoomDatabase() {
     abstract fun goalDao(): GoalDao
 
     abstract fun contributionDao(): ContributionDao
+
+    abstract fun voiceHabitDao(): VoiceHabitDao
 }

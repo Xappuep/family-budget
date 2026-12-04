@@ -1,8 +1,8 @@
-# Android Roadmap — этапы 10.1 … 10.14
+﻿# Android Roadmap — этапы 10.1 … 10.14
 
 **10.1 DONE** (03.12.2026).
-**10.2 IN PROGRESS** · **10.2.1 DONE** (03.12.2026) · **10.2.2 DONE** (03.12.2026) · **10.2.3–10.2.9 PLANNED** · **10.3–10.14 PLANNED**.
-**Этап 9 OPTIONAL**. PWA **0–8.2 DONE**. **R11 CLOSED**.
+**10.2 IN PROGRESS** · **10.2.1 DONE** · **10.2.2 DONE** · **10.2.3 DONE** (04.12.2026) · **10.2.4–10.2.9 PLANNED** · **10.3–10.14 PLANNED**.
+**Этап 9 OPTIONAL**. PWA **0–8.2 DONE**. **R11 CLOSED**. **R24 OPEN**.
 Архитектура утверждена **03.12.2026**. Матрица стека — **10.2.1**. Каркас — `STAGE_10_2_2_ANDROID_SCAFFOLD.md`.
 
 ### Scope первого полноценного APK (утверждено)
@@ -55,12 +55,13 @@
 | **Отчёт** | `docs/android/STAGE_10_2_2_ANDROID_SCAFFOLD.md` |
 | **Приёмка** | Владелец 03.12.2026. Следующий: 10.2.3 только по отдельному заданию. R24 и др. открыты |
 
-#### 10.2.3 — Room, SQLCipher и Android Keystore — PLANNED
+#### 10.2.3 — Room, SQLCipher и Android Keystore — DONE (04.12.2026)
 
 | | |
 |--|--|
-| **Готовность** | Encrypted DB create/write/read/reopen; wrong key fail; Keystore error без wipe; APK upgrade сохраняет данные; backup/dataExtraction rules; **все** native libs 16KB ELF; `zipalign -c -P 16`; runtime 16KB — когда доступно |
-| **Приёмка** | Практические испытания зафиксированы; **R24 не закрывать** без них |
+| **Готовность** | Unit 6/6; emulator instrumented 5/5; Redmi self-check 12/0/2; SQLCipher+Keystore; fail-closed; reboot/Upgrade B markers; Release 0.1.2 (3) R8 runtime; тема при update; npm 138; ELF/zipalign 16KB APK **PASS**. Runtime 16KB / Upgrade A / androidTest на Redmi — **NOT TESTED** |
+| **Отчёт** | `docs/android/STAGE_10_2_3_ENCRYPTED_STORAGE.md` |
+| **Приёмка** | Владелец 04.12.2026. **R24 OPEN** (runtime 16KB). Следующий: 10.2.4 только по разрешению |
 
 #### 10.2.4 — Структура финансовой базы — PLANNED
 
@@ -262,3 +263,4 @@
 
 `10.1 DONE → 10.2.1 (pre-flight) → 10.2.2…10.2.9 → 10.3 → … → 10.14`
 Параллелить 10.5+ после 10.4 можно по ресурсам; scope APK не сокращать молча.
+

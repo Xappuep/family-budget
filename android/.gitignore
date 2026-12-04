@@ -6,6 +6,7 @@ local.properties
 *.aab
 *.ap_
 *.dex
+/manual-install/
 captures/
 .externalNativeBuild/
 .cxx/
@@ -21,3 +22,8 @@ keystore.properties
 *.hprof
 out-*.txt
 /out-*.txt
+.tmp-*/
+.tmp-*.py
+connected-*.log
+emulator-*.log
+assemble-*.log

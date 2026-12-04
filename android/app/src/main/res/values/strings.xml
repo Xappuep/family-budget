@@ -6,7 +6,11 @@
     <string name="nav_add">Добавить</string>
     <string name="nav_goals">Цели</string>
     <string name="nav_more">Ещё</string>
-    <string name="scaffold_notice">Финансовый функционал ещё не реализован (этап 10.2.2 — каркас).</string>
+    <string name="scaffold_notice">Финансовый функционал ещё не реализован (этап 10.2.3 — защищённое хранилище).</string>
+    <string name="storage_section">Защищённое хранилище</string>
+    <string name="storage_initializing">Инициализация защищённого хранилища…</string>
+    <string name="storage_ready">Хранилище готово (SQLCipher %1$s). Финансовые таблицы появятся на этапе 10.2.4.</string>
+    <string name="storage_retry">Повторить открытие хранилища</string>
     <string name="home_balances">Остатки</string>
     <string name="home_income">Доходы</string>
     <string name="home_expense">Расходы</string>

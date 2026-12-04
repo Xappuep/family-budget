@@ -20,6 +20,8 @@ class MainActivity : ComponentActivity() {
         setContent {
             val themeMode by app.themePreferencesRepository.themeMode
                 .collectAsStateWithLifecycle(initialValue = ThemeMode.SYSTEM)
+            val storageStatus by app.storageStatus
+                .collectAsStateWithLifecycle(initialValue = StorageUiStatus.Initializing)
             FamilyBudgetTheme(themeMode = themeMode) {
                 FamilyBudgetAppShell(
                     themeMode = themeMode,
@@ -28,6 +30,8 @@ class MainActivity : ComponentActivity() {
                             app.themePreferencesRepository.setThemeMode(mode)
                         }
                     },
+                    storageStatus = storageStatus,
+                    onRetryStorage = { app.retrySecureStorage() },
                 )
             }
         }

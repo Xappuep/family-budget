@@ -629,7 +629,7 @@ Voice habits: localStorage.
 |---------|----------|--------|-------------------------------|
 | **10.2.1** | Подготовка среды и проверка совместимости | **DONE** (03.12.2026) | Приёмка владельцем. Утверждённая матрица + внешний stack-probe зафиксированы в `STAGE_10_2_1_PREFLIGHT.md`. Android-проект в репозитории не создавался |
 | **10.2.2** | Создание базового Android-проекта | **DONE** (03.12.2026) | Приёмка владельцем. BlueStacks 14/14; Redmi 10/10; unit 3/0; lint 0e/18w; R11 CLOSED (Actions Pages). См. `STAGE_10_2_2_ANDROID_SCAFFOLD.md` |
-| **10.2.3** | Room, SQLCipher и Android Keystore | PLANNED | Encrypted DB open; Keystore-wrapped DEK; fail-closed при ошибке расшифровки; backup exclusion; практические проверки R24 |
+| **10.2.3** | Room, SQLCipher и Android Keystore | **DONE** (04.12.2026) | Приёмка владельцем. Unit 6/6; emulator instrumented 5/5; Redmi self-check/reboot/Upgrade B/Release R8; тема; npm 138; ELF/zipalign. Runtime 16KB / Upgrade A / androidTest на Redmi — NOT TESTED. R24 OPEN. См. `STAGE_10_2_3_ENCRYPTED_STORAGE.md` |
 | **10.2.4** | Структура финансовой базы | PLANNED | Room entities/DAO под schemaVersion 2; Long-копейки; без calc-порта |
 | **10.2.5** | Импорт JSON PWA 8.2 | PLANNED | Synth/test import; без ×100; без silent account fallback; content verification |
 | **10.2.6** | Перенос голосовых привычек | PLANNED | Habits в той же encrypted DB; absent/empty/full/corrupt → атомарные правила |
@@ -699,9 +699,10 @@ Voice habits: localStorage.
 * Этап 10.2 — IN PROGRESS
 * Подэтап 10.2.1 — DONE (03.12.2026)
 * Подэтап 10.2.2 — DONE (03.12.2026)
-* Подэтапы 10.2.3–10.2.9 — PLANNED
+* Подэтап 10.2.3 — DONE (04.12.2026)
+* Подэтапы 10.2.4–10.2.9 — PLANNED
 * Этапы 10.3–10.14 — PLANNED
-* R11 — CLOSED; R24/R5/R6/R27/R18/R12 — OPEN
+* R11 — CLOSED; R24 — OPEN (APK ELF/zipalign + Redmi SQLCipher runtime PASS; runtime 16KB page size NOT TESTED); R5/R6/R27/R18/R12 — OPEN
 * Репозиторий публичный до 10.14 (решение владельца)
 
 ---
@@ -734,7 +735,7 @@ Voice habits: localStorage.
 5. Новые продуктовые сущности Android **без** ломки PWA financial schemaVersion 2.
 6. Исходники в `android/` того же репозитория; Pages — только PWA allowlist.
 
-Подэтап **10.2.1** принят 03.12.2026. Подэтап **10.2.2** принят 03.12.2026; отчёт: `docs/android/STAGE_10_2_2_ANDROID_SCAFFOLD.md`. R11 закрыт после успешного Actions Pages deploy. Следующий: **10.2.3** — только по отдельному заданию.
+Подэтап **10.2.1** принят 03.12.2026. Подэтап **10.2.2** принят 03.12.2026. Подэтап **10.2.3** принят 04.12.2026; отчёт: `docs/android/STAGE_10_2_3_ENCRYPTED_STORAGE.md`. R24 OPEN (runtime 16KB NOT TESTED).
 
 ---
 
@@ -782,3 +783,4 @@ Voice habits: localStorage.
 | 2026-12-03 | Этап 10.1 | Аудит и проектирование native Android: docs/android/*; независимая проверка документации; устранение замечаний; утверждение архитектуры владельцем (SQLCipher CE + Keystore, signed owner grant, schema v2, полный scope APK) | Приёмка владельцем 03.12.2026 — DONE. `npm test` 138/138. Код PWA не менялся. Этап 9 OPTIONAL. Этап 10.2 не начинался |
 | 2026-12-03 | Этап 10.2.1 | Pre-flight: матрица AGP 8.10.1 / Gradle 8.11.1 / Kotlin 2.2.10 / SQLCipher CE 4.21.0 / Room 2.6.1+generateKotlin / compileSdk 36; внешний stack-probe (debug/release/R8/lint/tests); Pages allowlist→deploy-pages | Приёмка владельцем 03.12.2026 — DONE. `npm test` 138/138. Код PWA не менялся. R24/R11 и др. открыты. 10.2.2 не начат |
 | 2026-12-03 | Этап 10.2.2 | Базовый Android-проект `android/`: pins 10.2.1, Compose shell, DataStore темы, backup/dataExtraction, OSS notices; Pages allowlist; BlueStacks 14/14; Redmi 10/10 | DONE — приёмка владельцем. R11 CLOSED (Actions deploy 47206049882). Repo public до 10.14. R24 и др. открыты |
+| 2026-12-04 | Этап 10.2.3 | Room + SQLCipher CE + Keystore DEK; probe schema; Debug self-check; fail-closed; Redmi reboot/Upgrade B/Release R8; emulator instrumented 5/5; unit 6/6 | DONE — приёмка владельцем. Runtime 16KB / Upgrade A / androidTest на Redmi NOT TESTED. R24 OPEN. `npm test` 138/138 |

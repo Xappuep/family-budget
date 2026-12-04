@@ -1,10 +1,10 @@
 # Android Architecture — Family Budget (проектирование 10.1)
 
 Статус этапа 10.1: **DONE** (03.12.2026).
-Этап **10.2** — IN PROGRESS; подэтап **10.2.1** — **DONE** (приёмка **03.12.2026**).
-Android-проект **ещё не** создан (10.2.2 — по отдельному заданию).
+Этап **10.2** — IN PROGRESS; **10.2.1 DONE**; **10.2.2 DONE** (03.12.2026); **10.2.3 DONE** (04.12.2026).
+Android-проект: каталог `android/` (каркас 10.2.2 опубликован).
 Дата согласования архитектуры: **03.12.2026**.
-**Утверждённые pins** (`STAGE_10_2_1_PREFLIGHT.md` §4): JDK Temurin **17.0.20**; Gradle **8.11.1**; AGP **8.10.1**; Kotlin / Compose Compiler **2.2.10**; KSP **2.2.10-2.0.2**; Compose BOM **2025.10.01** (UI **1.9.4**, Material3 **1.4.0**); Room **2.6.1** + `room.generateKotlin=true`; SQLCipher CE **4.21.0**; AndroidX SQLite **2.7.0**; DataStore **1.1.1**; Coroutines **1.10.1**; Lifecycle direct **2.8.7** / resolved **2.9.4**; Activity Compose **1.9.3**; minSdk **26** / targetSdk **35** / compileSdk **36**.
+**Утверждённые pins** (`STAGE_10_2_1_PREFLIGHT.md` §4): JDK Temurin **17.0.20**; Gradle **8.11.1**; AGP **8.10.1**; Kotlin / Compose Compiler **2.2.10**; KSP **2.2.10-2.0.2**; Compose BOM **2025.10.01** (UI **1.9.4**, Material3 **1.4.0**); Room **2.6.1** + `room.generateKotlin=true`; SQLCipher CE **4.21.0**; AndroidX SQLite **2.7.0**; DataStore **1.1.1**; Coroutines **1.10.1**; Lifecycle **2.9.4**; Activity Compose **1.9.3**; minSdk **26** / targetSdk **35** / compileSdk **36**.
 
 Целевое устройство приёмки: **Xiaomi Redmi Note 10 Pro, Android 13 (API 33)**.
 Дистрибуция: **прямое распространение APK** (local-first).

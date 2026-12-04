@@ -28,6 +28,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.xappuep.familybudget.R
+import com.xappuep.familybudget.StorageUiStatus
 import com.xappuep.familybudget.data.preferences.ThemeMode
 import com.xappuep.familybudget.ui.navigation.AppDestination
 import com.xappuep.familybudget.ui.screens.GoalsScreen
@@ -41,6 +42,8 @@ import com.xappuep.familybudget.ui.screens.OperationsScreen
 fun FamilyBudgetAppShell(
     themeMode: ThemeMode,
     onThemeModeChange: (ThemeMode) -> Unit,
+    storageStatus: StorageUiStatus,
+    onRetryStorage: () -> Unit,
 ) {
     var destination by rememberSaveable { mutableStateOf(AppDestination.HOME) }
     var showAddDialog by rememberSaveable { mutableStateOf(false) }
@@ -117,6 +120,8 @@ fun FamilyBudgetAppShell(
                     themeMode = themeMode,
                     onThemeModeChange = onThemeModeChange,
                     onOpenLicenses = { showLicenses = true },
+                    storageStatus = storageStatus,
+                    onRetryStorage = onRetryStorage,
                     modifier = contentModifier,
                 )
         }

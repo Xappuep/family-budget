@@ -123,8 +123,14 @@
 
 ## R24. SQLCipher CE / 16KB pages / license / version pins
 
-**Митигация:** утверждённый стек 10.2.1 (SQLCipher CE **4.21.0**, sqlite **2.7.0**, Room **2.6.1**+generateKotlin, AGP **8.10.1**, compileSdk **36**) — сборка probe OK. Runtime SQLCipher / Keystore / 16 KB pages — **10.2.2–10.2.3**; на устройстве **не** подтверждено.
-**Статус:** **открыт**.
+**Митигация (актуально после приёмки 10.2.3, 04.12.2026):**
+- Стек 10.2.1 утверждён; SQLCipher CE 4.21.0 + Keystore + Room в продукте.
+- `zipalign -c -P 16` Debug/Release **PASS**; ELF LOAD ≥16KB arm64-v8a (вкл. `libsqlcipher.so`) **PASS**.
+- Runtime SQLCipher/Keystore на Redmi **PASS** (Debug self-check + Release 0.1.2/3 R8).
+- **Остаток:** runtime поведение на устройстве/эмуляторе с **PAGE_SIZE=16KB** — **NOT TESTED** (нет подходящего окружения; Redmi = 4KB).
+- **Меры:** при появлении 16KB test device/emulator — smoke open DB + self-check/instrumented; до 10.14 не закрывать R24 без этого доказательства; следить за обновлениями sqlcipher-android/NDK alignment.
+
+**Статус:** **OPEN**. См. `STAGE_10_2_3_ENCRYPTED_STORAGE.md`.
 
 ## R25. Scope cut
 

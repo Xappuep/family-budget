@@ -1,0 +1,29 @@
+{
+  "application": "Семейный бюджет",
+  "version": 2,
+  "exportedAt": "2026-12-05T15:00:00.000Z",
+  "data": {
+    "schemaVersion": 2,
+    "accounts": [
+      {"id": "acc-a-cash", "name": "Наличные A", "openingBalance": 500000},
+      {"id": "acc-a-card", "name": "Карта A", "openingBalance": 10000000, "createdAt": "2026-01-01T10:00:00.000Z"},
+      {"id": "acc-a-save", "name": "Копилка A", "openingBalance": 0, "createdAt": "2026-06-01T00:00:00.000Z"}
+    ],
+    "transfers": [
+      {"id": "tr-a-1", "date": "2026-10-10", "fromAccountId": "acc-a-card", "toAccountId": "acc-a-cash", "amount": 200000, "comment": "снятие"},
+      {"id": "tr-a-2", "date": "2026-11-05", "fromAccountId": "acc-a-card", "toAccountId": "acc-a-save", "amount": 1500000, "comment": "отложить"},
+      {"id": "tr-a-3", "date": "2026-12-01", "fromAccountId": "acc-a-save", "toAccountId": "acc-a-card", "amount": 100000, "comment": "вернуть"}
+    ],
+    "transactions": [
+      {"id": "tx-a-in-1", "date": "2026-10-01", "type": "income", "amount": 8000000, "accountId": "acc-a-card", "category": "Зарплата", "member": "Анна", "comment": "октябрь"},
+      {"id": "tx-a-in-2", "date": "2026-11-01", "type": "income", "amount": 8000000, "accountId": "acc-a-card", "category": "Зарплата", "member": "Анна", "comment": "ноябрь"},
+      {"id": "tx-a-in-3", "date": "2026-12-01", "type": "income", "amount": 250000, "accountId": "acc-a-cash", "category": "Подарки", "member": "Борис", "comment": ""},
+      {"id": "tx-a-ex-1", "date": "2026-10-15", "type": "expense", "amount": 450000, "accountId": "acc-a-card", "category": "Продукты", "member": "Анна", "comment": "магазин"},
+      {"id": "tx-a-ex-2", "date": "2026-11-01", "type": "expense", "amount": 12000, "accountId": "acc-a-cash", "category": "Транспорт", "member": "", "comment": ""},
+      {"id": "tx-a-ex-3", "date": "2026-11-20", "type": "expense", "amount": 89000, "accountId": "acc-a-card", "category": "Продукты", "member": "Борис", "comment": ""},
+      {"id": "tx-a-ex-4", "date": "2026-12-03", "type": "expense", "amount": 350000, "accountId": "acc-a-card", "category": "Коммунальные", "member": "Анна", "comment": "декабрь"}
+    ],
+    "goals": [],
+    "contributions": []
+  }
+}

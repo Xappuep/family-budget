@@ -1,0 +1,2410 @@
+{
+  "meta": {
+    "stage": "10.3",
+    "generatedBy": "scripts/finance-golden-run.mjs",
+    "note": "Amounts are integer kopecks. asOf overrides PWA getLocalDateString for savings/normalize.",
+    "fixtures": {
+      "A": {
+        "id": "A",
+        "file": "docs/android/synth-fixtures/SYNTH_budget_basic_v2_for_103.json",
+        "accounts": 3,
+        "transactions": 7,
+        "transfers": 3,
+        "goals": 0,
+        "contributions": 0,
+        "schemaVersion": 2
+      },
+      "B": {
+        "id": "B",
+        "file": "docs/android/synth-fixtures/SYNTH_extended_v2_for_1029.json",
+        "accounts": 4,
+        "transactions": 6,
+        "transfers": 4,
+        "goals": 4,
+        "contributions": 5,
+        "schemaVersion": 2
+      },
+      "C": {
+        "id": "C",
+        "file": "docs/android/synth-fixtures/SYNTH_calc_edge_v2_for_103.json",
+        "accounts": 3,
+        "transactions": 6,
+        "transfers": 4,
+        "goals": 4,
+        "contributions": 6,
+        "schemaVersion": 2
+      }
+    },
+    "asOfDates": [
+      "2026-11-01",
+      "2026-12-05",
+      "2027-01-01"
+    ]
+  },
+  "results": {
+    "A": {
+      "2026-11-01": {
+        "asOf": "2026-11-01",
+        "monthRange": {
+          "from": "2026-11-01",
+          "to": "2026-11-30"
+        },
+        "accountBalances": {
+          "acc-a-cash": 938000,
+          "acc-a-card": 23511000,
+          "acc-a-save": 1400000
+        },
+        "summaryAll": {
+          "income": 16250000,
+          "expense": 901000,
+          "balance": 15349000,
+          "savings": 0,
+          "incomeCount": 3,
+          "expenseCount": 4
+        },
+        "summaryMonth": {
+          "income": 8000000,
+          "expense": 101000,
+          "balance": 7899000,
+          "savings": 0,
+          "incomeCount": 1,
+          "expenseCount": 2
+        },
+        "categoryExpense": [
+          {
+            "name": "Продукты",
+            "amount": 539000
+          },
+          {
+            "name": "Коммунальные",
+            "amount": 350000
+          },
+          {
+            "name": "Транспорт",
+            "amount": 12000
+          }
+        ],
+        "categoryIncome": [
+          {
+            "name": "Зарплата",
+            "amount": 16000000
+          },
+          {
+            "name": "Подарки",
+            "amount": 250000
+          }
+        ],
+        "categoryExpenseMonth": [
+          {
+            "name": "Продукты",
+            "amount": 89000
+          },
+          {
+            "name": "Транспорт",
+            "amount": 12000
+          }
+        ],
+        "categoryIncomeMonth": [
+          {
+            "name": "Зарплата",
+            "amount": 8000000
+          }
+        ],
+        "deposits": {},
+        "credits": {},
+        "creditSchedules": {},
+        "goalCurrentAmounts": {}
+      },
+      "2026-12-05": {
+        "asOf": "2026-12-05",
+        "monthRange": {
+          "from": "2026-12-01",
+          "to": "2026-12-31"
+        },
+        "accountBalances": {
+          "acc-a-cash": 938000,
+          "acc-a-card": 23511000,
+          "acc-a-save": 1400000
+        },
+        "summaryAll": {
+          "income": 16250000,
+          "expense": 901000,
+          "balance": 15349000,
+          "savings": 0,
+          "incomeCount": 3,
+          "expenseCount": 4
+        },
+        "summaryMonth": {
+          "income": 250000,
+          "expense": 350000,
+          "balance": -100000,
+          "savings": 0,
+          "incomeCount": 1,
+          "expenseCount": 1
+        },
+        "categoryExpense": [
+          {
+            "name": "Продукты",
+            "amount": 539000
+          },
+          {
+            "name": "Коммунальные",
+            "amount": 350000
+          },
+          {
+            "name": "Транспорт",
+            "amount": 12000
+          }
+        ],
+        "categoryIncome": [
+          {
+            "name": "Зарплата",
+            "amount": 16000000
+          },
+          {
+            "name": "Подарки",
+            "amount": 250000
+          }
+        ],
+        "categoryExpenseMonth": [
+          {
+            "name": "Коммунальные",
+            "amount": 350000
+          }
+        ],
+        "categoryIncomeMonth": [
+          {
+            "name": "Подарки",
+            "amount": 250000
+          }
+        ],
+        "deposits": {},
+        "credits": {},
+        "creditSchedules": {},
+        "goalCurrentAmounts": {}
+      },
+      "2027-01-01": {
+        "asOf": "2027-01-01",
+        "monthRange": {
+          "from": "2027-01-01",
+          "to": "2027-01-31"
+        },
+        "accountBalances": {
+          "acc-a-cash": 938000,
+          "acc-a-card": 23511000,
+          "acc-a-save": 1400000
+        },
+        "summaryAll": {
+          "income": 16250000,
+          "expense": 901000,
+          "balance": 15349000,
+          "savings": 0,
+          "incomeCount": 3,
+          "expenseCount": 4
+        },
+        "summaryMonth": {
+          "income": 0,
+          "expense": 0,
+          "balance": 0,
+          "savings": 0,
+          "incomeCount": 0,
+          "expenseCount": 0
+        },
+        "categoryExpense": [
+          {
+            "name": "Продукты",
+            "amount": 539000
+          },
+          {
+            "name": "Коммунальные",
+            "amount": 350000
+          },
+          {
+            "name": "Транспорт",
+            "amount": 12000
+          }
+        ],
+        "categoryIncome": [
+          {
+            "name": "Зарплата",
+            "amount": 16000000
+          },
+          {
+            "name": "Подарки",
+            "amount": 250000
+          }
+        ],
+        "categoryExpenseMonth": [],
+        "categoryIncomeMonth": [],
+        "deposits": {},
+        "credits": {},
+        "creditSchedules": {},
+        "goalCurrentAmounts": {}
+      }
+    },
+    "B": {
+      "2026-11-01": {
+        "asOf": "2026-11-01",
+        "monthRange": {
+          "from": "2026-11-01",
+          "to": "2026-11-30"
+        },
+        "accountBalances": {
+          "acc-ext-cash": 1405100,
+          "acc-ext-card": 21143211,
+          "acc-ext-reserve": 4900000,
+          "acc-ext-joint": -1065000
+        },
+        "summaryAll": {
+          "income": 12350000,
+          "expense": 3061689,
+          "balance": 9288311,
+          "savings": 10050000,
+          "incomeCount": 2,
+          "expenseCount": 4
+        },
+        "summaryMonth": {
+          "income": 0,
+          "expense": 2604900,
+          "balance": -2604900,
+          "savings": 10050000,
+          "incomeCount": 0,
+          "expenseCount": 3
+        },
+        "categoryExpense": [
+          {
+            "name": "Здоровье",
+            "amount": 2500000
+          },
+          {
+            "name": "Продукты",
+            "amount": 456789
+          },
+          {
+            "name": "Коммунальные",
+            "amount": 85000
+          },
+          {
+            "name": "Транспорт",
+            "amount": 19900
+          }
+        ],
+        "categoryIncome": [
+          {
+            "name": "Зарплата",
+            "amount": 12000000
+          },
+          {
+            "name": "Подарки",
+            "amount": 350000
+          }
+        ],
+        "categoryExpenseMonth": [
+          {
+            "name": "Здоровье",
+            "amount": 2500000
+          },
+          {
+            "name": "Коммунальные",
+            "amount": 85000
+          },
+          {
+            "name": "Транспорт",
+            "amount": 19900
+          }
+        ],
+        "categoryIncomeMonth": [],
+        "deposits": {
+          "g-ext-dep-1": {
+            "principal": 10000000,
+            "interest": 0,
+            "total": 10000000
+          },
+          "g-ext-dep-2": {
+            "principal": 50000,
+            "interest": 0,
+            "total": 50000
+          }
+        },
+        "credits": {
+          "g-ext-cred-1": {
+            "currentAmount": 8500000
+          },
+          "g-ext-cred-2": {
+            "currentAmount": 1000000
+          }
+        },
+        "creditSchedules": {
+          "g-ext-cred-1": {
+            "initialBalance": 71500000,
+            "monthlyPayment": 2690436,
+            "totalInterest": 11903537,
+            "totalPayment": 83403537,
+            "rows": [
+              {
+                "number": 1,
+                "date": "2026-12-01",
+                "payment": 2690436,
+                "principal": 1981394,
+                "interest": 709042,
+                "balance": 69518606
+              },
+              {
+                "number": 2,
+                "date": "2027-01-01",
+                "payment": 2690436,
+                "principal": 2001043,
+                "interest": 689393,
+                "balance": 67517563
+              },
+              {
+                "number": 3,
+                "date": "2027-02-01",
+                "payment": 2690436,
+                "principal": 2020887,
+                "interest": 669549,
+                "balance": 65496676
+              },
+              {
+                "number": 4,
+                "date": "2027-03-01",
+                "payment": 2690436,
+                "principal": 2040927,
+                "interest": 649509,
+                "balance": 63455749
+              },
+              {
+                "number": 5,
+                "date": "2027-04-01",
+                "payment": 2690436,
+                "principal": 2061166,
+                "interest": 629270,
+                "balance": 61394583
+              },
+              {
+                "number": 6,
+                "date": "2027-05-01",
+                "payment": 2690436,
+                "principal": 2081606,
+                "interest": 608830,
+                "balance": 59312977
+              },
+              {
+                "number": 7,
+                "date": "2027-06-01",
+                "payment": 2690436,
+                "principal": 2102249,
+                "interest": 588187,
+                "balance": 57210728
+              },
+              {
+                "number": 8,
+                "date": "2027-07-01",
+                "payment": 2690436,
+                "principal": 2123096,
+                "interest": 567340,
+                "balance": 55087632
+              },
+              {
+                "number": 9,
+                "date": "2027-08-01",
+                "payment": 2690436,
+                "principal": 2144150,
+                "interest": 546286,
+                "balance": 52943482
+              },
+              {
+                "number": 10,
+                "date": "2027-09-01",
+                "payment": 2690436,
+                "principal": 2165413,
+                "interest": 525023,
+                "balance": 50778069
+              },
+              {
+                "number": 11,
+                "date": "2027-10-01",
+                "payment": 2690436,
+                "principal": 2186887,
+                "interest": 503549,
+                "balance": 48591182
+              },
+              {
+                "number": 12,
+                "date": "2027-11-01",
+                "payment": 2690436,
+                "principal": 2208573,
+                "interest": 481863,
+                "balance": 46382609
+              },
+              {
+                "number": 13,
+                "date": "2027-12-01",
+                "payment": 2690436,
+                "principal": 2230475,
+                "interest": 459961,
+                "balance": 44152134
+              },
+              {
+                "number": 14,
+                "date": "2028-01-01",
+                "payment": 2690436,
+                "principal": 2252594,
+                "interest": 437842,
+                "balance": 41899540
+              },
+              {
+                "number": 15,
+                "date": "2028-02-01",
+                "payment": 2690436,
+                "principal": 2274932,
+                "interest": 415504,
+                "balance": 39624608
+              },
+              {
+                "number": 16,
+                "date": "2028-03-01",
+                "payment": 2690436,
+                "principal": 2297492,
+                "interest": 392944,
+                "balance": 37327116
+              },
+              {
+                "number": 17,
+                "date": "2028-04-01",
+                "payment": 2690436,
+                "principal": 2320275,
+                "interest": 370161,
+                "balance": 35006841
+              },
+              {
+                "number": 18,
+                "date": "2028-05-01",
+                "payment": 2690436,
+                "principal": 2343285,
+                "interest": 347151,
+                "balance": 32663556
+              },
+              {
+                "number": 19,
+                "date": "2028-06-01",
+                "payment": 2690436,
+                "principal": 2366522,
+                "interest": 323914,
+                "balance": 30297034
+              },
+              {
+                "number": 20,
+                "date": "2028-07-01",
+                "payment": 2690436,
+                "principal": 2389990,
+                "interest": 300446,
+                "balance": 27907044
+              },
+              {
+                "number": 21,
+                "date": "2028-08-01",
+                "payment": 2690436,
+                "principal": 2413691,
+                "interest": 276745,
+                "balance": 25493353
+              },
+              {
+                "number": 22,
+                "date": "2028-09-01",
+                "payment": 2690436,
+                "principal": 2437627,
+                "interest": 252809,
+                "balance": 23055726
+              },
+              {
+                "number": 23,
+                "date": "2028-10-01",
+                "payment": 2690436,
+                "principal": 2461800,
+                "interest": 228636,
+                "balance": 20593926
+              },
+              {
+                "number": 24,
+                "date": "2028-11-01",
+                "payment": 2690436,
+                "principal": 2486213,
+                "interest": 204223,
+                "balance": 18107713
+              },
+              {
+                "number": 25,
+                "date": "2028-12-01",
+                "payment": 2690436,
+                "principal": 2510868,
+                "interest": 179568,
+                "balance": 15596845
+              },
+              {
+                "number": 26,
+                "date": "2029-01-01",
+                "payment": 2690436,
+                "principal": 2535767,
+                "interest": 154669,
+                "balance": 13061078
+              },
+              {
+                "number": 27,
+                "date": "2029-02-01",
+                "payment": 2690436,
+                "principal": 2560914,
+                "interest": 129522,
+                "balance": 10500164
+              },
+              {
+                "number": 28,
+                "date": "2029-03-01",
+                "payment": 2690436,
+                "principal": 2586309,
+                "interest": 104127,
+                "balance": 7913855
+              },
+              {
+                "number": 29,
+                "date": "2029-04-01",
+                "payment": 2690436,
+                "principal": 2611957,
+                "interest": 78479,
+                "balance": 5301898
+              },
+              {
+                "number": 30,
+                "date": "2029-05-01",
+                "payment": 2690436,
+                "principal": 2637859,
+                "interest": 52577,
+                "balance": 2664039
+              },
+              {
+                "number": 31,
+                "date": "2029-06-01",
+                "payment": 2690457,
+                "principal": 2664039,
+                "interest": 26418,
+                "balance": 0
+              }
+            ]
+          },
+          "g-ext-cred-2": {
+            "initialBalance": 11000000,
+            "monthlyPayment": 785714,
+            "totalInterest": 0,
+            "totalPayment": 11000000,
+            "rows": [
+              {
+                "number": 1,
+                "date": "2026-12-01",
+                "payment": 785714,
+                "principal": 785714,
+                "interest": 0,
+                "balance": 10214286
+              },
+              {
+                "number": 2,
+                "date": "2027-01-01",
+                "payment": 785714,
+                "principal": 785714,
+                "interest": 0,
+                "balance": 9428572
+              },
+              {
+                "number": 3,
+                "date": "2027-02-01",
+                "payment": 785714,
+                "principal": 785714,
+                "interest": 0,
+                "balance": 8642858
+              },
+              {
+                "number": 4,
+                "date": "2027-03-01",
+                "payment": 785714,
+                "principal": 785714,
+                "interest": 0,
+                "balance": 7857144
+              },
+              {
+                "number": 5,
+                "date": "2027-04-01",
+                "payment": 785714,
+                "principal": 785714,
+                "interest": 0,
+                "balance": 7071430
+              },
+              {
+                "number": 6,
+                "date": "2027-05-01",
+                "payment": 785714,
+                "principal": 785714,
+                "interest": 0,
+                "balance": 6285716
+              },
+              {
+                "number": 7,
+                "date": "2027-06-01",
+                "payment": 785714,
+                "principal": 785714,
+                "interest": 0,
+                "balance": 5500002
+              },
+              {
+                "number": 8,
+                "date": "2027-07-01",
+                "payment": 785714,
+                "principal": 785714,
+                "interest": 0,
+                "balance": 4714288
+              },
+              {
+                "number": 9,
+                "date": "2027-08-01",
+                "payment": 785714,
+                "principal": 785714,
+                "interest": 0,
+                "balance": 3928574
+              },
+              {
+                "number": 10,
+                "date": "2027-09-01",
+                "payment": 785714,
+                "principal": 785714,
+                "interest": 0,
+                "balance": 3142860
+              },
+              {
+                "number": 11,
+                "date": "2027-10-01",
+                "payment": 785714,
+                "principal": 785714,
+                "interest": 0,
+                "balance": 2357146
+              },
+              {
+                "number": 12,
+                "date": "2027-11-01",
+                "payment": 785714,
+                "principal": 785714,
+                "interest": 0,
+                "balance": 1571432
+              },
+              {
+                "number": 13,
+                "date": "2027-12-01",
+                "payment": 785714,
+                "principal": 785714,
+                "interest": 0,
+                "balance": 785718
+              },
+              {
+                "number": 14,
+                "date": "2027-12-31",
+                "payment": 785718,
+                "principal": 785718,
+                "interest": 0,
+                "balance": 0
+              }
+            ]
+          }
+        },
+        "goalCurrentAmounts": {
+          "g-ext-dep-1": 10000000,
+          "g-ext-dep-2": 50000,
+          "g-ext-cred-1": 8500000,
+          "g-ext-cred-2": 1000000
+        }
+      },
+      "2026-12-05": {
+        "asOf": "2026-12-05",
+        "monthRange": {
+          "from": "2026-12-01",
+          "to": "2026-12-31"
+        },
+        "accountBalances": {
+          "acc-ext-cash": 1405100,
+          "acc-ext-card": 21143211,
+          "acc-ext-reserve": 4900000,
+          "acc-ext-joint": -1065000
+        },
+        "summaryAll": {
+          "income": 12350000,
+          "expense": 3061689,
+          "balance": 9288311,
+          "savings": 11710547,
+          "incomeCount": 2,
+          "expenseCount": 4
+        },
+        "summaryMonth": {
+          "income": 0,
+          "expense": 0,
+          "balance": 0,
+          "savings": 11710547,
+          "incomeCount": 0,
+          "expenseCount": 0
+        },
+        "categoryExpense": [
+          {
+            "name": "Здоровье",
+            "amount": 2500000
+          },
+          {
+            "name": "Продукты",
+            "amount": 456789
+          },
+          {
+            "name": "Коммунальные",
+            "amount": 85000
+          },
+          {
+            "name": "Транспорт",
+            "amount": 19900
+          }
+        ],
+        "categoryIncome": [
+          {
+            "name": "Зарплата",
+            "amount": 12000000
+          },
+          {
+            "name": "Подарки",
+            "amount": 350000
+          }
+        ],
+        "categoryExpenseMonth": [],
+        "categoryIncomeMonth": [],
+        "deposits": {
+          "g-ext-dep-1": {
+            "principal": 11500000,
+            "interest": 160547,
+            "total": 11660547
+          },
+          "g-ext-dep-2": {
+            "principal": 50000,
+            "interest": 0,
+            "total": 50000
+          }
+        },
+        "credits": {
+          "g-ext-cred-1": {
+            "currentAmount": 8500000
+          },
+          "g-ext-cred-2": {
+            "currentAmount": 1000000
+          }
+        },
+        "creditSchedules": {
+          "g-ext-cred-1": {
+            "initialBalance": 71500000,
+            "monthlyPayment": 2767118,
+            "totalInterest": 11513551,
+            "totalPayment": 83013551,
+            "rows": [
+              {
+                "number": 1,
+                "date": "2027-01-01",
+                "payment": 2767118,
+                "principal": 2058076,
+                "interest": 709042,
+                "balance": 69441924
+              },
+              {
+                "number": 2,
+                "date": "2027-02-01",
+                "payment": 2767118,
+                "principal": 2078486,
+                "interest": 688632,
+                "balance": 67363438
+              },
+              {
+                "number": 3,
+                "date": "2027-03-01",
+                "payment": 2767118,
+                "principal": 2099097,
+                "interest": 668021,
+                "balance": 65264341
+              },
+              {
+                "number": 4,
+                "date": "2027-04-01",
+                "payment": 2767118,
+                "principal": 2119913,
+                "interest": 647205,
+                "balance": 63144428
+              },
+              {
+                "number": 5,
+                "date": "2027-05-01",
+                "payment": 2767118,
+                "principal": 2140936,
+                "interest": 626182,
+                "balance": 61003492
+              },
+              {
+                "number": 6,
+                "date": "2027-06-01",
+                "payment": 2767118,
+                "principal": 2162167,
+                "interest": 604951,
+                "balance": 58841325
+              },
+              {
+                "number": 7,
+                "date": "2027-07-01",
+                "payment": 2767118,
+                "principal": 2183608,
+                "interest": 583510,
+                "balance": 56657717
+              },
+              {
+                "number": 8,
+                "date": "2027-08-01",
+                "payment": 2767118,
+                "principal": 2205262,
+                "interest": 561856,
+                "balance": 54452455
+              },
+              {
+                "number": 9,
+                "date": "2027-09-01",
+                "payment": 2767118,
+                "principal": 2227131,
+                "interest": 539987,
+                "balance": 52225324
+              },
+              {
+                "number": 10,
+                "date": "2027-10-01",
+                "payment": 2767118,
+                "principal": 2249217,
+                "interest": 517901,
+                "balance": 49976107
+              },
+              {
+                "number": 11,
+                "date": "2027-11-01",
+                "payment": 2767118,
+                "principal": 2271522,
+                "interest": 495596,
+                "balance": 47704585
+              },
+              {
+                "number": 12,
+                "date": "2027-12-01",
+                "payment": 2767118,
+                "principal": 2294048,
+                "interest": 473070,
+                "balance": 45410537
+              },
+              {
+                "number": 13,
+                "date": "2028-01-01",
+                "payment": 2767118,
+                "principal": 2316797,
+                "interest": 450321,
+                "balance": 43093740
+              },
+              {
+                "number": 14,
+                "date": "2028-02-01",
+                "payment": 2767118,
+                "principal": 2339772,
+                "interest": 427346,
+                "balance": 40753968
+              },
+              {
+                "number": 15,
+                "date": "2028-03-01",
+                "payment": 2767118,
+                "principal": 2362974,
+                "interest": 404144,
+                "balance": 38390994
+              },
+              {
+                "number": 16,
+                "date": "2028-04-01",
+                "payment": 2767118,
+                "principal": 2386407,
+                "interest": 380711,
+                "balance": 36004587
+              },
+              {
+                "number": 17,
+                "date": "2028-05-01",
+                "payment": 2767118,
+                "principal": 2410073,
+                "interest": 357045,
+                "balance": 33594514
+              },
+              {
+                "number": 18,
+                "date": "2028-06-01",
+                "payment": 2767118,
+                "principal": 2433972,
+                "interest": 333146,
+                "balance": 31160542
+              },
+              {
+                "number": 19,
+                "date": "2028-07-01",
+                "payment": 2767118,
+                "principal": 2458109,
+                "interest": 309009,
+                "balance": 28702433
+              },
+              {
+                "number": 20,
+                "date": "2028-08-01",
+                "payment": 2767118,
+                "principal": 2482486,
+                "interest": 284632,
+                "balance": 26219947
+              },
+              {
+                "number": 21,
+                "date": "2028-09-01",
+                "payment": 2767118,
+                "principal": 2507104,
+                "interest": 260014,
+                "balance": 23712843
+              },
+              {
+                "number": 22,
+                "date": "2028-10-01",
+                "payment": 2767118,
+                "principal": 2531966,
+                "interest": 235152,
+                "balance": 21180877
+              },
+              {
+                "number": 23,
+                "date": "2028-11-01",
+                "payment": 2767118,
+                "principal": 2557074,
+                "interest": 210044,
+                "balance": 18623803
+              },
+              {
+                "number": 24,
+                "date": "2028-12-01",
+                "payment": 2767118,
+                "principal": 2582432,
+                "interest": 184686,
+                "balance": 16041371
+              },
+              {
+                "number": 25,
+                "date": "2029-01-01",
+                "payment": 2767118,
+                "principal": 2608041,
+                "interest": 159077,
+                "balance": 13433330
+              },
+              {
+                "number": 26,
+                "date": "2029-02-01",
+                "payment": 2767118,
+                "principal": 2633904,
+                "interest": 133214,
+                "balance": 10799426
+              },
+              {
+                "number": 27,
+                "date": "2029-03-01",
+                "payment": 2767118,
+                "principal": 2660024,
+                "interest": 107094,
+                "balance": 8139402
+              },
+              {
+                "number": 28,
+                "date": "2029-04-01",
+                "payment": 2767118,
+                "principal": 2686402,
+                "interest": 80716,
+                "balance": 5453000
+              },
+              {
+                "number": 29,
+                "date": "2029-05-01",
+                "payment": 2767118,
+                "principal": 2713042,
+                "interest": 54076,
+                "balance": 2739958
+              },
+              {
+                "number": 30,
+                "date": "2029-06-01",
+                "payment": 2767129,
+                "principal": 2739958,
+                "interest": 27171,
+                "balance": 0
+              }
+            ]
+          },
+          "g-ext-cred-2": {
+            "initialBalance": 11000000,
+            "monthlyPayment": 846154,
+            "totalInterest": 0,
+            "totalPayment": 11000000,
+            "rows": [
+              {
+                "number": 1,
+                "date": "2027-01-01",
+                "payment": 846154,
+                "principal": 846154,
+                "interest": 0,
+                "balance": 10153846
+              },
+              {
+                "number": 2,
+                "date": "2027-02-01",
+                "payment": 846154,
+                "principal": 846154,
+                "interest": 0,
+                "balance": 9307692
+              },
+              {
+                "number": 3,
+                "date": "2027-03-01",
+                "payment": 846154,
+                "principal": 846154,
+                "interest": 0,
+                "balance": 8461538
+              },
+              {
+                "number": 4,
+                "date": "2027-04-01",
+                "payment": 846154,
+                "principal": 846154,
+                "interest": 0,
+                "balance": 7615384
+              },
+              {
+                "number": 5,
+                "date": "2027-05-01",
+                "payment": 846154,
+                "principal": 846154,
+                "interest": 0,
+                "balance": 6769230
+              },
+              {
+                "number": 6,
+                "date": "2027-06-01",
+                "payment": 846154,
+                "principal": 846154,
+                "interest": 0,
+                "balance": 5923076
+              },
+              {
+                "number": 7,
+                "date": "2027-07-01",
+                "payment": 846154,
+                "principal": 846154,
+                "interest": 0,
+                "balance": 5076922
+              },
+              {
+                "number": 8,
+                "date": "2027-08-01",
+                "payment": 846154,
+                "principal": 846154,
+                "interest": 0,
+                "balance": 4230768
+              },
+              {
+                "number": 9,
+                "date": "2027-09-01",
+                "payment": 846154,
+                "principal": 846154,
+                "interest": 0,
+                "balance": 3384614
+              },
+              {
+                "number": 10,
+                "date": "2027-10-01",
+                "payment": 846154,
+                "principal": 846154,
+                "interest": 0,
+                "balance": 2538460
+              },
+              {
+                "number": 11,
+                "date": "2027-11-01",
+                "payment": 846154,
+                "principal": 846154,
+                "interest": 0,
+                "balance": 1692306
+              },
+              {
+                "number": 12,
+                "date": "2027-12-01",
+                "payment": 846154,
+                "principal": 846154,
+                "interest": 0,
+                "balance": 846152
+              },
+              {
+                "number": 13,
+                "date": "2027-12-31",
+                "payment": 846152,
+                "principal": 846152,
+                "interest": 0,
+                "balance": 0
+              }
+            ]
+          }
+        },
+        "goalCurrentAmounts": {
+          "g-ext-dep-1": 11660547,
+          "g-ext-dep-2": 50000,
+          "g-ext-cred-1": 8500000,
+          "g-ext-cred-2": 1000000
+        }
+      },
+      "2027-01-01": {
+        "asOf": "2027-01-01",
+        "monthRange": {
+          "from": "2027-01-01",
+          "to": "2027-01-31"
+        },
+        "accountBalances": {
+          "acc-ext-cash": 1405100,
+          "acc-ext-card": 21143211,
+          "acc-ext-reserve": 4900000,
+          "acc-ext-joint": -1065000
+        },
+        "summaryAll": {
+          "income": 12350000,
+          "expense": 3061689,
+          "balance": 9288311,
+          "savings": 11844018,
+          "incomeCount": 2,
+          "expenseCount": 4
+        },
+        "summaryMonth": {
+          "income": 0,
+          "expense": 0,
+          "balance": 0,
+          "savings": 11844018,
+          "incomeCount": 0,
+          "expenseCount": 0
+        },
+        "categoryExpense": [
+          {
+            "name": "Здоровье",
+            "amount": 2500000
+          },
+          {
+            "name": "Продукты",
+            "amount": 456789
+          },
+          {
+            "name": "Коммунальные",
+            "amount": 85000
+          },
+          {
+            "name": "Транспорт",
+            "amount": 19900
+          }
+        ],
+        "categoryIncome": [
+          {
+            "name": "Зарплата",
+            "amount": 12000000
+          },
+          {
+            "name": "Подарки",
+            "amount": 350000
+          }
+        ],
+        "categoryExpenseMonth": [],
+        "categoryIncomeMonth": [],
+        "deposits": {
+          "g-ext-dep-1": {
+            "principal": 11500000,
+            "interest": 294018,
+            "total": 11794018
+          },
+          "g-ext-dep-2": {
+            "principal": 50000,
+            "interest": 0,
+            "total": 50000
+          }
+        },
+        "credits": {
+          "g-ext-cred-1": {
+            "currentAmount": 8500000
+          },
+          "g-ext-cred-2": {
+            "currentAmount": 1000000
+          }
+        },
+        "creditSchedules": {
+          "g-ext-cred-1": {
+            "initialBalance": 71500000,
+            "monthlyPayment": 2849128,
+            "totalInterest": 11124730,
+            "totalPayment": 82624730,
+            "rows": [
+              {
+                "number": 1,
+                "date": "2027-02-01",
+                "payment": 2849128,
+                "principal": 2140086,
+                "interest": 709042,
+                "balance": 69359914
+              },
+              {
+                "number": 2,
+                "date": "2027-03-01",
+                "payment": 2849128,
+                "principal": 2161309,
+                "interest": 687819,
+                "balance": 67198605
+              },
+              {
+                "number": 3,
+                "date": "2027-04-01",
+                "payment": 2849128,
+                "principal": 2182742,
+                "interest": 666386,
+                "balance": 65015863
+              },
+              {
+                "number": 4,
+                "date": "2027-05-01",
+                "payment": 2849128,
+                "principal": 2204387,
+                "interest": 644741,
+                "balance": 62811476
+              },
+              {
+                "number": 5,
+                "date": "2027-06-01",
+                "payment": 2849128,
+                "principal": 2226248,
+                "interest": 622880,
+                "balance": 60585228
+              },
+              {
+                "number": 6,
+                "date": "2027-07-01",
+                "payment": 2849128,
+                "principal": 2248324,
+                "interest": 600804,
+                "balance": 58336904
+              },
+              {
+                "number": 7,
+                "date": "2027-08-01",
+                "payment": 2849128,
+                "principal": 2270620,
+                "interest": 578508,
+                "balance": 56066284
+              },
+              {
+                "number": 8,
+                "date": "2027-09-01",
+                "payment": 2849128,
+                "principal": 2293137,
+                "interest": 555991,
+                "balance": 53773147
+              },
+              {
+                "number": 9,
+                "date": "2027-10-01",
+                "payment": 2849128,
+                "principal": 2315878,
+                "interest": 533250,
+                "balance": 51457269
+              },
+              {
+                "number": 10,
+                "date": "2027-11-01",
+                "payment": 2849128,
+                "principal": 2338843,
+                "interest": 510285,
+                "balance": 49118426
+              },
+              {
+                "number": 11,
+                "date": "2027-12-01",
+                "payment": 2849128,
+                "principal": 2362037,
+                "interest": 487091,
+                "balance": 46756389
+              },
+              {
+                "number": 12,
+                "date": "2028-01-01",
+                "payment": 2849128,
+                "principal": 2385460,
+                "interest": 463668,
+                "balance": 44370929
+              },
+              {
+                "number": 13,
+                "date": "2028-02-01",
+                "payment": 2849128,
+                "principal": 2409116,
+                "interest": 440012,
+                "balance": 41961813
+              },
+              {
+                "number": 14,
+                "date": "2028-03-01",
+                "payment": 2849128,
+                "principal": 2433007,
+                "interest": 416121,
+                "balance": 39528806
+              },
+              {
+                "number": 15,
+                "date": "2028-04-01",
+                "payment": 2849128,
+                "principal": 2457134,
+                "interest": 391994,
+                "balance": 37071672
+              },
+              {
+                "number": 16,
+                "date": "2028-05-01",
+                "payment": 2849128,
+                "principal": 2481501,
+                "interest": 367627,
+                "balance": 34590171
+              },
+              {
+                "number": 17,
+                "date": "2028-06-01",
+                "payment": 2849128,
+                "principal": 2506109,
+                "interest": 343019,
+                "balance": 32084062
+              },
+              {
+                "number": 18,
+                "date": "2028-07-01",
+                "payment": 2849128,
+                "principal": 2530961,
+                "interest": 318167,
+                "balance": 29553101
+              },
+              {
+                "number": 19,
+                "date": "2028-08-01",
+                "payment": 2849128,
+                "principal": 2556060,
+                "interest": 293068,
+                "balance": 26997041
+              },
+              {
+                "number": 20,
+                "date": "2028-09-01",
+                "payment": 2849128,
+                "principal": 2581407,
+                "interest": 267721,
+                "balance": 24415634
+              },
+              {
+                "number": 21,
+                "date": "2028-10-01",
+                "payment": 2849128,
+                "principal": 2607006,
+                "interest": 242122,
+                "balance": 21808628
+              },
+              {
+                "number": 22,
+                "date": "2028-11-01",
+                "payment": 2849128,
+                "principal": 2632859,
+                "interest": 216269,
+                "balance": 19175769
+              },
+              {
+                "number": 23,
+                "date": "2028-12-01",
+                "payment": 2849128,
+                "principal": 2658968,
+                "interest": 190160,
+                "balance": 16516801
+              },
+              {
+                "number": 24,
+                "date": "2029-01-01",
+                "payment": 2849128,
+                "principal": 2685336,
+                "interest": 163792,
+                "balance": 13831465
+              },
+              {
+                "number": 25,
+                "date": "2029-02-01",
+                "payment": 2849128,
+                "principal": 2711966,
+                "interest": 137162,
+                "balance": 11119499
+              },
+              {
+                "number": 26,
+                "date": "2029-03-01",
+                "payment": 2849128,
+                "principal": 2738860,
+                "interest": 110268,
+                "balance": 8380639
+              },
+              {
+                "number": 27,
+                "date": "2029-04-01",
+                "payment": 2849128,
+                "principal": 2766020,
+                "interest": 83108,
+                "balance": 5614619
+              },
+              {
+                "number": 28,
+                "date": "2029-05-01",
+                "payment": 2849128,
+                "principal": 2793450,
+                "interest": 55678,
+                "balance": 2821169
+              },
+              {
+                "number": 29,
+                "date": "2029-06-01",
+                "payment": 2849146,
+                "principal": 2821169,
+                "interest": 27977,
+                "balance": 0
+              }
+            ]
+          },
+          "g-ext-cred-2": {
+            "initialBalance": 11000000,
+            "monthlyPayment": 916667,
+            "totalInterest": 0,
+            "totalPayment": 11000000,
+            "rows": [
+              {
+                "number": 1,
+                "date": "2027-02-01",
+                "payment": 916667,
+                "principal": 916667,
+                "interest": 0,
+                "balance": 10083333
+              },
+              {
+                "number": 2,
+                "date": "2027-03-01",
+                "payment": 916667,
+                "principal": 916667,
+                "interest": 0,
+                "balance": 9166666
+              },
+              {
+                "number": 3,
+                "date": "2027-04-01",
+                "payment": 916667,
+                "principal": 916667,
+                "interest": 0,
+                "balance": 8249999
+              },
+              {
+                "number": 4,
+                "date": "2027-05-01",
+                "payment": 916667,
+                "principal": 916667,
+                "interest": 0,
+                "balance": 7333332
+              },
+              {
+                "number": 5,
+                "date": "2027-06-01",
+                "payment": 916667,
+                "principal": 916667,
+                "interest": 0,
+                "balance": 6416665
+              },
+              {
+                "number": 6,
+                "date": "2027-07-01",
+                "payment": 916667,
+                "principal": 916667,
+                "interest": 0,
+                "balance": 5499998
+              },
+              {
+                "number": 7,
+                "date": "2027-08-01",
+                "payment": 916667,
+                "principal": 916667,
+                "interest": 0,
+                "balance": 4583331
+              },
+              {
+                "number": 8,
+                "date": "2027-09-01",
+                "payment": 916667,
+                "principal": 916667,
+                "interest": 0,
+                "balance": 3666664
+              },
+              {
+                "number": 9,
+                "date": "2027-10-01",
+                "payment": 916667,
+                "principal": 916667,
+                "interest": 0,
+                "balance": 2749997
+              },
+              {
+                "number": 10,
+                "date": "2027-11-01",
+                "payment": 916667,
+                "principal": 916667,
+                "interest": 0,
+                "balance": 1833330
+              },
+              {
+                "number": 11,
+                "date": "2027-12-01",
+                "payment": 916667,
+                "principal": 916667,
+                "interest": 0,
+                "balance": 916663
+              },
+              {
+                "number": 12,
+                "date": "2027-12-31",
+                "payment": 916663,
+                "principal": 916663,
+                "interest": 0,
+                "balance": 0
+              }
+            ]
+          }
+        },
+        "goalCurrentAmounts": {
+          "g-ext-dep-1": 11794018,
+          "g-ext-dep-2": 50000,
+          "g-ext-cred-1": 8500000,
+          "g-ext-cred-2": 1000000
+        }
+      }
+    },
+    "C": {
+      "2026-11-01": {
+        "asOf": "2026-11-01",
+        "monthRange": {
+          "from": "2026-11-01",
+          "to": "2026-11-30"
+        },
+        "accountBalances": {
+          "acc-c-main": 146216667,
+          "acc-c-vault": 99844299901,
+          "acc-c-joint": -2172223
+        },
+        "summaryAll": {
+          "income": 105777777,
+          "expense": 433333,
+          "balance": 105344444,
+          "savings": 94160696959,
+          "incomeCount": 3,
+          "expenseCount": 3
+        },
+        "summaryMonth": {
+          "income": 777777,
+          "expense": 333333,
+          "balance": 444444,
+          "savings": 94160696959,
+          "incomeCount": 1,
+          "expenseCount": 1
+        },
+        "categoryExpense": [
+          {
+            "name": "Продукты",
+            "amount": 333333
+          },
+          {
+            "name": "Комиссии",
+            "amount": 99999
+          },
+          {
+            "name": "Мелочь",
+            "amount": 1
+          }
+        ],
+        "categoryIncome": [
+          {
+            "name": "Премия",
+            "amount": 100000000
+          },
+          {
+            "name": "Зарплата",
+            "amount": 5000000
+          },
+          {
+            "name": "Прочее",
+            "amount": 777777
+          }
+        ],
+        "categoryExpenseMonth": [
+          {
+            "name": "Продукты",
+            "amount": 333333
+          }
+        ],
+        "categoryIncomeMonth": [
+          {
+            "name": "Прочее",
+            "amount": 777777
+          }
+        ],
+        "deposits": {
+          "g-c-dep-monthly": {
+            "principal": 52500000,
+            "interest": 0,
+            "total": 52500000
+          },
+          "g-c-dep-none": {
+            "principal": 80100000000,
+            "interest": 14008196959,
+            "total": 94108196959
+          }
+        },
+        "credits": {
+          "g-c-cred-31": {
+            "currentAmount": 18000000
+          },
+          "g-c-cred-zero": {
+            "currentAmount": 3000000
+          }
+        },
+        "creditSchedules": {
+          "g-c-cred-31": {
+            "initialBalance": 102000000,
+            "monthlyPayment": 8156028,
+            "totalInterest": 12184388,
+            "totalPayment": 114184388,
+            "rows": [
+              {
+                "number": 1,
+                "date": "2026-11-30",
+                "payment": 8156028,
+                "principal": 6583528,
+                "interest": 1572500,
+                "balance": 95416472
+              },
+              {
+                "number": 2,
+                "date": "2026-12-31",
+                "payment": 8156028,
+                "principal": 6685024,
+                "interest": 1471004,
+                "balance": 88731448
+              },
+              {
+                "number": 3,
+                "date": "2027-01-31",
+                "payment": 8156028,
+                "principal": 6788085,
+                "interest": 1367943,
+                "balance": 81943363
+              },
+              {
+                "number": 4,
+                "date": "2027-02-28",
+                "payment": 8156028,
+                "principal": 6892734,
+                "interest": 1263294,
+                "balance": 75050629
+              },
+              {
+                "number": 5,
+                "date": "2027-03-31",
+                "payment": 8156028,
+                "principal": 6998997,
+                "interest": 1157031,
+                "balance": 68051632
+              },
+              {
+                "number": 6,
+                "date": "2027-04-30",
+                "payment": 8156028,
+                "principal": 7106899,
+                "interest": 1049129,
+                "balance": 60944733
+              },
+              {
+                "number": 7,
+                "date": "2027-05-31",
+                "payment": 8156028,
+                "principal": 7216463,
+                "interest": 939565,
+                "balance": 53728270
+              },
+              {
+                "number": 8,
+                "date": "2027-06-30",
+                "payment": 8156028,
+                "principal": 7327717,
+                "interest": 828311,
+                "balance": 46400553
+              },
+              {
+                "number": 9,
+                "date": "2027-07-31",
+                "payment": 8156028,
+                "principal": 7440686,
+                "interest": 715342,
+                "balance": 38959867
+              },
+              {
+                "number": 10,
+                "date": "2027-08-31",
+                "payment": 8156028,
+                "principal": 7555397,
+                "interest": 600631,
+                "balance": 31404470
+              },
+              {
+                "number": 11,
+                "date": "2027-09-30",
+                "payment": 8156028,
+                "principal": 7671876,
+                "interest": 484152,
+                "balance": 23732594
+              },
+              {
+                "number": 12,
+                "date": "2027-10-31",
+                "payment": 8156028,
+                "principal": 7790151,
+                "interest": 365877,
+                "balance": 15942443
+              },
+              {
+                "number": 13,
+                "date": "2027-11-30",
+                "payment": 8156028,
+                "principal": 7910249,
+                "interest": 245779,
+                "balance": 8032194
+              },
+              {
+                "number": 14,
+                "date": "2027-12-31",
+                "payment": 8156024,
+                "principal": 8032194,
+                "interest": 123830,
+                "balance": 0
+              }
+            ]
+          },
+          "g-c-cred-zero": {
+            "initialBalance": 33000000,
+            "monthlyPayment": 4125000,
+            "totalInterest": 0,
+            "totalPayment": 33000000,
+            "rows": [
+              {
+                "number": 1,
+                "date": "2026-11-15",
+                "payment": 4125000,
+                "principal": 4125000,
+                "interest": 0,
+                "balance": 28875000
+              },
+              {
+                "number": 2,
+                "date": "2026-12-15",
+                "payment": 4125000,
+                "principal": 4125000,
+                "interest": 0,
+                "balance": 24750000
+              },
+              {
+                "number": 3,
+                "date": "2027-01-15",
+                "payment": 4125000,
+                "principal": 4125000,
+                "interest": 0,
+                "balance": 20625000
+              },
+              {
+                "number": 4,
+                "date": "2027-02-15",
+                "payment": 4125000,
+                "principal": 4125000,
+                "interest": 0,
+                "balance": 16500000
+              },
+              {
+                "number": 5,
+                "date": "2027-03-15",
+                "payment": 4125000,
+                "principal": 4125000,
+                "interest": 0,
+                "balance": 12375000
+              },
+              {
+                "number": 6,
+                "date": "2027-04-15",
+                "payment": 4125000,
+                "principal": 4125000,
+                "interest": 0,
+                "balance": 8250000
+              },
+              {
+                "number": 7,
+                "date": "2027-05-15",
+                "payment": 4125000,
+                "principal": 4125000,
+                "interest": 0,
+                "balance": 4125000
+              },
+              {
+                "number": 8,
+                "date": "2027-06-15",
+                "payment": 4125000,
+                "principal": 4125000,
+                "interest": 0,
+                "balance": 0
+              }
+            ]
+          }
+        },
+        "goalCurrentAmounts": {
+          "g-c-dep-monthly": 52500000,
+          "g-c-dep-none": 94108196959,
+          "g-c-cred-31": 18000000,
+          "g-c-cred-zero": 3000000
+        }
+      },
+      "2026-12-05": {
+        "asOf": "2026-12-05",
+        "monthRange": {
+          "from": "2026-12-01",
+          "to": "2026-12-31"
+        },
+        "accountBalances": {
+          "acc-c-main": 146216667,
+          "acc-c-vault": 99844299901,
+          "acc-c-joint": -2172223
+        },
+        "summaryAll": {
+          "income": 105777777,
+          "expense": 433333,
+          "balance": 105344444,
+          "savings": 94907908279,
+          "incomeCount": 3,
+          "expenseCount": 3
+        },
+        "summaryMonth": {
+          "income": 5000000,
+          "expense": 1,
+          "balance": 4999999,
+          "savings": 94907908279,
+          "incomeCount": 1,
+          "expenseCount": 1
+        },
+        "categoryExpense": [
+          {
+            "name": "Продукты",
+            "amount": 333333
+          },
+          {
+            "name": "Комиссии",
+            "amount": 99999
+          },
+          {
+            "name": "Мелочь",
+            "amount": 1
+          }
+        ],
+        "categoryIncome": [
+          {
+            "name": "Премия",
+            "amount": 100000000
+          },
+          {
+            "name": "Зарплата",
+            "amount": 5000000
+          },
+          {
+            "name": "Прочее",
+            "amount": 777777
+          }
+        ],
+        "categoryExpenseMonth": [
+          {
+            "name": "Мелочь",
+            "amount": 1
+          }
+        ],
+        "categoryIncomeMonth": [
+          {
+            "name": "Зарплата",
+            "amount": 5000000
+          }
+        ],
+        "deposits": {
+          "g-c-dep-monthly": {
+            "principal": 53500000,
+            "interest": 820471,
+            "total": 54320471
+          },
+          "g-c-dep-none": {
+            "principal": 80100000000,
+            "interest": 14753587808,
+            "total": 94853587808
+          }
+        },
+        "credits": {
+          "g-c-cred-31": {
+            "currentAmount": 18000000
+          },
+          "g-c-cred-zero": {
+            "currentAmount": 3000000
+          }
+        },
+        "creditSchedules": {
+          "g-c-cred-31": {
+            "initialBalance": 102000000,
+            "monthlyPayment": 8718776,
+            "totalInterest": 11344086,
+            "totalPayment": 113344086,
+            "rows": [
+              {
+                "number": 1,
+                "date": "2026-12-31",
+                "payment": 8718776,
+                "principal": 7146276,
+                "interest": 1572500,
+                "balance": 94853724
+              },
+              {
+                "number": 2,
+                "date": "2027-01-31",
+                "payment": 8718776,
+                "principal": 7256448,
+                "interest": 1462328,
+                "balance": 87597276
+              },
+              {
+                "number": 3,
+                "date": "2027-02-28",
+                "payment": 8718776,
+                "principal": 7368318,
+                "interest": 1350458,
+                "balance": 80228958
+              },
+              {
+                "number": 4,
+                "date": "2027-03-31",
+                "payment": 8718776,
+                "principal": 7481913,
+                "interest": 1236863,
+                "balance": 72747045
+              },
+              {
+                "number": 5,
+                "date": "2027-04-30",
+                "payment": 8718776,
+                "principal": 7597259,
+                "interest": 1121517,
+                "balance": 65149786
+              },
+              {
+                "number": 6,
+                "date": "2027-05-31",
+                "payment": 8718776,
+                "principal": 7714383,
+                "interest": 1004393,
+                "balance": 57435403
+              },
+              {
+                "number": 7,
+                "date": "2027-06-30",
+                "payment": 8718776,
+                "principal": 7833314,
+                "interest": 885462,
+                "balance": 49602089
+              },
+              {
+                "number": 8,
+                "date": "2027-07-31",
+                "payment": 8718776,
+                "principal": 7954077,
+                "interest": 764699,
+                "balance": 41648012
+              },
+              {
+                "number": 9,
+                "date": "2027-08-31",
+                "payment": 8718776,
+                "principal": 8076702,
+                "interest": 642074,
+                "balance": 33571310
+              },
+              {
+                "number": 10,
+                "date": "2027-09-30",
+                "payment": 8718776,
+                "principal": 8201218,
+                "interest": 517558,
+                "balance": 25370092
+              },
+              {
+                "number": 11,
+                "date": "2027-10-31",
+                "payment": 8718776,
+                "principal": 8327654,
+                "interest": 391122,
+                "balance": 17042438
+              },
+              {
+                "number": 12,
+                "date": "2027-11-30",
+                "payment": 8718776,
+                "principal": 8456038,
+                "interest": 262738,
+                "balance": 8586400
+              },
+              {
+                "number": 13,
+                "date": "2027-12-31",
+                "payment": 8718774,
+                "principal": 8586400,
+                "interest": 132374,
+                "balance": 0
+              }
+            ]
+          },
+          "g-c-cred-zero": {
+            "initialBalance": 33000000,
+            "monthlyPayment": 4714286,
+            "totalInterest": 0,
+            "totalPayment": 33000000,
+            "rows": [
+              {
+                "number": 1,
+                "date": "2026-12-15",
+                "payment": 4714286,
+                "principal": 4714286,
+                "interest": 0,
+                "balance": 28285714
+              },
+              {
+                "number": 2,
+                "date": "2027-01-15",
+                "payment": 4714286,
+                "principal": 4714286,
+                "interest": 0,
+                "balance": 23571428
+              },
+              {
+                "number": 3,
+                "date": "2027-02-15",
+                "payment": 4714286,
+                "principal": 4714286,
+                "interest": 0,
+                "balance": 18857142
+              },
+              {
+                "number": 4,
+                "date": "2027-03-15",
+                "payment": 4714286,
+                "principal": 4714286,
+                "interest": 0,
+                "balance": 14142856
+              },
+              {
+                "number": 5,
+                "date": "2027-04-15",
+                "payment": 4714286,
+                "principal": 4714286,
+                "interest": 0,
+                "balance": 9428570
+              },
+              {
+                "number": 6,
+                "date": "2027-05-15",
+                "payment": 4714286,
+                "principal": 4714286,
+                "interest": 0,
+                "balance": 4714284
+              },
+              {
+                "number": 7,
+                "date": "2027-06-15",
+                "payment": 4714284,
+                "principal": 4714284,
+                "interest": 0,
+                "balance": 0
+              }
+            ]
+          }
+        },
+        "goalCurrentAmounts": {
+          "g-c-dep-monthly": 54320471,
+          "g-c-dep-none": 94853587808,
+          "g-c-cred-31": 18000000,
+          "g-c-cred-zero": 3000000
+        }
+      },
+      "2027-01-01": {
+        "asOf": "2027-01-01",
+        "monthRange": {
+          "from": "2027-01-01",
+          "to": "2027-01-31"
+        },
+        "accountBalances": {
+          "acc-c-main": 146216667,
+          "acc-c-vault": 99844299901,
+          "acc-c-joint": -2172223
+        },
+        "summaryAll": {
+          "income": 105777777,
+          "expense": 433333,
+          "balance": 105344444,
+          "savings": 95500508149,
+          "incomeCount": 3,
+          "expenseCount": 3
+        },
+        "summaryMonth": {
+          "income": 0,
+          "expense": 0,
+          "balance": 0,
+          "savings": 95500508149,
+          "incomeCount": 0,
+          "expenseCount": 0
+        },
+        "categoryExpense": [
+          {
+            "name": "Продукты",
+            "amount": 333333
+          },
+          {
+            "name": "Комиссии",
+            "amount": 99999
+          },
+          {
+            "name": "Мелочь",
+            "amount": 1
+          }
+        ],
+        "categoryIncome": [
+          {
+            "name": "Премия",
+            "amount": 100000000
+          },
+          {
+            "name": "Зарплата",
+            "amount": 5000000
+          },
+          {
+            "name": "Прочее",
+            "amount": 777777
+          }
+        ],
+        "categoryExpenseMonth": [],
+        "categoryIncomeMonth": [],
+        "deposits": {
+          "g-c-dep-monthly": {
+            "principal": 53500000,
+            "interest": 1492313,
+            "total": 54992313
+          },
+          "g-c-dep-none": {
+            "principal": 80100000000,
+            "interest": 15345515836,
+            "total": 95445515836
+          }
+        },
+        "credits": {
+          "g-c-cred-31": {
+            "currentAmount": 18000000
+          },
+          "g-c-cred-zero": {
+            "currentAmount": 3000000
+          }
+        },
+        "creditSchedules": {
+          "g-c-cred-31": {
+            "initialBalance": 102000000,
+            "monthlyPayment": 9375648,
+            "totalInterest": 10507773,
+            "totalPayment": 112507773,
+            "rows": [
+              {
+                "number": 1,
+                "date": "2027-01-31",
+                "payment": 9375648,
+                "principal": 7803148,
+                "interest": 1572500,
+                "balance": 94196852
+              },
+              {
+                "number": 2,
+                "date": "2027-02-28",
+                "payment": 9375648,
+                "principal": 7923447,
+                "interest": 1452201,
+                "balance": 86273405
+              },
+              {
+                "number": 3,
+                "date": "2027-03-31",
+                "payment": 9375648,
+                "principal": 8045600,
+                "interest": 1330048,
+                "balance": 78227805
+              },
+              {
+                "number": 4,
+                "date": "2027-04-30",
+                "payment": 9375648,
+                "principal": 8169636,
+                "interest": 1206012,
+                "balance": 70058169
+              },
+              {
+                "number": 5,
+                "date": "2027-05-31",
+                "payment": 9375648,
+                "principal": 8295585,
+                "interest": 1080063,
+                "balance": 61762584
+              },
+              {
+                "number": 6,
+                "date": "2027-06-30",
+                "payment": 9375648,
+                "principal": 8423475,
+                "interest": 952173,
+                "balance": 53339109
+              },
+              {
+                "number": 7,
+                "date": "2027-07-31",
+                "payment": 9375648,
+                "principal": 8553337,
+                "interest": 822311,
+                "balance": 44785772
+              },
+              {
+                "number": 8,
+                "date": "2027-08-31",
+                "payment": 9375648,
+                "principal": 8685201,
+                "interest": 690447,
+                "balance": 36100571
+              },
+              {
+                "number": 9,
+                "date": "2027-09-30",
+                "payment": 9375648,
+                "principal": 8819098,
+                "interest": 556550,
+                "balance": 27281473
+              },
+              {
+                "number": 10,
+                "date": "2027-10-31",
+                "payment": 9375648,
+                "principal": 8955059,
+                "interest": 420589,
+                "balance": 18326414
+              },
+              {
+                "number": 11,
+                "date": "2027-11-30",
+                "payment": 9375648,
+                "principal": 9093116,
+                "interest": 282532,
+                "balance": 9233298
+              },
+              {
+                "number": 12,
+                "date": "2027-12-31",
+                "payment": 9375645,
+                "principal": 9233298,
+                "interest": 142347,
+                "balance": 0
+              }
+            ]
+          },
+          "g-c-cred-zero": {
+            "initialBalance": 33000000,
+            "monthlyPayment": 5500000,
+            "totalInterest": 0,
+            "totalPayment": 33000000,
+            "rows": [
+              {
+                "number": 1,
+                "date": "2027-01-15",
+                "payment": 5500000,
+                "principal": 5500000,
+                "interest": 0,
+                "balance": 27500000
+              },
+              {
+                "number": 2,
+                "date": "2027-02-15",
+                "payment": 5500000,
+                "principal": 5500000,
+                "interest": 0,
+                "balance": 22000000
+              },
+              {
+                "number": 3,
+                "date": "2027-03-15",
+                "payment": 5500000,
+                "principal": 5500000,
+                "interest": 0,
+                "balance": 16500000
+              },
+              {
+                "number": 4,
+                "date": "2027-04-15",
+                "payment": 5500000,
+                "principal": 5500000,
+                "interest": 0,
+                "balance": 11000000
+              },
+              {
+                "number": 5,
+                "date": "2027-05-15",
+                "payment": 5500000,
+                "principal": 5500000,
+                "interest": 0,
+                "balance": 5500000
+              },
+              {
+                "number": 6,
+                "date": "2027-06-15",
+                "payment": 5500000,
+                "principal": 5500000,
+                "interest": 0,
+                "balance": 0
+              }
+            ]
+          }
+        },
+        "goalCurrentAmounts": {
+          "g-c-dep-monthly": 54992313,
+          "g-c-dep-none": 95445515836,
+          "g-c-cred-31": 18000000,
+          "g-c-cred-zero": 3000000
+        }
+      }
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # План миграции данных PWA → Android
 
-Этап **10.1** — **DONE** (03.12.2026). Этап **10.2** — **DONE** (05.12.2026; приёмка с документированными ограничениями, см. `STAGE_10_2_9_FINAL_ACCEPTANCE.md`). Подэтапы **10.2.1–10.2.9** — DONE. Calc golden / полный confirm extended fixture — **10.3**.
+Этап **10.1** — **DONE** (03.12.2026). Этап **10.2** — **DONE** (05.12.2026; приёмка с документированными ограничениями, см. `STAGE_10_2_9_FINAL_ACCEPTANCE.md`). Подэтапы **10.2.1–10.2.9** — DONE. Этап **10.3** — **IN PROGRESS** (calc golden lab PASS; приёмка владельца / полный confirm extended — см. `STAGE_10_3_FINANCIAL_CORE.md`). **R24 OPEN**.
 Дата согласования архитектуры / матрицы стека: **03.12.2026** (`STAGE_10_2_1_PREFLIGHT.md`).
 
 Утверждено: обязательный import **schemaVersion 2**; legacy **v1 не** в первом APK.

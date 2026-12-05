@@ -1,7 +1,7 @@
 ﻿# Android Roadmap — этапы 10.1 … 10.14
 
 **10.1 DONE** (03.12.2026).
-**10.2 DONE** (05.12.2026) · **10.2.1–10.2.9 DONE** · **10.3–10.14 PLANNED**.
+**10.2 DONE** (05.12.2026) · **10.2.1–10.2.9 DONE** · **10.3 DONE** (05.12.2026) · **10.4–10.14 PLANNED**.
 **Этап 9 OPTIONAL**. PWA **0–8.2 DONE**. **R11 CLOSED**. **R24 OPEN**.
 Архитектура утверждена **03.12.2026**. Матрица стека — **10.2.1**. Каркас — `STAGE_10_2_2_ANDROID_SCAFFOLD.md`.
 
@@ -113,18 +113,18 @@
 
 ---
 
-## 10.3 — Финансовое ядро
+## 10.3 — Финансовое ядро — DONE (05.12.2026)
 
 | | |
 |--|--|
 | **Цель** | Порт money/dates/deposit/credit/balances/summary **без изменения формул** |
-| **Объём** | golden fixtures; сравнение JS и Kotlin на **одну asOf-дату**; остатки; вклады; кредиты; капитализация; округление; базовая аналитика summary/categories |
+| **Объём** | golden fixtures A/B/C; сравнение JS и Kotlin на asOf `2026-11-01` / `2026-12-05` / `2027-01-01`; остатки; вклады; кредиты; капитализация; округление; summary/categories |
 | **Зависимости** | 10.2 (модели данных) |
 | **Не входит** | Compose product UI; бюджеты |
-| **Готовность** | zero-diff на согласованном наборе fixtures |
-| **Автотесты** | Kotlin ↔ Node/JS golden |
-| **Физические** | сверка 2–3 реальных (или согласованных) бэкапов |
-| **Приёмка** | владелец подтверждает ключевые метрики |
+| **Готовность** | Redmi Debug **0.1.12 (13)** finance **8/0/0**; import regression **6/0**; unit **62/62**; parity **20/20**; golden **9/9** zero-diff |
+| **Автотесты** | Kotlin ↔ Node/JS golden (`scripts/finance-golden-run.mjs`) |
+| **Отчёт** | `docs/android/STAGE_10_3_FINANCIAL_CORE.md` |
+| **Приёмка** | Владелец 05.12.2026 **с ограничениями**: extended confirm 27 / instrumented / process-kill / 16KB — **NOT TESTED**. PWA quirks documented, not fixed. **R24 OPEN**. Следующий: **10.4** по разрешению |
 
 ---
 

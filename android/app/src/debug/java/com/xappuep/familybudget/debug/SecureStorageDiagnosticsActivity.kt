@@ -64,6 +64,9 @@ class SecureStorageDiagnosticsActivity : ComponentActivity() {
                     onIntegrityCheck = {
                         ImportIntegritySelfCheck(this, app.secureStorage).run()
                     },
+                    onFinanceCoreCheck = {
+                        FinanceCoreSelfCheck(this, app.secureStorage).run()
+                    },
                     onRefreshProduction = { app.retrySecureStorage() },
                 )
             }
@@ -81,6 +84,7 @@ private fun DiagnosticsScreen(
     onImportCheck: suspend () -> List<SecureStorageCheckResult>,
     onVoiceHabitsCheck: suspend () -> List<SecureStorageCheckResult>,
     onIntegrityCheck: suspend () -> List<SecureStorageCheckResult>,
+    onFinanceCoreCheck: suspend () -> List<SecureStorageCheckResult>,
     onRefreshProduction: () -> Unit,
 ) {
     var running by remember { mutableStateOf(false) }
@@ -268,6 +272,34 @@ private fun DiagnosticsScreen(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Text("Проверить целостность импорта")
+            }
+            Button(
+                onClick = {
+                    if (running) return@Button
+                    running = true
+                    statusLine = "Проверка финансового ядра…"
+                    scope.launch {
+                        try {
+                            results = onFinanceCoreCheck()
+                            val pass = results.count { it.status == SecureStorageCheckResult.Status.PASS }
+                            val fail = results.count { it.status == SecureStorageCheckResult.Status.FAIL }
+                            val nt =
+                                results.count {
+                                    it.status == SecureStorageCheckResult.Status.NOT_TESTED
+                                }
+                            statusLine = "Финансовое ядро: PASS=$pass FAIL=$fail NOT_TESTED=$nt"
+                        } catch (t: Throwable) {
+                            statusLine = "Сбой: ${t.message ?: t::class.java.simpleName}"
+                        } finally {
+                            onRefreshProduction()
+                            running = false
+                        }
+                    }
+                },
+                enabled = !running,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text("Проверить финансовое ядро")
             }
             Text(text = statusLine, style = MaterialTheme.typography.bodyMedium)
             HorizontalDivider()

@@ -1,0 +1,89 @@
+{
+  "application": "Семейный бюджет",
+  "version": 2,
+  "exportedAt": "2026-12-05T16:00:00.000Z",
+  "data": {
+    "schemaVersion": 2,
+    "accounts": [
+      {"id": "acc-c-main", "name": "Основной edge", "openingBalance": -2500000, "createdAt": "2024-01-15T08:00:00.000Z"},
+      {"id": "acc-c-vault", "name": "Сейф edge", "openingBalance": 99999999900},
+      {"id": "acc-c-joint", "name": "Совместный edge", "openingBalance": 1}
+    ],
+    "transfers": [
+      {"id": "tr-c-1", "date": "2024-02-29", "fromAccountId": "acc-c-vault", "toAccountId": "acc-c-main", "amount": 50000000, "comment": "leap day"},
+      {"id": "tr-c-2", "date": "2026-11-01", "fromAccountId": "acc-c-main", "toAccountId": "acc-c-joint", "amount": 100000, "comment": "same-date A"},
+      {"id": "tr-c-3", "date": "2026-11-01", "fromAccountId": "acc-c-joint", "toAccountId": "acc-c-main", "amount": 50000, "comment": "same-date B"},
+      {"id": "tr-c-4", "date": "2026-01-31", "fromAccountId": "acc-c-vault", "toAccountId": "acc-c-main", "amount": 3100000, "comment": "month-end"}
+    ],
+    "transactions": [
+      {"id": "tx-c-in-1", "date": "2024-02-29", "type": "income", "amount": 100000000, "accountId": "acc-c-main", "category": "Премия", "member": "Катя", "comment": "leap"},
+      {"id": "tx-c-in-2", "date": "2026-11-01", "type": "income", "amount": 777777, "accountId": "acc-c-joint", "category": "Прочее", "member": "", "comment": "same-date income"},
+      {"id": "tx-c-ex-1", "date": "2026-11-01", "type": "expense", "amount": 333333, "accountId": "acc-c-main", "category": "Продукты", "member": "Катя", "comment": "same-date expense"},
+      {"id": "tx-c-ex-2", "date": "2026-01-31", "type": "expense", "amount": 99999, "accountId": "acc-c-vault", "category": "Комиссии", "member": "", "comment": "month-end"},
+      {"id": "tx-c-ex-3", "date": "2026-12-05", "type": "expense", "amount": 1, "accountId": "acc-c-joint", "category": "Мелочь", "member": "", "comment": "one kopeck"},
+      {"id": "tx-c-in-3", "date": "2026-12-31", "type": "income", "amount": 5000000, "accountId": "acc-c-main", "category": "Зарплата", "member": "Катя", "comment": "future relative to mid asOf"}
+    ],
+    "goals": [
+      {
+        "id": "g-c-dep-monthly",
+        "type": "deposit",
+        "name": "Вклад monthly leap",
+        "target": 200000000,
+        "initialAmount": 50000000,
+        "deadline": "2028-02-29",
+        "comment": "capitalization monthly",
+        "openedAt": "2024-02-29",
+        "balanceAsOf": "2026-11-01",
+        "capitalization": "monthly",
+        "annualRate": 16.75
+      },
+      {
+        "id": "g-c-dep-none",
+        "type": "deposit",
+        "name": "Вклад none large",
+        "target": 90000000000,
+        "initialAmount": 80000000000,
+        "deadline": "",
+        "comment": "no capitalization",
+        "openedAt": "2025-01-31",
+        "balanceAsOf": "2025-01-31",
+        "capitalization": "none",
+        "annualRate": 9.99
+      },
+      {
+        "id": "g-c-cred-31",
+        "type": "credit",
+        "name": "Кредит day-31",
+        "target": 120000000,
+        "initialAmount": 10000000,
+        "deadline": "2027-12-31",
+        "comment": "month-end payment day",
+        "openedAt": "2025-01-31",
+        "balanceAsOf": "2026-11-01",
+        "capitalization": "monthly",
+        "annualRate": 18.5
+      },
+      {
+        "id": "g-c-cred-zero",
+        "type": "credit",
+        "name": "Рассрочка 0%",
+        "target": 36000000,
+        "initialAmount": 0,
+        "deadline": "2027-06-15",
+        "comment": "zero rate",
+        "openedAt": "2026-06-15",
+        "balanceAsOf": "",
+        "capitalization": "none",
+        "annualRate": 0
+      }
+    ],
+    "contributions": [
+      {"id": "c-c-1", "goalId": "g-c-dep-monthly", "accountId": "acc-c-vault", "date": "2026-11-01", "amount": 2500000, "source": "", "comment": "same-date top-up"},
+      {"id": "c-c-2", "goalId": "g-c-dep-monthly", "accountId": "acc-c-main", "date": "2026-12-05", "amount": 1000000, "source": "бонус", "comment": ""},
+      {"id": "c-c-3", "goalId": "g-c-dep-none", "accountId": "acc-c-vault", "date": "2025-02-28", "amount": 100000000, "source": "", "comment": "after open non-leap Feb"},
+      {"id": "c-c-4", "goalId": "g-c-cred-31", "accountId": "acc-c-main", "date": "2026-01-31", "amount": 5000000, "source": "", "comment": "month-end payment"},
+      {"id": "c-c-5", "goalId": "g-c-cred-31", "accountId": "acc-c-main", "date": "2026-11-01", "amount": 3000000, "source": "", "comment": "same-date payment"},
+      {"id": "c-c-6", "goalId": "g-c-cred-zero", "accountId": "acc-c-joint", "date": "2026-11-01", "amount": 3000000, "source": "совместный", "comment": "", "createdAt": "2026-11-01T12:00:00.000Z"}
+    ]
+  }
+}

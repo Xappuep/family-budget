@@ -674,11 +674,15 @@ Voice habits: localStorage.
 | minSdk / targetSdk / compileSdk | 26 / 35 / 36 |
 | Gradle JVM (успешный Release/R8) | `-Xmx4096m -XX:MaxMetaspaceSize=1024m` |
 
-#### Этапы 10.3–10.14 — PLANNED
+#### Этап 10.3. Финансовое ядро — DONE (05.12.2026)
 
-Объём этапов **10.3–10.14** не изменяется. См. `docs/android/ANDROID_ROADMAP.md`:
+Цель: порт calc-ядра PWA без изменения формул; golden JS↔Kotlin; Debug self-check.  
+Отчёт: `docs/android/STAGE_10_3_FINANCIAL_CORE.md`. Приёмка: Redmi 0.1.12(13) finance **8/0/0**; import regression **6/0**; unit **62/62**; golden **9/9**. Ограничения: полный confirm extended 27 / instrumented / process-kill / 16KB — NOT TESTED. **R24 OPEN**.
 
-* 10.3 Финансовое ядро (golden JS↔Kotlin)
+#### Этапы 10.4–10.14 — PLANNED
+
+Объём этапов **10.4–10.14** не изменяется. См. `docs/android/ANDROID_ROADMAP.md`:
+
 * 10.4 Основной интерфейс
 * 10.5 Голосовой ввод
 * 10.6 Лицензирование
@@ -691,14 +695,15 @@ Voice habits: localStorage.
 * 10.13 Виджеты
 * 10.14 Приёмка и APK
 
-Итог статусов после приёмки 10.2.2:
+Итог статусов:
 
 * Этапы 0–8.2 — DONE
 * Этап 9 — OPTIONAL
 * Этап 10.1 — DONE (03.12.2026)
 * Этап 10.2 — DONE (05.12.2026; приёмка с документированными ограничениями)
 * Подэтапы 10.2.1–10.2.9 — DONE
-* Этапы 10.3–10.14 — PLANNED
+* Этап 10.3 — DONE (05.12.2026; приёмка с документированными ограничениями)
+* Этапы 10.4–10.14 — PLANNED
 * R11 — CLOSED; R24 — OPEN (runtime 16KB page size NOT TESTED); R5/R6/R27/R18/R12 — OPEN
 * Репозиторий публичный до 10.14 (решение владельца)
 
@@ -732,7 +737,7 @@ Voice habits: localStorage.
 5. Новые продуктовые сущности Android **без** ломки PWA financial schemaVersion 2.
 6. Исходники в `android/` того же репозитория; Pages — только PWA allowlist.
 
-Подэтап **10.2.1** принят 03.12.2026. Подэтап **10.2.2** принят 03.12.2026. Подэтап **10.2.3** принят 04.12.2026; отчёт: `docs/android/STAGE_10_2_3_ENCRYPTED_STORAGE.md`. Подэтап **10.2.4** принят 04.12.2026; отчёт: `docs/android/STAGE_10_2_4_FINANCIAL_SCHEMA.md`. Подэтап **10.2.5** принят 04.12.2026; отчёт: `docs/android/STAGE_10_2_5_PWA_JSON_IMPORT.md`. Подэтап **10.2.6** принят 04.12.2026; отчёт: `docs/android/STAGE_10_2_6_VOICE_HABITS_MIGRATION.md`. Подэтап **10.2.7** принят 04.12.2026; отчёт: `docs/android/STAGE_10_2_7_IMPORT_WIZARD.md`. Подэтап **10.2.8** принят 05.12.2026; отчёт: `docs/android/STAGE_10_2_8_IMPORT_INTEGRITY.md`. Подэтап **10.2.9** и весь этап **10.2** приняты 05.12.2026 с ограничениями; отчёт: `docs/android/STAGE_10_2_9_FINAL_ACCEPTANCE.md`. Полный confirm extended fixture → физ. приёмка 10.3. R24 OPEN (runtime 16KB NOT TESTED).
+Подэтап **10.2.1** принят 03.12.2026. Подэтап **10.2.2** принят 03.12.2026. Подэтап **10.2.3** принят 04.12.2026; отчёт: `docs/android/STAGE_10_2_3_ENCRYPTED_STORAGE.md`. Подэтап **10.2.4** принят 04.12.2026; отчёт: `docs/android/STAGE_10_2_4_FINANCIAL_SCHEMA.md`. Подэтап **10.2.5** принят 04.12.2026; отчёт: `docs/android/STAGE_10_2_5_PWA_JSON_IMPORT.md`. Подэтап **10.2.6** принят 04.12.2026; отчёт: `docs/android/STAGE_10_2_6_VOICE_HABITS_MIGRATION.md`. Подэтап **10.2.7** принят 04.12.2026; отчёт: `docs/android/STAGE_10_2_7_IMPORT_WIZARD.md`. Подэтап **10.2.8** принят 05.12.2026; отчёт: `docs/android/STAGE_10_2_8_IMPORT_INTEGRITY.md`. Подэтап **10.2.9** и весь этап **10.2** приняты 05.12.2026 с ограничениями; отчёт: `docs/android/STAGE_10_2_9_FINAL_ACCEPTANCE.md`. Этап **10.3** принят 05.12.2026 с ограничениями; отчёт: `docs/android/STAGE_10_3_FINANCIAL_CORE.md`. R24 OPEN (runtime 16KB NOT TESTED).
 
 ---
 
@@ -787,3 +792,4 @@ Voice habits: localStorage.
 | 2026-12-04 | Этап 10.2.7 | Мастер импорта; Redmi 0.1.10(11) PASS; fix lifecycle ImportWizardService; unit 37/37 | DONE — приёмка владельцем. Instrumented/16KB NOT TESTED. R24 OPEN |
 | 2026-12-05 | Этап 10.2.8 | Целостность: Redmi 0.1.11(12) 8/0/0; field compare; negatives; rollback; re-import; unit 40/40 | DONE — приёмка владельцем. Instrumented/process-kill/16KB NOT TESTED. R24 OPEN |
 | 2026-12-05 | Этап 10.2.9 / 10.2 | Preview extended JSON PASS (27 записей; суммы income/expense/transfers); unit 41/41; fix comment transfers[3] | DONE — приёмка с ограничениями. Confirm→БД extended → 10.3. Instrumented/process-kill/16KB NOT TESTED. R24 OPEN |
+| 2026-12-05 | Этап 10.3 | Финансовое ядро: Redmi 0.1.12(13) finance 8/0/0; import 6/0; unit 62/62; golden 9/9; PWA quirks documented | DONE — приёмка с ограничениями. Extended confirm 27 / instrumented / process-kill / 16KB NOT TESTED. R24 OPEN |

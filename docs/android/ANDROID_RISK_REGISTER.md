@@ -22,8 +22,8 @@
 
 ## R4. JS↔Kotlin calc drift
 
-**Митигация:** golden 10.3; same asOf date.
-**Статус:** 10.2/10.3 split.
+**Митигация:** golden 10.3; same asOf date; `js-expected-103.json` + `GoldenJsParityTest`; Debug FinanceCoreSelfCheck.
+**Статус:** **митигирован для 10.3** (приёмка 05.12.2026): golden 9/9 zero-diff + Redmi finance 8/0/0. Live-today / asOf / empty category / credit capitalization quirks — задокументированы, **не** исправлять без согласования.
 
 ## R5. ECDSA P1363 vs DER
 
@@ -130,7 +130,7 @@
 - **Остаток:** runtime поведение на устройстве/эмуляторе с **PAGE_SIZE=16KB** — **NOT TESTED** (нет подходящего окружения; Redmi = 4KB).
 - **Меры:** при появлении 16KB test device/emulator — smoke open DB + self-check/instrumented; до 10.14 не закрывать R24 без этого доказательства; следить за обновлениями sqlcipher-android/NDK alignment.
 
-**Статус:** **OPEN**. После приёмки 10.2 (05.12.2026): Redmi integrity 8/0/0 + preview extended JSON; 16KB runtime **не** снят. Instrumented 10.2.5–10.2.8 / process-kill mid-tx — NOT TESTED. Не закрывать без runtime 16KB.
+**Статус:** **OPEN**. После приёмки 10.3 (05.12.2026): 16KB runtime **не** снят. Instrumented 10.2.5–10.2.8 / process-kill mid-tx / полный ручной confirm extended 27 — NOT TESTED. Не закрывать без runtime 16KB.
 
 ## R25. Scope cut
 

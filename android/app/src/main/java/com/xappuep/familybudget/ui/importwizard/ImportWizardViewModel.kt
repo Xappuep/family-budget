@@ -183,16 +183,16 @@ class ImportWizardViewModel(
     fun onConfirmImport() {
         val preview = _state.value.preview ?: return
         if (_state.value.busy || service.isImportInProgress()) return
-        if (!service.markImportConfirmed(preview.contentFingerprint)) {
-            _state.update {
-                it.copy(
-                    step = ImportWizardStep.ERROR,
-                    errorRu = "Подтверждение устарело. Выберите файл снова.",
-                )
-            }
-            return
-        }
         viewModelScope.launch {
+            if (!service.markImportConfirmed(preview.contentFingerprint)) {
+                _state.update {
+                    it.copy(
+                        step = ImportWizardStep.ERROR,
+                        errorRu = "Подтверждение устарело. Выберите файл снова.",
+                    )
+                }
+                return@launch
+            }
             _state.update { it.copy(step = ImportWizardStep.IMPORTING, busy = true) }
             val report = service.executeConfirmedImport()
             refreshTestDbFlag()

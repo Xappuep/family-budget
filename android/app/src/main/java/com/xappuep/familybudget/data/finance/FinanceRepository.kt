@@ -1,6 +1,7 @@
 package com.xappuep.familybudget.data.finance
 
 import androidx.room.withTransaction
+import com.xappuep.familybudget.data.importdata.ImportWriteCheckpoint
 import com.xappuep.familybudget.data.secure.EncryptedDatabase
 import com.xappuep.familybudget.data.voice.VoiceHabitEntity
 
@@ -102,6 +103,9 @@ class FinanceRepository(
     /**
      * Atomic replace of finance + voice habits for **isolated synthetic** import only.
      * User Replace of non-empty production DB is forbidden until 10.12.
+     *
+     * [onCheckpoint] is optional (debug/instrumented integrity tests). Production/Release
+     * import paths never pass a fault injector. Checkpoints run inside the Room transaction.
      */
     suspend fun replaceAllFinanceAndHabits(
         accountsIn: List<AccountEntity>,
@@ -111,6 +115,7 @@ class FinanceRepository(
         contributionsIn: List<ContributionEntity>,
         habitsIn: List<VoiceHabitEntity>,
         clearHabits: Boolean,
+        onCheckpoint: ((String) -> Unit)? = null,
     ) {
         db.withTransaction {
             contributions.deleteAll()
@@ -121,14 +126,23 @@ class FinanceRepository(
             if (clearHabits) {
                 voiceHabits.deleteAll()
             }
+            onCheckpoint?.invoke(ImportWriteCheckpoint.AFTER_CLEAR)
             accountsIn.forEach { accounts.insert(it) }
+            onCheckpoint?.invoke(ImportWriteCheckpoint.AFTER_ACCOUNTS)
             goalsIn.forEach { insertGoal(it) }
+            onCheckpoint?.invoke(ImportWriteCheckpoint.AFTER_GOALS)
             transactionsIn.forEach { insertTransaction(it) }
+            onCheckpoint?.invoke(ImportWriteCheckpoint.AFTER_TRANSACTIONS)
             transfersIn.forEach { insertTransfer(it) }
+            onCheckpoint?.invoke(ImportWriteCheckpoint.AFTER_TRANSFERS)
             contributionsIn.forEach { insertContribution(it) }
+            onCheckpoint?.invoke(ImportWriteCheckpoint.AFTER_CONTRIBUTIONS)
             if (clearHabits) {
+                onCheckpoint?.invoke(ImportWriteCheckpoint.BEFORE_HABITS)
                 habitsIn.forEach { voiceHabits.insert(it) }
+                onCheckpoint?.invoke(ImportWriteCheckpoint.AFTER_HABITS)
             }
+            onCheckpoint?.invoke(ImportWriteCheckpoint.BEFORE_COMMIT)
         }
     }
 }

@@ -27,6 +27,7 @@ class PwaFinanceImporter(
     suspend fun importValidated(
         validated: ValidatedPwaFinance,
         options: PwaImportOptions = PwaImportOptions(),
+        onCheckpoint: ((String) -> Unit)? = null,
     ): PwaImportResult {
         if (syntheticPaths == null || !syntheticPaths.isSyntheticIsolated) {
             return ImportReplacePolicy.failureForbidden()
@@ -83,6 +84,7 @@ class PwaFinanceImporter(
                 contributionsIn = validated.contributions,
                 habitsIn = habitsToWrite,
                 clearHabits = clearHabits,
+                onCheckpoint = onCheckpoint,
             )
             val written =
                 PwaImportCounts(

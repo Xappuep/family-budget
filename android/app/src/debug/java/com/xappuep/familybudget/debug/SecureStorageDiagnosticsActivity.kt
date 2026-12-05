@@ -61,6 +61,9 @@ class SecureStorageDiagnosticsActivity : ComponentActivity() {
                     onVoiceHabitsCheck = {
                         VoiceHabitsSelfCheck(this, app.secureStorage).run()
                     },
+                    onIntegrityCheck = {
+                        ImportIntegritySelfCheck(this, app.secureStorage).run()
+                    },
                     onRefreshProduction = { app.retrySecureStorage() },
                 )
             }
@@ -77,6 +80,7 @@ private fun DiagnosticsScreen(
     onFinanceCheck: suspend () -> List<SecureStorageCheckResult>,
     onImportCheck: suspend () -> List<SecureStorageCheckResult>,
     onVoiceHabitsCheck: suspend () -> List<SecureStorageCheckResult>,
+    onIntegrityCheck: suspend () -> List<SecureStorageCheckResult>,
     onRefreshProduction: () -> Unit,
 ) {
     var running by remember { mutableStateOf(false) }
@@ -236,6 +240,34 @@ private fun DiagnosticsScreen(
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Text("Проверить перенос голосовых привычек")
+            }
+            Button(
+                onClick = {
+                    if (running) return@Button
+                    running = true
+                    statusLine = "Проверка целостности импорта…"
+                    scope.launch {
+                        try {
+                            results = onIntegrityCheck()
+                            val pass = results.count { it.status == SecureStorageCheckResult.Status.PASS }
+                            val fail = results.count { it.status == SecureStorageCheckResult.Status.FAIL }
+                            val nt =
+                                results.count {
+                                    it.status == SecureStorageCheckResult.Status.NOT_TESTED
+                                }
+                            statusLine = "Целостность: PASS=$pass FAIL=$fail NOT_TESTED=$nt"
+                        } catch (t: Throwable) {
+                            statusLine = "Сбой: ${t.message ?: t::class.java.simpleName}"
+                        } finally {
+                            onRefreshProduction()
+                            running = false
+                        }
+                    }
+                },
+                enabled = !running,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Text("Проверить целостность импорта")
             }
             Text(text = statusLine, style = MaterialTheme.typography.bodyMedium)
             HorizontalDivider()

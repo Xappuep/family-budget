@@ -204,6 +204,73 @@ class PwaFinanceImportInstrumentedTest {
         }
 
     @Test
+    fun rollbackAtWriteCheckpoints_restoresFullSnapshot() =
+        runBlocking {
+            val p = newProvider()
+            p.open()
+            val finance = p.financeRepositoryOrNull()!!
+            val importer = PwaFinanceImporter(finance, syntheticPaths = p.pathsForTests())
+            assertTrue(importer.importText(PwaImportFixtures.VALID_WITH_VOICE_HABITS) is PwaImportResult.Success)
+            val before = ImportIntegrityComparer.snapshot(finance)
+            val validated =
+                PwaFinanceValidator.validate(
+                    PwaStrictJson.parseText(PwaImportFixtures.VALID_V2_ALT_B),
+                )
+            val present = validated.voiceHabits as VoiceHabitsParseResult.Present
+            for (point in
+                listOf(
+                    ImportWriteCheckpoint.AFTER_CLEAR,
+                    ImportWriteCheckpoint.AFTER_ACCOUNTS,
+                    ImportWriteCheckpoint.AFTER_TRANSACTIONS,
+                    ImportWriteCheckpoint.BEFORE_HABITS,
+                    ImportWriteCheckpoint.BEFORE_COMMIT,
+                )) {
+                var threw = false
+                try {
+                    finance.replaceAllFinanceAndHabits(
+                        accountsIn = validated.accounts,
+                        transfersIn = validated.transfers,
+                        transactionsIn = validated.transactions,
+                        goalsIn = validated.goals,
+                        contributionsIn = validated.contributions,
+                        habitsIn = present.habits,
+                        clearHabits = true,
+                        onCheckpoint = { if (it == point) error("fault@$point") },
+                    )
+                } catch (_: Exception) {
+                    threw = true
+                }
+                assertTrue("expected throw at $point", threw)
+                assertTrue(
+                    "rollback at $point",
+                    ImportIntegrityComparer.same(before, ImportIntegrityComparer.snapshot(finance)),
+                )
+            }
+        }
+
+    @Test
+    fun fieldByField_compareValidatedToDb() =
+        runBlocking {
+            val p = newProvider()
+            p.open()
+            val finance = p.financeRepositoryOrNull()!!
+            val importer = PwaFinanceImporter(finance, syntheticPaths = p.pathsForTests())
+            assertTrue(
+                importer.importText(PwaImportFixtures.VALID_WITH_VOICE_HABITS) is PwaImportResult.Success,
+            )
+            val validated =
+                PwaFinanceValidator.validate(
+                    PwaStrictJson.parseText(PwaImportFixtures.VALID_WITH_VOICE_HABITS),
+                )
+            val cmp =
+                ImportIntegrityComparer.compareValidatedToDb(
+                    validated,
+                    ImportIntegrityComparer.snapshot(finance),
+                )
+            assertTrue(cmp.mismatches.toString(), cmp.matched)
+        }
+
+    @Test
     fun rejectBadJson_doesNotWrite_probeIntact() =
         runBlocking {
             val p = newProvider()

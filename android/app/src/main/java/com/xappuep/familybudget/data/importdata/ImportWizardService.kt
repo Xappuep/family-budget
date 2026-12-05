@@ -51,6 +51,7 @@ class ImportWizardService(
         val validated: ValidatedPwaFinance,
         val preview: ImportPreview,
         val confirmedFingerprint: String? = null,
+        val confirmedTargetFingerprint: String? = null,
         val clearHabitsConfirmed: Boolean = false,
     )
 
@@ -146,12 +147,19 @@ class ImportWizardService(
             )
         }
 
-    fun markImportConfirmed(fingerprint: String): Boolean {
-        val s = session ?: return false
-        if (s.fingerprint != fingerprint) return false
-        session = s.copy(confirmedFingerprint = fingerprint)
-        return true
-    }
+    suspend fun markImportConfirmed(fingerprint: String): Boolean =
+        mutex.withLock {
+            val s = session ?: return@withLock false
+            if (s.fingerprint != fingerprint) return@withLock false
+            val targetFp =
+                synthSnapshotLocked().let { "${it.habits}:${it.accounts}:${it.hasAny}" }
+            session =
+                s.copy(
+                    confirmedFingerprint = fingerprint,
+                    confirmedTargetFingerprint = targetFp,
+                )
+            true
+        }
 
     fun markClearHabitsConfirmed(fingerprint: String): Boolean {
         val s = session ?: return false
@@ -206,6 +214,16 @@ class ImportWizardService(
                     if (s.confirmedFingerprint != s.fingerprint) {
                         return@withLock rejectedReport(
                             "Подтверждение устарело или отсутствует. Подтвердите импорт снова.",
+                        )
+                    }
+                    val targetNow =
+                        synthSnapshotLocked().let { "${it.habits}:${it.accounts}:${it.hasAny}" }
+                    if (s.confirmedTargetFingerprint != null &&
+                        s.confirmedTargetFingerprint != targetNow
+                    ) {
+                        return@withLock rejectedReport(
+                            "Состояние тестового хранилища изменилось после подтверждения. " +
+                                "Подтвердите импорт снова.",
                         )
                     }
                     val revalidated =

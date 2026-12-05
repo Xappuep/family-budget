@@ -159,4 +159,48 @@ object PwaImportFixtures {
             Regex(""""accounts"\s*:\s*\[[\s\S]*?\],"""),
             """"accounts": [],""",
         )
+
+    fun withDuplicateHabitId(): String =
+        VALID_WITH_VOICE_HABITS.replace("\"id\": \"habit-2\"", "\"id\": \"habit-1\"")
+
+    fun withUnknownVoiceDictionaryVersion(): String =
+        VALID_WITH_VOICE_HABITS.replace(
+            "\"voiceHabits\": {\n    \"version\": 1",
+            "\"voiceHabits\": {\n    \"version\": 99",
+        )
+
+    /** Alternate valid export B for re-import matrix (different ids / one habit). */
+    val VALID_V2_ALT_B: String =
+        """
+        {
+          "application": "Семейный бюджет",
+          "version": 2,
+          "exportedAt": "2026-12-04T19:00:00.000Z",
+          "data": {
+            "schemaVersion": 2,
+            "accounts": [
+              {"id": "acc-b1", "name": "Карта B", "openingBalance": 50000}
+            ],
+            "transfers": [],
+            "transactions": [
+              {"id": "tx-b-in", "date": "2026-11-02", "type": "income", "amount": 10000, "accountId": "acc-b1", "category": "Прочее", "member": "", "comment": "B"}
+            ],
+            "goals": [],
+            "contributions": []
+          },
+          "voiceHabits": {
+            "version": 1,
+            "mappings": [
+              {
+                "id": "habit-b",
+                "phrase": "Аптека",
+                "normalizedPhrase": "аптека",
+                "category": "Здоровье",
+                "createdAt": "2026-01-01T00:00:00.000Z",
+                "updatedAt": "2026-01-01T00:00:00.000Z"
+              }
+            ]
+          }
+        }
+        """.trimIndent()
 }

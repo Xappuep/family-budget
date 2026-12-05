@@ -634,8 +634,8 @@ Voice habits: localStorage.
 | **10.2.5** | Импорт JSON PWA 8.2 | **DONE** (04.12.2026) | Приёмка. schemaVersion 2; Long/SafeInteger; global ID; sourceIndex; FK reject; unit 23/23; Redmi 5/0/1; id/payload fix подтверждён на 10.2.6 (JSON 6/6). См. `STAGE_10_2_5_PWA_JSON_IMPORT.md` |
 | **10.2.6** | Перенос голосовых привычек | **DONE** (04.12.2026) | Приёмка. Room v4; атомарный импорт; unit 27/27; Redmi 0.1.8(9) 9/0/0; Release DEX clean. Instrumented/16KB NOT TESTED. См. `STAGE_10_2_6_VOICE_HABITS_MIGRATION.md` |
 | **10.2.7** | Мастер импорта и отчёт о переносе | **DONE** (04.12.2026) | Приёмка. SAF→preview→confirm→synth report; Redmi 0.1.10(11); unit 37/37; fix lifecycle ImportWizardService. См. `STAGE_10_2_7_IMPORT_WIZARD.md` |
-| **10.2.8** | Целостность, атомарность, повторный импорт | **IN PROGRESS** | Любая bad row abort all; rollback; re-import tests |
-| **10.2.9** | Физическая проверка APK и приёмка | PLANNED | Synth import на Redmi Note 10 Pro; приёмка 10.2 владельцем |
+| **10.2.8** | Целостность, атомарность, повторный импорт | **DONE** (05.12.2026) | Приёмка. Redmi 0.1.11(12) 8/0/0; field compare; negatives; rollback; re-import; unit 40/40. См. `STAGE_10_2_8_IMPORT_INTEGRITY.md` |
+| **10.2.9** | Физическая проверка APK и приёмка | PLANNED | Сводная приёмка 10.2 на Redmi; сквозной импорт; критерии к 10.3 |
 
 Ограничения 10.2: Replace пользовательской БД запрещён до 10.12; только synth/test DB; calc golden — 10.3; этап 9 не начинать.
 
@@ -704,8 +704,8 @@ Voice habits: localStorage.
 * Подэтап 10.2.5 — DONE (04.12.2026)
 * Подэтап 10.2.6 — DONE (04.12.2026)
 * Подэтап 10.2.7 — DONE (04.12.2026)
-* Подэтап 10.2.8 — IN PROGRESS (после публикации 10.2.7)
-* Подэтап 10.2.9 — PLANNED
+* Подэтап 10.2.8 — DONE (05.12.2026)
+* Подэтап 10.2.9 — PLANNED (старт после публикации 10.2.8)
 * Этапы 10.3–10.14 — PLANNED
 * R11 — CLOSED; R24 — OPEN (runtime 16KB page size NOT TESTED); R5/R6/R27/R18/R12 — OPEN
 * Репозиторий публичный до 10.14 (решение владельца)
@@ -740,7 +740,7 @@ Voice habits: localStorage.
 5. Новые продуктовые сущности Android **без** ломки PWA financial schemaVersion 2.
 6. Исходники в `android/` того же репозитория; Pages — только PWA allowlist.
 
-Подэтап **10.2.1** принят 03.12.2026. Подэтап **10.2.2** принят 03.12.2026. Подэтап **10.2.3** принят 04.12.2026; отчёт: `docs/android/STAGE_10_2_3_ENCRYPTED_STORAGE.md`. Подэтап **10.2.4** принят 04.12.2026; отчёт: `docs/android/STAGE_10_2_4_FINANCIAL_SCHEMA.md`. Подэтап **10.2.5** принят 04.12.2026; отчёт: `docs/android/STAGE_10_2_5_PWA_JSON_IMPORT.md`. Подэтап **10.2.6** принят 04.12.2026; отчёт: `docs/android/STAGE_10_2_6_VOICE_HABITS_MIGRATION.md`. Подэтап **10.2.7** принят 04.12.2026; отчёт: `docs/android/STAGE_10_2_7_IMPORT_WIZARD.md`. Подэтап **10.2.8** в работе. R24 OPEN (runtime 16KB NOT TESTED).
+Подэтап **10.2.1** принят 03.12.2026. Подэтап **10.2.2** принят 03.12.2026. Подэтап **10.2.3** принят 04.12.2026; отчёт: `docs/android/STAGE_10_2_3_ENCRYPTED_STORAGE.md`. Подэтап **10.2.4** принят 04.12.2026; отчёт: `docs/android/STAGE_10_2_4_FINANCIAL_SCHEMA.md`. Подэтап **10.2.5** принят 04.12.2026; отчёт: `docs/android/STAGE_10_2_5_PWA_JSON_IMPORT.md`. Подэтап **10.2.6** принят 04.12.2026; отчёт: `docs/android/STAGE_10_2_6_VOICE_HABITS_MIGRATION.md`. Подэтап **10.2.7** принят 04.12.2026; отчёт: `docs/android/STAGE_10_2_7_IMPORT_WIZARD.md`. Подэтап **10.2.8** принят 05.12.2026; отчёт: `docs/android/STAGE_10_2_8_IMPORT_INTEGRITY.md`. Подэтап **10.2.9** — следующий после публикации. R24 OPEN (runtime 16KB NOT TESTED).
 
 ---
 
@@ -793,3 +793,4 @@ Voice habits: localStorage.
 | 2026-12-04 | Этап 10.2.5 | Импорт JSON schemaVersion 2; SafeInteger; global ID; sourceIndex; Redmi 5/0/1; unit 23/23; fix id vs payload в 0.1.6(7) | DONE — приёмка. id/payload + JSON 6/6 подтверждены на Redmi при 10.2.6. Instrumented emulator NOT TESTED. R24 OPEN |
 | 2026-12-04 | Этап 10.2.6 | Room v4 voice_habits; атомарный импорт; unit 27/27; Redmi 0.1.8(9) 9/0/0; fix диагностики v8→v9 | DONE — приёмка владельцем. Instrumented/16KB NOT TESTED. R24 OPEN |
 | 2026-12-04 | Этап 10.2.7 | Мастер импорта; Redmi 0.1.10(11) PASS; fix lifecycle ImportWizardService; unit 37/37 | DONE — приёмка владельцем. Instrumented/16KB NOT TESTED. R24 OPEN |
+| 2026-12-05 | Этап 10.2.8 | Целостность: Redmi 0.1.11(12) 8/0/0; field compare; negatives; rollback; re-import; unit 40/40 | DONE — приёмка владельцем. Instrumented/process-kill/16KB NOT TESTED. R24 OPEN |

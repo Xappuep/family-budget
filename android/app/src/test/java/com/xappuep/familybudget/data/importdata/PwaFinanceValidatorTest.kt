@@ -135,6 +135,26 @@ class PwaFinanceValidatorTest {
     }
 
     @Test
+    fun rejectDuplicateHabitId() {
+        expectFail(PwaImportFixtures.withDuplicateHabitId())
+    }
+
+    @Test
+    fun rejectUnknownVoiceDictionaryVersion() {
+        expectFail(PwaImportFixtures.withUnknownVoiceDictionaryVersion())
+    }
+
+    @Test
+    fun altB_parsesOneHabit() {
+        val v = PwaFinanceValidator.validate(PwaStrictJson.parseText(PwaImportFixtures.VALID_V2_ALT_B))
+        assertEquals(1, v.accounts.size)
+        assertEquals("acc-b1", v.accounts[0].id)
+        val present = v.voiceHabits as VoiceHabitsParseResult.Present
+        assertEquals(1, present.habits.size)
+        assertEquals("habit-b", present.habits[0].id)
+    }
+
+    @Test
     fun rejectOversizedPayload() {
         val huge = ByteArray(PwaImportLimits.MAX_BYTES + 1) { '{'.code.toByte() }
         try {

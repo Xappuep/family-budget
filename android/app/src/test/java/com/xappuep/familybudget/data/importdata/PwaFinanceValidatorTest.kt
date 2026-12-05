@@ -165,6 +165,51 @@ class PwaFinanceValidatorTest {
         }
     }
 
+    /** Stage 10.2.9 owner fixture — must pass the same validator as APK 0.1.11 (12). */
+    @Test
+    fun extendedSynth1029_docsFixture_validatesFullPayload() {
+        val text = readExtendedSynth1029()
+        val v = PwaFinanceValidator.validate(PwaStrictJson.parseText(text))
+        assertEquals(4, v.accounts.size)
+        assertEquals(4, v.transfers.size)
+        assertEquals(6, v.transactions.size)
+        assertEquals(4, v.goals.size)
+        assertEquals(5, v.contributions.size)
+        assertEquals("", v.transfers[3].comment)
+        assertEquals("2026-11-20T09:15:00.000Z", v.transfers[3].createdAt)
+        assertEquals(12_350_000L, v.moneySums.incomeMinor)
+        assertEquals(3_061_689L, v.moneySums.expenseMinor)
+        assertEquals(6_125_000L, v.moneySums.transfersMinor)
+        assertEquals(25_145_000L, v.moneySums.openingBalancesMinor)
+        assertEquals(144_000_000L, v.moneySums.goalTargetsMinor)
+        assertEquals(15_000_000L, v.moneySums.goalInitialMinor)
+        assertEquals(8_050_000L, v.moneySums.contributionsMinor)
+        val habits = v.voiceHabits as VoiceHabitsParseResult.Present
+        assertEquals(4, habits.habits.size)
+        assertEquals("пятерочка", habits.habits[0].normalizedPhrase)
+        assertEquals("аптека 36 6", habits.habits[2].normalizedPhrase)
+    }
+
+    private fun readExtendedSynth1029(): String {
+        val name = "SYNTH_extended_v2_for_1029.json"
+        val relative =
+            listOf(
+                "docs/android/synth-fixtures/$name",
+                "../docs/android/synth-fixtures/$name",
+                "../../docs/android/synth-fixtures/$name",
+                "android/../docs/android/synth-fixtures/$name",
+            )
+        val fromCwd = relative.map { java.io.File(it) }.firstOrNull { it.isFile }
+        if (fromCwd != null) return fromCwd.readText(Charsets.UTF_8)
+        var dir: java.io.File? = java.io.File(".").absoluteFile
+        repeat(8) {
+            val candidate = java.io.File(dir, "docs/android/synth-fixtures/$name")
+            if (candidate.isFile) return candidate.readText(Charsets.UTF_8)
+            dir = dir?.parentFile
+        }
+        error("SYNTH_extended_v2_for_1029.json not found; cwd=${java.io.File(".").absolutePath}")
+    }
+
     private fun expectFail(json: String) {
         try {
             PwaFinanceValidator.validate(PwaStrictJson.parseText(json))

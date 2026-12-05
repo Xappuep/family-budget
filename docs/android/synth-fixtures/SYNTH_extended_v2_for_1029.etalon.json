@@ -1,0 +1,68 @@
+{
+  "description": "Независимый эталон для сверки результатов импорта SYNTH_extended_v2_for_1029.json. НЕ предназначен для импорта в приложение: отклонение etalon.json импортёром не является дефектом. Суммы — Long копейки без ×100. Категории/члены семьи/комментарии — поля записей, не отдельные сущности. Не рассчитывать остатки/проценты/задолженность (этап 10.3).",
+  "importable": false,
+  "sourceFile": "SYNTH_extended_v2_for_1029.json",
+  "fixNote": "2026-12-05: в transfers[3] (tr-ext-4) добавлен обязательный строковый comment \"\" — PWA 8.2 / Android requireText всегда ожидают ключ comment строкой (пустая строка допустима).",
+  "counts": {
+    "accounts": 4,
+    "transfers": 4,
+    "transactions": 6,
+    "transactionsIncome": 2,
+    "transactionsExpense": 4,
+    "goals": 4,
+    "goalsDeposit": 2,
+    "goalsCredit": 2,
+    "contributions": 5,
+    "voiceHabits": 4
+  },
+  "idsOrdered": {
+    "accounts": ["acc-ext-cash", "acc-ext-card", "acc-ext-reserve", "acc-ext-joint"],
+    "transfers": ["tr-ext-1", "tr-ext-2", "tr-ext-3", "tr-ext-4"],
+    "transactions": ["tx-ext-in-1", "tx-ext-in-2", "tx-ext-ex-1", "tx-ext-ex-2", "tx-ext-ex-3", "tx-ext-ex-4"],
+    "goals": ["g-ext-dep-1", "g-ext-dep-2", "g-ext-cred-1", "g-ext-cred-2"],
+    "contributions": ["c-ext-1", "c-ext-2", "c-ext-3", "c-ext-4", "c-ext-5"],
+    "voiceHabits": ["habit-ext-1", "habit-ext-2", "habit-ext-3", "habit-ext-4"]
+  },
+  "moneySumsMinor": {
+    "openingBalances": 25145000,
+    "income": 12350000,
+    "expense": 3061689,
+    "transfers": 6125000,
+    "goalTargets": 144000000,
+    "goalInitialAmounts": 15000000,
+    "contributions": 8050000
+  },
+  "fieldSpotChecks": [
+    {"id": "acc-ext-joint", "openingBalance": -5000, "name": "Совместный"},
+    {"id": "acc-ext-card", "openingBalance": 25000000},
+    {"id": "tx-ext-ex-1", "type": "expense", "amount": 456789, "category": "Продукты", "member": "Ирина"},
+    {"id": "tx-ext-ex-2", "type": "expense", "amount": 19900, "member": "", "comment": "", "date": "2026-11-01"},
+    {"id": "tx-ext-ex-3", "date": "2026-11-01", "amount": 85000, "note": "та же дата, что tx-ext-ex-2; порядок = sourceIndex"},
+    {"id": "tr-ext-2", "date": "2026-11-01", "amount": 5000000, "comment": "резерв"},
+    {"id": "tr-ext-3", "date": "2026-11-01", "amount": 25000, "comment": "тот же день без createdAt"},
+    {"id": "tr-ext-4", "date": "2026-11-20", "amount": 100000, "comment": "", "createdAt": "2026-11-20T09:15:00.000Z"},
+    {"id": "g-ext-dep-1", "type": "deposit", "target": 50000000, "initialAmount": 10000000, "annualRate": 15.5, "capitalization": "monthly"},
+    {"id": "g-ext-cred-1", "type": "credit", "target": 80000000, "annualRate": 11.9},
+    {"id": "c-ext-4", "goalId": "g-ext-cred-1", "amount": 3500000, "comment": "платёж по кредиту"},
+    {"id": "habit-ext-1", "phrase": "Пятёрочка", "normalizedPhrase": "пятерочка", "category": "Продукты"},
+    {"id": "habit-ext-3", "phrase": "Аптека 36.6", "normalizedPhrase": "аптека 36 6"}
+  ],
+  "sameDateGroups": [
+    {"date": "2026-11-01", "transferIds": ["tr-ext-2", "tr-ext-3"]},
+    {"date": "2026-11-01", "transactionIds": ["tx-ext-ex-2", "tx-ext-ex-3"]}
+  ],
+  "integrityExpectations": {
+    "writeBeforeConfirm": false,
+    "afterConfirmCompareValidatedToDb": "all lists equal including sourceIndex order",
+    "moneyNoTimes100": true,
+    "idsAndLinksPreserved": true,
+    "financeAndHabitsSameTransaction": true,
+    "noDuplicates": true,
+    "reportMatchesDb": true,
+    "voiceHabitsOutcome": "IMPORTED"
+  },
+  "controlRecordsMustRemain": [
+    "reboot-ctrl@1796402916700",
+    "upgrade-ctrl@1796402916700"
+  ]
+}

@@ -1,7 +1,7 @@
 ﻿# Android Roadmap — этапы 10.1 … 10.14
 
 **10.1 DONE** (03.12.2026).
-**10.2 DONE** (05.12.2026) · **10.2.1–10.2.9 DONE** · **10.3 DONE** (05.12.2026) · **10.4 DONE** (06.12.2026) · **10.5 DONE** (06.12.2026) · **10.6–10.14 PLANNED**.
+**10.2 DONE** (05.12.2026) · **10.2.1–10.2.9 DONE** · **10.3 DONE** (05.12.2026) · **10.4 DONE** (06.12.2026) · **10.5 DONE** (06.12.2026) · **10.6 DONE** (06.12.2026) · **10.7–10.14 PLANNED**.
 **Этап 9 OPTIONAL**. PWA **0–8.2 DONE**. **R11 CLOSED**. **R24 OPEN**.
 Архитектура утверждена **03.12.2026**. Матрица стека — **10.2.1**. Каркас — `STAGE_10_2_2_ANDROID_SCAFFOLD.md`.
 
@@ -158,14 +158,18 @@
 
 ---
 
-## 10.6 — Лицензирование
+## 10.6 — Лицензирование — DONE (06.12.2026)
 
 | | |
 |--|--|
 | **Цель** | FB2 + installation binding + trial + signed owner grant (по утверждению) |
 | **Объём** | public K1 only; Android Installation ID; re-issue flow; License Manager совместим |
 | **Зависимости** | 10.2 (install id storage), 10.4 (UI) |
-| **Приёмка** | A ok / B mismatch; trial 7d; post-trial view/export/delete; owner не forge через публичный hash |
+| **Сборка** | Debug **0.1.20 (21)** · SHA-256 `D31A746B20D635F9C9AF19496BD6D1757E7E99821299900BAE115A7B3A6E40E2` |
+| **Отчёт** | `docs/android/STAGE_10_6_LICENSING.md` |
+| **Ограничения** | R24 OPEN; 7d trial на устройстве **NOT TESTED**; 16KB / instrumented / process-kill / extended 27 — **NOT TESTED** |
+| **R24** | **OPEN** |
+| **Приёмка** | Владелец 06.12.2026 на Redmi: trial start; A/B binding; FB2 user + owner grant; persist after reboot/finance reset; Installation ID; controls сохранены |
 
 ---
 

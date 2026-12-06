@@ -2,14 +2,19 @@ package com.xappuep.familybudget.data.finance
 
 import androidx.room.withTransaction
 import com.xappuep.familybudget.data.importdata.ImportWriteCheckpoint
+import com.xappuep.familybudget.data.license.AlwaysAllowWriteGate
+import com.xappuep.familybudget.data.license.FinancialWriteGate
 import com.xappuep.familybudget.data.secure.EncryptedDatabase
 import com.xappuep.familybudget.data.voice.VoiceHabitEntity
 
 /**
  * Data-layer access to financial (+ voice habit) tables inside the encrypted Room DB.
+ * Mutating finance/habit/import paths require [writeGate] (trial/licensed/owner).
+ * [clearFinanceTablesOnly] stays allowed after trial expiry (view/export/delete).
  */
 class FinanceRepository(
     private val db: EncryptedDatabase,
+    private val writeGate: FinancialWriteGate = AlwaysAllowWriteGate,
 ) {
     private val accounts get() = db.accountDao()
     private val transfers get() = db.transferDao()
@@ -18,9 +23,15 @@ class FinanceRepository(
     private val contributions get() = db.contributionDao()
     private val voiceHabits get() = db.voiceHabitDao()
 
-    suspend fun insertAccount(entity: AccountEntity) = accounts.insert(entity)
+    private suspend fun requireWrite() = writeGate.requireWriteAccess()
+
+    suspend fun insertAccount(entity: AccountEntity) {
+        requireWrite()
+        accounts.insert(entity)
+    }
 
     suspend fun updateAccount(entity: AccountEntity) {
+        requireWrite()
         require(accounts.getById(entity.id) != null) { "unknown account id=${entity.id}" }
         accounts.update(entity)
     }
@@ -29,6 +40,7 @@ class FinanceRepository(
      * @return null on success, Russian error message on guard failure.
      */
     suspend fun deleteAccountById(id: String): String? {
+        requireWrite()
         val block =
             AccountDeletePolicy.blockReason(
                 accountId = id,
@@ -46,6 +58,7 @@ class FinanceRepository(
     }
 
     suspend fun insertTransfer(entity: TransferEntity) {
+        requireWrite()
         require(entity.fromAccountId != entity.toAccountId) {
             "transfer from/to must differ"
         }
@@ -59,6 +72,7 @@ class FinanceRepository(
     }
 
     suspend fun updateTransfer(entity: TransferEntity) {
+        requireWrite()
         require(entity.fromAccountId != entity.toAccountId) {
             "transfer from/to must differ"
         }
@@ -73,12 +87,14 @@ class FinanceRepository(
     }
 
     suspend fun deleteTransferById(id: String): Boolean {
+        requireWrite()
         if (transfers.getById(id) == null) return false
         transfers.deleteById(id)
         return true
     }
 
     suspend fun insertTransaction(entity: TransactionEntity) {
+        requireWrite()
         require(entity.type == "income" || entity.type == "expense") {
             "invalid transaction type=${entity.type}"
         }
@@ -89,6 +105,7 @@ class FinanceRepository(
     }
 
     suspend fun updateTransaction(entity: TransactionEntity) {
+        requireWrite()
         require(entity.type == "income" || entity.type == "expense") {
             "invalid transaction type=${entity.type}"
         }
@@ -102,12 +119,14 @@ class FinanceRepository(
     }
 
     suspend fun deleteTransactionById(id: String): Boolean {
+        requireWrite()
         if (transactions.getById(id) == null) return false
         transactions.deleteById(id)
         return true
     }
 
     suspend fun insertGoal(entity: GoalEntity) {
+        requireWrite()
         require(entity.type == "deposit" || entity.type == "credit") {
             "invalid goal type=${entity.type}"
         }
@@ -115,6 +134,7 @@ class FinanceRepository(
     }
 
     suspend fun updateGoal(entity: GoalEntity) {
+        requireWrite()
         require(entity.type == "deposit" || entity.type == "credit") {
             "invalid goal type=${entity.type}"
         }
@@ -123,6 +143,7 @@ class FinanceRepository(
     }
 
     suspend fun deleteGoalById(id: String): String? {
+        requireWrite()
         if (contributions.countForGoal(id) > 0) {
             return "Сначала удалите взносы по цели."
         }
@@ -132,6 +153,7 @@ class FinanceRepository(
     }
 
     suspend fun insertContribution(entity: ContributionEntity) {
+        requireWrite()
         require(goals.getById(entity.goalId) != null) {
             "unknown goalId=${entity.goalId}"
         }
@@ -142,6 +164,7 @@ class FinanceRepository(
     }
 
     suspend fun updateContribution(entity: ContributionEntity) {
+        requireWrite()
         require(goals.getById(entity.goalId) != null) {
             "unknown goalId=${entity.goalId}"
         }
@@ -155,23 +178,34 @@ class FinanceRepository(
     }
 
     suspend fun deleteContributionById(id: String): Boolean {
+        requireWrite()
         if (contributions.getById(id) == null) return false
         contributions.deleteById(id)
         return true
     }
 
-    suspend fun insertVoiceHabit(entity: VoiceHabitEntity) = voiceHabits.insert(entity)
+    suspend fun insertVoiceHabit(entity: VoiceHabitEntity) {
+        requireWrite()
+        voiceHabits.insert(entity)
+    }
 
-    suspend fun updateVoiceHabit(entity: VoiceHabitEntity) = voiceHabits.update(entity)
+    suspend fun updateVoiceHabit(entity: VoiceHabitEntity) {
+        requireWrite()
+        voiceHabits.update(entity)
+    }
 
     suspend fun deleteVoiceHabitById(id: String): Boolean {
+        requireWrite()
         if (voiceHabits.getById(id) == null) return false
         voiceHabits.deleteById(id)
         return true
     }
 
     /** Clears only the voice dictionary — never finance tables. */
-    suspend fun clearVoiceHabitsOnly(): Int = voiceHabits.deleteAll()
+    suspend fun clearVoiceHabitsOnly(): Int {
+        requireWrite()
+        return voiceHabits.deleteAll()
+    }
 
     /**
      * Upsert by normalizedPhrase. Does not write finance operations.
@@ -182,6 +216,7 @@ class FinanceRepository(
         category: String,
         nowIso: String,
     ): VoiceHabitEntity? {
+        requireWrite()
         val cleanPhrase = phrase.trim()
         val cleanCategory = category.trim()
         val normalized =
@@ -255,7 +290,9 @@ class FinanceRepository(
     suspend fun getAllContributions() = contributions.getAll()
 
     /**
-     * Wipe finance tables only. Keeps voice_habits, storage_probe controls, DEK, theme.
+     * Wipe finance tables only. Keeps voice_habits, storage_probe controls, DEK, theme,
+     * Installation ID, trial clocks, and license proofs.
+     * Allowed after trial expiry (delete/export path).
      */
     suspend fun clearFinanceTablesOnly() {
         db.withTransaction {
@@ -284,6 +321,7 @@ class FinanceRepository(
         clearHabits: Boolean,
         onCheckpoint: ((String) -> Unit)? = null,
     ) {
+        requireWrite()
         db.withTransaction {
             contributions.deleteAll()
             transfers.deleteAll()
@@ -296,13 +334,23 @@ class FinanceRepository(
             onCheckpoint?.invoke(ImportWriteCheckpoint.AFTER_CLEAR)
             accountsIn.forEach { accounts.insert(it) }
             onCheckpoint?.invoke(ImportWriteCheckpoint.AFTER_ACCOUNTS)
-            goalsIn.forEach { insertGoal(it) }
+            goalsIn.forEach {
+                require(it.type == "deposit" || it.type == "credit") {
+                    "invalid goal type=${it.type}"
+                }
+                goals.insert(it)
+            }
             onCheckpoint?.invoke(ImportWriteCheckpoint.AFTER_GOALS)
-            transactionsIn.forEach { insertTransaction(it) }
+            transactionsIn.forEach {
+                require(it.type == "income" || it.type == "expense") {
+                    "invalid transaction type=${it.type}"
+                }
+                transactions.insert(it)
+            }
             onCheckpoint?.invoke(ImportWriteCheckpoint.AFTER_TRANSACTIONS)
-            transfersIn.forEach { insertTransfer(it) }
+            transfersIn.forEach { transfers.insert(it) }
             onCheckpoint?.invoke(ImportWriteCheckpoint.AFTER_TRANSFERS)
-            contributionsIn.forEach { insertContribution(it) }
+            contributionsIn.forEach { contributions.insert(it) }
             onCheckpoint?.invoke(ImportWriteCheckpoint.AFTER_CONTRIBUTIONS)
             if (clearHabits) {
                 onCheckpoint?.invoke(ImportWriteCheckpoint.BEFORE_HABITS)

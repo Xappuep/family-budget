@@ -13,6 +13,7 @@ import {
     loadSigningKeyFile,
     importPrivateSigningKey,
     issueFullAppLicense,
+    issueOwnerGrantLicense,
     readRegistry,
     appendLicenseToRegistry,
     normalizeInstallationId,
@@ -219,6 +220,8 @@ const server = http.createServer(async (req, res) => {
                 typeof body.installationId === "string"
                     ? body.installationId
                     : "";
+            const kind =
+                body.kind === "owner" ? "owner" : "user";
 
             if (!String(installationIdRaw).trim()) {
                 sendJson(res, 400, {
@@ -240,11 +243,18 @@ const server = http.createServer(async (req, res) => {
 
             let issued;
             try {
-                issued = await issueFullAppLicense({
-                    privateKey,
-                    kid: publicKid,
-                    installationId
-                });
+                issued =
+                    kind === "owner"
+                        ? await issueOwnerGrantLicense({
+                              privateKey,
+                              kid: publicKid,
+                              installationId
+                          })
+                        : await issueFullAppLicense({
+                              privateKey,
+                              kid: publicKid,
+                              installationId
+                          });
             } catch (error) {
                 sendJson(res, 400, {
                     ok: false,
@@ -260,12 +270,14 @@ const server = http.createServer(async (req, res) => {
                 issuedAt: issued.payload.issuedAt,
                 expiresAt: issued.payload.expiresAt,
                 entitlements: issued.payload.entitlements,
+                kind,
                 note,
                 token: issued.token
             });
 
             sendJson(res, 200, {
                 ok: true,
+                kind,
                 licenseId: issued.payload.licenseId,
                 licenseIdShort: issued.payload.licenseId.slice(0, 8),
                 installationId: issued.payload.installationId,

@@ -27,18 +27,18 @@
 
 ## R5. ECDSA P1363 vs DER
 
-**Митигация:** crypto vectors; 10.6.
-**Статус:** открыт технически.
+**Митигация:** Android `SHA256withECDSAinP1363Format`; unit vectors (P1363 ok / DER rejected); Redmi FB2 activation 06.12.2026.
+**Статус:** митигация подтверждена приёмкой 10.6 (остаток — edge DER на device NOT TESTED отдельно).
 
 ## R6. Owner hash forge
 
-**Митигация:** **утверждено** signed owner grant на Android; PWA 8.2 не менять сейчас.
-**Статус:** утверждено 03.12.2026.
+**Митигация:** **утверждено** signed owner grant на Android (`FEATURE_OWNER_GRANT`); PWA 8.2 owner hash **не** перенесён. Redmi owner grant 06.12.2026.
+**Статус:** утверждено 03.12.2026; подтверждено приёмкой 10.6.
 
 ## R7. Installation wipe / re-issue
 
-**Митигация:** re-issue FB2.
-**Статус:** известно.
+**Митигация:** re-issue FB2; finance wipe не трогает Installation ID / proofs; clear-app-data → новый ID (документировано).
+**Статус:** известно; покрыто 10.6 docs.
 
 ## R8. K1 / keystore leak
 
@@ -130,7 +130,7 @@
 - **Остаток:** runtime поведение на устройстве/эмуляторе с **PAGE_SIZE=16KB** — **NOT TESTED** (нет подходящего окружения; Redmi = 4KB).
 - **Меры:** при появлении 16KB test device/emulator — smoke open DB + self-check/instrumented; до 10.14 не закрывать R24 без этого доказательства; следить за обновлениями sqlcipher-android/NDK alignment.
 
-**Статус:** **OPEN**. После приёмки 10.5 (06.12.2026, Debug 0.1.19/20): 16KB runtime **не** снят. Instrumented 10.2.5–10.2.8 / process-kill mid-tx / полный ручной confirm extended 27 — NOT TESTED. Не закрывать без runtime 16KB.
+**Статус:** **OPEN**. После приёмки 10.6 (06.12.2026, Debug 0.1.20/21): 16KB runtime **не** снят. Instrumented 10.2.5–10.2.8 / process-kill mid-tx / полный ручной confirm extended 27 — NOT TESTED. Не закрывать без runtime 16KB.
 
 ## R25. Scope cut
 

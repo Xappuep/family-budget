@@ -1,10 +1,11 @@
 # Этап 10.5 — Голосовой ввод и голосовые привычки
 
 **Статус:** DONE / ACCEPTED (06.12.2026)  
+**Публикация:** commit `561622226637b2a4db0abf1f27f9025e21d1bc7c` · https://github.com/Xappuep/family-budget/commit/561622226637b2a4db0abf1f27f9025e21d1bc7c  
 **Базовый HEAD (после публикации 10.4):** `0bf86c0`  
 **Принятая сборка:** Debug **0.1.19** (`versionCode` **20**) · `android/manual-install/app-debug-105-v20.apk`  
 **SHA-256:** `AC175F4A22580A17B3569246D1B9FC8C2E7744FDFC8F88525000BB3FD38D0A62`  
-**R24:** OPEN · **R11:** CLOSED
+**R24:** OPEN · **R11:** CLOSED · Pages workflow **#13** SUCCESS (allowlist 36)
 
 ---
 

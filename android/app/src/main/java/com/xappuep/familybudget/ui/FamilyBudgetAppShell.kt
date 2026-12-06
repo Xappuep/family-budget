@@ -58,6 +58,7 @@ import com.xappuep.familybudget.ui.screens.AccountsScreen
 import com.xappuep.familybudget.ui.screens.GoalsScreen
 import com.xappuep.familybudget.ui.screens.HomeScreen
 import com.xappuep.familybudget.ui.screens.ImportWizardScreen
+import com.xappuep.familybudget.ui.screens.LicenseScreen
 import com.xappuep.familybudget.ui.screens.LicensesScreen
 import com.xappuep.familybudget.ui.screens.MoreScreen
 import com.xappuep.familybudget.ui.screens.OperationsScreen
@@ -113,7 +114,11 @@ fun FamilyBudgetAppShell(
     ) {
         destination =
             when (destination) {
-                AppDestination.ACCOUNTS, AppDestination.TRANSFERS -> AppDestination.MORE
+                AppDestination.ACCOUNTS,
+                AppDestination.TRANSFERS,
+                AppDestination.VOICE_HABITS,
+                AppDestination.LICENSE,
+                -> AppDestination.MORE
                 else -> AppDestination.HOME
             }
     }
@@ -183,6 +188,7 @@ fun FamilyBudgetAppShell(
                     voiceSoundMode = voiceSoundMode,
                     onVoiceSoundModeChange = onVoiceSoundModeChange,
                     onOpenLicenses = { showLicenses = true },
+                    onOpenLicense = { destination = AppDestination.LICENSE },
                     onOpenImport = { showImport = true },
                     onOpenAccounts = { destination = AppDestination.ACCOUNTS },
                     onOpenTransfers = { destination = AppDestination.TRANSFERS },
@@ -211,6 +217,11 @@ fun FamilyBudgetAppShell(
                 VoiceHabitsScreen(
                     state = financeState,
                     viewModel = financeViewModel,
+                    onBack = { destination = AppDestination.MORE },
+                    modifier = contentModifier,
+                )
+            AppDestination.LICENSE ->
+                LicenseScreen(
                     onBack = { destination = AppDestination.MORE },
                     modifier = contentModifier,
                 )

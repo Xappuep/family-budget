@@ -3,6 +3,7 @@ package com.xappuep.familybudget
 import android.app.Application
 import com.xappuep.familybudget.data.finance.FinanceWorkspace
 import com.xappuep.familybudget.data.importdata.ImportWizardService
+import com.xappuep.familybudget.data.license.LicenseAccessRepository
 import com.xappuep.familybudget.data.preferences.ThemePreferencesRepository
 import com.xappuep.familybudget.data.preferences.VoiceInputPreferencesRepository
 import com.xappuep.familybudget.data.secure.EncryptedDatabaseProvider
@@ -25,6 +26,9 @@ class FamilyBudgetApp : Application() {
     lateinit var voiceInputPreferencesRepository: VoiceInputPreferencesRepository
         private set
 
+    lateinit var licenseAccessRepository: LicenseAccessRepository
+        private set
+
     lateinit var secureStorage: SecureStorageGateway
         private set
 
@@ -42,11 +46,16 @@ class FamilyBudgetApp : Application() {
         super.onCreate()
         themePreferencesRepository = ThemePreferencesRepository(this)
         voiceInputPreferencesRepository = VoiceInputPreferencesRepository(this)
-        val provider = EncryptedDatabaseProvider(this)
+        licenseAccessRepository = LicenseAccessRepository(this)
+        val writeGate = { licenseAccessRepository }
+        val provider = EncryptedDatabaseProvider(this, writeGateProvider = writeGate)
         secureStorage = provider
-        importWizardService = ImportWizardService(this, secureStorage)
+        importWizardService = ImportWizardService(this, secureStorage, writeGateProvider = writeGate)
         financeWorkspace = FinanceWorkspace(secureStorage, importWizardService, this)
-        appScope.launch { openStorage(provider) }
+        appScope.launch {
+            runCatching { licenseAccessRepository.refresh() }
+            openStorage(provider)
+        }
     }
 
     fun retrySecureStorage() {

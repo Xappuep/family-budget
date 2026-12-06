@@ -51,6 +51,7 @@ fun MoreScreen(
     onVoiceSoundModeChange: (com.xappuep.familybudget.data.preferences.VoiceInputSoundMode) -> Unit =
         {},
     onOpenLicenses: () -> Unit,
+    onOpenLicense: () -> Unit = {},
     onOpenImport: () -> Unit,
     onOpenAccounts: () -> Unit,
     onOpenTransfers: () -> Unit,
@@ -93,6 +94,7 @@ fun MoreScreen(
         SectionTitle("Настройки")
         MoreNavRow("Оформление") { showTheme = true }
         MoreNavRow("Голосовой ввод") { showVoiceInput = true }
+        MoreNavRow("Лицензия", onOpenLicense)
         MoreNavRow(stringResource(R.string.more_import), onOpenImport)
         MoreNavRow("Управление данными") { showDataMgmt = true }
 

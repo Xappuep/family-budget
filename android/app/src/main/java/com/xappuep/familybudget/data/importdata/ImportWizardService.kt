@@ -4,6 +4,8 @@ import android.content.Context
 import android.net.Uri
 import com.xappuep.familybudget.data.finance.DebugFinancePrefs
 import com.xappuep.familybudget.data.finance.FinanceRepository
+import com.xappuep.familybudget.data.license.AlwaysAllowWriteGate
+import com.xappuep.familybudget.data.license.FinancialWriteGate
 import com.xappuep.familybudget.data.secure.DatabaseKeyManager
 import com.xappuep.familybudget.data.secure.DekContainerStore
 import com.xappuep.familybudget.data.secure.EncryptedDatabaseProvider
@@ -28,6 +30,7 @@ import kotlinx.coroutines.withContext
 class ImportWizardService(
     private val context: Context,
     private val productionStorage: SecureStorageGateway,
+    private val writeGateProvider: () -> FinancialWriteGate = { AlwaysAllowWriteGate },
 ) {
     private val mutex = Mutex()
     private val importing = AtomicBoolean(false)
@@ -249,6 +252,7 @@ class ImportWizardService(
                     protector = protector,
                     containerStore = store,
                     keyManager = keys,
+                    writeGateProvider = writeGateProvider,
                 )
             // Reuses existing DEK/DB files for this namespace when present (no wipe).
             provider.open()
@@ -391,6 +395,7 @@ class ImportWizardService(
                                 protector = protector,
                                 containerStore = store,
                                 keyManager = keys,
+                                writeGateProvider = writeGateProvider,
                             )
                         provider.open()
                         provider.withDatabase {

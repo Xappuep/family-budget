@@ -5,6 +5,8 @@ import androidx.room.Room
 import androidx.sqlite.db.SupportSQLiteDatabase
 import com.xappuep.familybudget.data.finance.FinanceMigrations
 import com.xappuep.familybudget.data.finance.FinanceRepository
+import com.xappuep.familybudget.data.license.AlwaysAllowWriteGate
+import com.xappuep.familybudget.data.license.FinancialWriteGate
 import java.util.concurrent.atomic.AtomicReference
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
@@ -21,6 +23,7 @@ class EncryptedDatabaseProvider(
     private val containerStore: DekContainerStore = DekContainerStore(paths),
     private val keyManager: DatabaseKeyManager =
         DatabaseKeyManager(paths, protector, containerStore),
+    private val writeGateProvider: () -> FinancialWriteGate = { AlwaysAllowWriteGate },
 ) : SecureStorageGateway {
     private val appContext = context.applicationContext
     private val mutex = Mutex()
@@ -143,5 +146,5 @@ class EncryptedDatabaseProvider(
     fun pathsForTests(): SecureStoragePaths = paths
 
     fun financeRepositoryOrNull(): FinanceRepository? =
-        databaseRef.get()?.let { FinanceRepository(it) }
+        databaseRef.get()?.let { FinanceRepository(it, writeGateProvider()) }
 }

@@ -142,6 +142,18 @@ export async function issueFullAppLicense(options) {
     return { payload, token, payloadSegment };
 }
 
+/**
+ * Signed owner grant for Android Installation ID (FB2 + FEATURE_OWNER_GRANT).
+ * Does not change PWA owner-hash activation. Local License Manager only.
+ */
+export async function issueOwnerGrantLicense(options) {
+    const entitlements = ["FULL_APP", "FEATURE_OWNER_GRANT"];
+    return issueFullAppLicense({
+        ...options,
+        entitlements
+    });
+}
+
 export function readRegistry(registryPath) {
     if (!fs.existsSync(registryPath)) {
         return { version: 1, licenses: [] };

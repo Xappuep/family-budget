@@ -8,4 +8,5 @@ enum class AppDestination {
     ACCOUNTS,
     TRANSFERS,
     VOICE_HABITS,
+    LICENSE,
 }

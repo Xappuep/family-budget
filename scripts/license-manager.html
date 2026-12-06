@@ -140,7 +140,7 @@
 <body>
 <main>
     <h1>Менеджер лицензий — Семейный бюджет</h1>
-    <p class="subtitle">Локальный выпуск offline-лицензий FULL_APP (только этот компьютер).</p>
+    <p class="subtitle">Локальный выпуск offline-лицензий FULL_APP и signed owner grant для Android (только этот компьютер). Правила PWA 8.2 не меняются.</p>
 
     <div class="warning" id="keyWarning"></div>
 
@@ -154,8 +154,9 @@
         <label for="installationIdInput">ID установки пользователя</label>
         <input id="installationIdInput" type="text" maxlength="64" autocomplete="off" required>
         <p class="hint">
-            Пользователь найдёт этот ID:
-            Ещё → Активация и промокоды → ID установки.
+            PWA: Ещё → Активация и промокоды → ID установки.<br>
+            Android: Ещё → Лицензия → копировать идентификатор.
+            Лицензия PWA не активируется на Android — нужен перевыпуск на Android Installation ID.
         </p>
 
         <label for="noteInput">Заметка для себя (необязательно)</label>
@@ -168,6 +169,7 @@
 
         <div class="actions">
             <button type="button" id="issueButton">Создать лицензию</button>
+            <button type="button" class="secondary" id="issueOwnerButton">Создать доступ владельца (Android)</button>
             <button type="button" class="secondary" id="issueAnotherButton" hidden>Создать ещё одну</button>
         </div>
         <p class="status" id="issueStatus" aria-live="polite"></p>
@@ -199,6 +201,7 @@
         installationId: document.getElementById("installationIdInput"),
         note: document.getElementById("noteInput"),
         issue: document.getElementById("issueButton"),
+        issueOwner: document.getElementById("issueOwnerButton"),
         another: document.getElementById("issueAnotherButton"),
         status: document.getElementById("issueStatus"),
         result: document.getElementById("resultBlock"),
@@ -298,31 +301,42 @@
         renderLicenses(data.licenses);
     }
 
-    async function issueLicense() {
+    async function issueLicense(kind) {
+        const isOwner = kind === "owner";
         setStatus(els.status, "Создание…", true);
         els.issue.disabled = true;
+        if (els.issueOwner) els.issueOwner.disabled = true;
         try {
             const data = await api("/api/issue", {
                 method: "POST",
                 body: {
                     installationId: els.installationId.value || "",
-                    note: els.note.value || ""
+                    note: els.note.value || "",
+                    kind: isOwner ? "owner" : "user"
                 }
             });
             els.result.hidden = false;
             els.another.hidden = false;
             els.token.value = data.token;
-            setStatus(els.status, "Лицензия создана", true);
+            setStatus(
+                els.status,
+                isOwner ? "Доступ владельца (Android) создан" : "Лицензия создана",
+                true
+            );
             els.note.value = "";
             await refreshList();
         } catch (error) {
             setStatus(els.status, error.message || "Ошибка", false);
         } finally {
             els.issue.disabled = false;
+            if (els.issueOwner) els.issueOwner.disabled = false;
         }
     }
 
-    els.issue.addEventListener("click", issueLicense);
+    els.issue.addEventListener("click", () => issueLicense("user"));
+    if (els.issueOwner) {
+        els.issueOwner.addEventListener("click", () => issueLicense("owner"));
+    }
     els.another.addEventListener("click", () => {
         els.result.hidden = true;
         els.token.value = "";

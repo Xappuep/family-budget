@@ -13,6 +13,7 @@ import com.xappuep.familybudget.data.finance.TransactionEntity
 import com.xappuep.familybudget.data.finance.TransferEntity
 import com.xappuep.familybudget.data.finance.toCalcInput
 import com.xappuep.familybudget.data.finance.toRef
+import com.xappuep.familybudget.data.license.FinancialWriteDeniedException
 import com.xappuep.familybudget.domain.finance.AccountBalance
 import com.xappuep.familybudget.domain.finance.CreditSchedule
 import com.xappuep.familybudget.domain.finance.DateRange
@@ -164,6 +165,8 @@ class FinanceViewModel(
             savingGuard = true
             try {
                 block()
+            } catch (e: FinancialWriteDeniedException) {
+                showToast(e.message ?: "Финансовая запись недоступна. Активируйте лицензию.")
             } finally {
                 savingGuard = false
             }

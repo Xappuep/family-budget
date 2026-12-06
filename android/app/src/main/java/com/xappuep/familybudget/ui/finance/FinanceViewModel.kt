@@ -769,4 +769,52 @@ class FinanceViewModel(
             }
         }
     }
+
+    suspend fun loadVoiceHabits(): List<com.xappuep.familybudget.data.voice.VoiceHabitEntity> =
+        workspace.repository()?.getAllVoiceHabits().orEmpty()
+
+    fun upsertVoiceHabit(
+        phrase: String,
+        category: String,
+        onDone: () -> Unit = {},
+    ) {
+        withSaveGuard {
+            val repo = workspace.repository() ?: return@withSaveGuard
+            val now = Instant.now().toString()
+            val saved = repo.upsertVoiceHabit(phrase, category, now)
+            if (saved == null) {
+                showToast("Привычка не сохранена (пустая или служебная фраза).")
+            } else {
+                showToast("Голосовая привычка сохранена.")
+                workspace.bump()
+            }
+            onDone()
+        }
+    }
+
+    fun deleteVoiceHabit(
+        id: String,
+        onDone: () -> Unit = {},
+    ) {
+        withSaveGuard {
+            val repo = workspace.repository() ?: return@withSaveGuard
+            if (!repo.deleteVoiceHabitById(id)) {
+                showToast("Привычка не найдена.")
+            } else {
+                showToast("Привычка удалена.")
+                workspace.bump()
+            }
+            onDone()
+        }
+    }
+
+    fun clearVoiceHabits(onDone: () -> Unit = {}) {
+        withSaveGuard {
+            val repo = workspace.repository() ?: return@withSaveGuard
+            repo.clearVoiceHabitsOnly()
+            showToast("Словарь голосовых привычек очищен.")
+            workspace.bump()
+            onDone()
+        }
+    }
 }

@@ -46,10 +46,15 @@ import kotlinx.coroutines.launch
 fun MoreScreen(
     themeMode: ThemeMode,
     onThemeModeChange: (ThemeMode) -> Unit,
+    voiceSoundMode: com.xappuep.familybudget.data.preferences.VoiceInputSoundMode =
+        com.xappuep.familybudget.data.preferences.VoiceInputSoundMode.MUTE,
+    onVoiceSoundModeChange: (com.xappuep.familybudget.data.preferences.VoiceInputSoundMode) -> Unit =
+        {},
     onOpenLicenses: () -> Unit,
     onOpenImport: () -> Unit,
     onOpenAccounts: () -> Unit,
     onOpenTransfers: () -> Unit,
+    onOpenVoiceHabits: () -> Unit,
     storageStatus: StorageUiStatus,
     onRetryStorage: () -> Unit,
     financeState: FinanceUiState,
@@ -59,6 +64,7 @@ fun MoreScreen(
     var confirmReset by remember { mutableStateOf(false) }
     var printStub by remember { mutableStateOf(false) }
     var showTheme by remember { mutableStateOf(false) }
+    var showVoiceInput by remember { mutableStateOf(false) }
     var showDataMgmt by remember { mutableStateOf(false) }
     var confirmLoadSynth by remember { mutableStateOf(false) }
     var confirmWipeSynth by remember { mutableStateOf(false) }
@@ -81,10 +87,12 @@ fun MoreScreen(
         SectionTitle("Финансы")
         MoreNavRow("Счета", onOpenAccounts)
         MoreNavRow("Переводы", onOpenTransfers)
+        MoreNavRow("Голосовые привычки", onOpenVoiceHabits)
 
         HorizontalDivider()
         SectionTitle("Настройки")
         MoreNavRow("Оформление") { showTheme = true }
+        MoreNavRow("Голосовой ввод") { showVoiceInput = true }
         MoreNavRow(stringResource(R.string.more_import), onOpenImport)
         MoreNavRow("Управление данными") { showDataMgmt = true }
 
@@ -306,6 +314,41 @@ fun MoreScreen(
             },
             confirmButton = {
                 TextButton(onClick = { showTheme = false }) { Text("Готово") }
+            },
+        )
+    }
+
+    if (showVoiceInput) {
+        AlertDialog(
+            onDismissRequest = { showVoiceInput = false },
+            title = { Text("Голосовой ввод") },
+            text = {
+                Column(
+                    modifier = Modifier.selectableGroup(),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Text(
+                        "Звуки голосового ввода (только сигналы приложения).",
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    com.xappuep.familybudget.data.preferences.VoiceInputSoundMode.entries.forEach { mode ->
+                        ThemeOption(
+                            label = mode.labelRu(),
+                            selected = voiceSoundMode == mode,
+                            onClick = { onVoiceSoundModeChange(mode) },
+                        )
+                    }
+                    Text(
+                        "Системные/MIUI сигналы службы распознавания этим параметром не управляются: " +
+                            "публичный Android API не даёт их отключить без изменения общей громкости телефона. " +
+                            "Индикация микрофона на экране сохраняется.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { showVoiceInput = false }) { Text("Готово") }
             },
         )
     }

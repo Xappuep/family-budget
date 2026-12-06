@@ -685,12 +685,18 @@ Compose: Главная \| Операции \| + \| Цели \| Ещё; CRUD; un
 Приёмка Redmi Note 10 Pro **06.12.2026**, чек-лист **6/6 PASS**. Debug **0.1.17 (18)** · SHA-256 `34106DBAE4F03356E5DDCA2E10E17638585874907CD6E63A261B8639D1E3BE8C`.  
 Отчёт: `docs/android/STAGE_10_4_MAIN_INTERFACE.md`. Ограничения: R24 OPEN; 16KB / instrumented / process-kill / extended confirm 27 — **NOT TESTED**.
 
-#### Этапы 10.5–10.14 — PLANNED
+#### Этап 10.5. Голосовой ввод — DONE (06.12.2026)
 
-Объём этапов **10.5–10.14** не изменяется. См. `docs/android/ANDROID_ROADMAP.md`:
+SpeechRecognizer + `VoiceTransactionParse` (копейки, stem категорий, переводы) + habits UI.  
+Приёмка Redmi **06.12.2026**. Debug **0.1.19 (20)** · SHA-256 `AC175F4A22580A17B3569246D1B9FC8C2E7744FDFC8F88525000BB3FD38D0A62`.  
+Отчёт: `docs/android/STAGE_10_5_VOICE.md`. Системные beeps ASR — вне scope по решению владельца. **R24 OPEN**.
+
+#### Этапы 10.6–10.14 — PLANNED
+
+Объём этапов **10.6–10.14** не изменяется. См. `docs/android/ANDROID_ROADMAP.md`:
 
 * 10.4 Основной интерфейс — DONE
-* 10.5 Голосовой ввод
+* 10.5 Голосовой ввод — DONE
 * 10.6 Лицензирование
 * 10.7 Расширенная аналитика (+ отчёт/PDF/печать)
 * 10.8 Категории и шаблоны
@@ -710,7 +716,9 @@ Compose: Главная \| Операции \| + \| Цели \| Ещё; CRUD; un
 * Подэтапы 10.2.1–10.2.9 — DONE
 * Этап 10.3 — DONE (05.12.2026; приёмка с документированными ограничениями)
 * Этап 10.4 — DONE (06.12.2026; приёмка с документированными ограничениями)
-* Этапы 10.5–10.14 — PLANNED
+* Этап 10.5 — DONE (06.12.2026; приёмка с документированными ограничениями)
+* Этап 10.6 — PLANNED (старт после публикации 10.5)
+* Этапы 10.7–10.14 — PLANNED
 * R11 — CLOSED; R24 — OPEN (runtime 16KB page size NOT TESTED); R5/R6/R27/R18/R12 — OPEN
 * Репозиторий публичный до 10.14 (решение владельца)
 
@@ -744,7 +752,7 @@ Compose: Главная \| Операции \| + \| Цели \| Ещё; CRUD; un
 5. Новые продуктовые сущности Android **без** ломки PWA financial schemaVersion 2.
 6. Исходники в `android/` того же репозитория; Pages — только PWA allowlist.
 
-Подэтап **10.2.1** принят 03.12.2026. Подэтап **10.2.2** принят 03.12.2026. Подэтап **10.2.3** принят 04.12.2026; отчёт: `docs/android/STAGE_10_2_3_ENCRYPTED_STORAGE.md`. Подэтап **10.2.4** принят 04.12.2026; отчёт: `docs/android/STAGE_10_2_4_FINANCIAL_SCHEMA.md`. Подэтап **10.2.5** принят 04.12.2026; отчёт: `docs/android/STAGE_10_2_5_PWA_JSON_IMPORT.md`. Подэтап **10.2.6** принят 04.12.2026; отчёт: `docs/android/STAGE_10_2_6_VOICE_HABITS_MIGRATION.md`. Подэтап **10.2.7** принят 04.12.2026; отчёт: `docs/android/STAGE_10_2_7_IMPORT_WIZARD.md`. Подэтап **10.2.8** принят 05.12.2026; отчёт: `docs/android/STAGE_10_2_8_IMPORT_INTEGRITY.md`. Подэтап **10.2.9** и весь этап **10.2** приняты 05.12.2026 с ограничениями; отчёт: `docs/android/STAGE_10_2_9_FINAL_ACCEPTANCE.md`. Этап **10.3** принят 05.12.2026 с ограничениями; отчёт: `docs/android/STAGE_10_3_FINANCIAL_CORE.md`. Этап **10.4** принят 06.12.2026 с ограничениями; отчёт: `docs/android/STAGE_10_4_MAIN_INTERFACE.md`. R24 OPEN (runtime 16KB NOT TESTED).
+Подэтап **10.2.1** принят 03.12.2026. Подэтап **10.2.2** принят 03.12.2026. Подэтап **10.2.3** принят 04.12.2026; отчёт: `docs/android/STAGE_10_2_3_ENCRYPTED_STORAGE.md`. Подэтап **10.2.4** принят 04.12.2026; отчёт: `docs/android/STAGE_10_2_4_FINANCIAL_SCHEMA.md`. Подэтап **10.2.5** принят 04.12.2026; отчёт: `docs/android/STAGE_10_2_5_PWA_JSON_IMPORT.md`. Подэтап **10.2.6** принят 04.12.2026; отчёт: `docs/android/STAGE_10_2_6_VOICE_HABITS_MIGRATION.md`. Подэтап **10.2.7** принят 04.12.2026; отчёт: `docs/android/STAGE_10_2_7_IMPORT_WIZARD.md`. Подэтап **10.2.8** принят 05.12.2026; отчёт: `docs/android/STAGE_10_2_8_IMPORT_INTEGRITY.md`. Подэтап **10.2.9** и весь этап **10.2** приняты 05.12.2026 с ограничениями; отчёт: `docs/android/STAGE_10_2_9_FINAL_ACCEPTANCE.md`. Этап **10.3** принят 05.12.2026 с ограничениями; отчёт: `docs/android/STAGE_10_3_FINANCIAL_CORE.md`. Этап **10.4** принят 06.12.2026 с ограничениями; отчёт: `docs/android/STAGE_10_4_MAIN_INTERFACE.md`. Этап **10.5** принят 06.12.2026 с ограничениями; отчёт: `docs/android/STAGE_10_5_VOICE.md`. R24 OPEN (runtime 16KB NOT TESTED).
 
 ---
 
@@ -801,3 +809,4 @@ Compose: Главная \| Операции \| + \| Цели \| Ещё; CRUD; un
 | 2026-12-05 | Этап 10.2.9 / 10.2 | Preview extended JSON PASS (27 записей; суммы income/expense/transfers); unit 41/41; fix comment transfers[3] | DONE — приёмка с ограничениями. Confirm→БД extended → 10.3. Instrumented/process-kill/16KB NOT TESTED. R24 OPEN |
 | 2026-12-05 | Этап 10.3 | Финансовое ядро: Redmi 0.1.12(13) finance 8/0/0; import 6/0; unit 62/62; golden 9/9; PWA quirks documented | DONE — приёмка с ограничениями. Extended confirm 27 / instrumented / process-kill / 16KB NOT TESTED. R24 OPEN |
 | 2026-12-06 | Этап 10.4 | Main UI accepted on Redmi; 0.1.17(18); checklist 6/6 | DONE — приёмка с ограничениями. R24 OPEN. См. `STAGE_10_4_MAIN_INTERFACE.md` |
+| 2026-12-06 | Этап 10.5 | Voice input accepted on Redmi; 0.1.19(20); ASR beeps out of scope by owner | DONE — приёмка с ограничениями. R24 OPEN. См. `STAGE_10_5_VOICE.md` |

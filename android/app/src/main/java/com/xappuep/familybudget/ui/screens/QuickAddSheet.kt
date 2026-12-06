@@ -1,20 +1,42 @@
 package com.xappuep.familybudget.ui.screens
 
+import android.Manifest
+import android.content.pm.PackageManager
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Mic
+import androidx.compose.material.icons.filled.Stop
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import com.xappuep.familybudget.data.finance.TransactionEntity
+import com.xappuep.familybudget.domain.voice.VoiceAccountRef
+import com.xappuep.familybudget.domain.voice.VoiceCategories
+import com.xappuep.familybudget.domain.voice.VoiceHabitLogic
+import com.xappuep.familybudget.domain.voice.VoiceHabitRef
+import com.xappuep.familybudget.domain.voice.VoiceParseContext
+import com.xappuep.familybudget.domain.voice.VoiceTransactionParse
 import com.xappuep.familybudget.ui.finance.AccountPickerRow
 import com.xappuep.familybudget.ui.finance.AmountHeroField
 import com.xappuep.familybudget.ui.finance.CategoryChips
@@ -24,8 +46,12 @@ import com.xappuep.familybudget.ui.finance.FinanceUiState
 import com.xappuep.familybudget.ui.finance.FinanceViewModel
 import com.xappuep.familybudget.ui.finance.FormEditorSheet
 import com.xappuep.familybudget.ui.finance.LabeledField
+import com.xappuep.familybudget.ui.finance.QuickAddCategories
 import com.xappuep.familybudget.ui.finance.SectionTitle
 import com.xappuep.familybudget.ui.finance.SynthDataBanner
+import com.xappuep.familybudget.ui.theme.TealPrimary
+import com.xappuep.familybudget.ui.voice.SpeechCaptureController
+import kotlinx.coroutines.launch
 
 @Composable
 fun QuickAddSheet(
@@ -67,8 +93,139 @@ fun QuickAddSheet(
     var localError by remember { mutableStateOf<String?>(null) }
     var showCreateAccount by remember { mutableStateOf(false) }
 
+    var voiceTranscript by remember { mutableStateOf("") }
+    var voicePartial by remember { mutableStateOf("") }
+    var voiceStatus by remember { mutableStateOf<String?>(null) }
+    var voiceListening by remember { mutableStateOf(false) }
+    var voiceWarnings by remember { mutableStateOf<List<String>>(emptyList()) }
+    var pendingLearn by remember { mutableStateOf<VoiceHabitLogic.LearnOffer?>(null) }
+    var lastCategorySource by remember { mutableStateOf("none") }
+    var lastHabitCandidate by remember { mutableStateOf("") }
+    var lastHabitMatch by remember {
+        mutableStateOf<com.xappuep.familybudget.domain.voice.VoiceHabitMatchInfo?>(null)
+    }
+    var networkConsent by remember { mutableStateOf(false) }
+    var showNetworkConsent by remember { mutableStateOf(false) }
+
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val accountsRef = remember { mutableStateOf(accounts) }
+    accountsRef.value = accounts
+    val speech =
+        remember(viewModel) {
+            SpeechCaptureController(
+                context = context,
+                callbacks =
+                    object : SpeechCaptureController.Callbacks {
+                        override fun onState(state: SpeechCaptureController.SpeechUiState) {
+                            voiceListening =
+                                state == SpeechCaptureController.SpeechUiState.Listening ||
+                                    state == SpeechCaptureController.SpeechUiState.Processing
+                            voiceStatus =
+                                when (state) {
+                                    SpeechCaptureController.SpeechUiState.Listening -> "Слушаю…"
+                                    SpeechCaptureController.SpeechUiState.Processing -> "Распознаю…"
+                                    SpeechCaptureController.SpeechUiState.Idle -> null
+                                }
+                        }
+
+                        override fun onPartial(text: String) {
+                            voicePartial = text
+                        }
+
+                        override fun onFinal(text: String) {
+                            voiceTranscript = text
+                            voicePartial = ""
+                            scope.launch {
+                                val accs = accountsRef.value
+                                val habits =
+                                    viewModel.loadVoiceHabits().map {
+                                        VoiceHabitRef(
+                                            id = it.id,
+                                            phrase = it.phrase,
+                                            normalizedPhrase = it.normalizedPhrase,
+                                            category = it.category,
+                                        )
+                                    }
+                                val preferred =
+                                    accs.maxByOrNull { it.createdAt.orEmpty() }?.id
+                                        ?: accs.firstOrNull()?.id.orEmpty()
+                                val parsed =
+                                    VoiceTransactionParse.parse(
+                                        text,
+                                        VoiceParseContext(
+                                            accounts = accs.map { VoiceAccountRef(it.id, it.name) },
+                                            preferredAccountId = preferred,
+                                            today = FinanceUiFormat.todayIso(),
+                                            categories =
+                                                VoiceCategories(
+                                                    expense = QuickAddCategories.expense,
+                                                    income = QuickAddCategories.income,
+                                                ),
+                                            habits = habits,
+                                        ),
+                                    )
+                                kind = parsed.type
+                                amount =
+                                    VoiceTransactionParse.amountToFormString(parsed.amountMinor)
+                                date = parsed.date
+                                if (parsed.type == "transfer") {
+                                    if (parsed.fromAccountId.isNotBlank()) {
+                                        fromId = parsed.fromAccountId
+                                    }
+                                    if (parsed.toAccountId.isNotBlank()) {
+                                        toId = parsed.toAccountId
+                                    }
+                                } else if (parsed.accountId.isNotBlank()) {
+                                    accountId = parsed.accountId
+                                }
+                                category = parsed.category
+                                comment = parsed.comment
+                                voiceWarnings = parsed.warnings
+                                lastCategorySource = parsed.categorySource
+                                lastHabitCandidate = parsed.habitCandidate
+                                lastHabitMatch = parsed.habitMatch
+                                localError = null
+                            }
+                        }
+
+                        override fun onError(messageRu: String) {
+                            voiceStatus = messageRu
+                            voiceListening = false
+                        }
+                    },
+            )
+        }
+    DisposableEffect(Unit) {
+        onDispose { speech.release() }
+    }
+
+    val permissionLauncher =
+        rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            if (granted) {
+                startVoice(speech, networkConsent) { showNetworkConsent = true }
+            } else {
+                voiceStatus = "Нет разрешения на микрофон."
+            }
+        }
+
+    fun requestVoice() {
+        if (editing != null) {
+            voiceStatus = "Голосовой ввод доступен при создании записи."
+            return
+        }
+        val granted =
+            ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) ==
+                PackageManager.PERMISSION_GRANTED
+        if (!granted) {
+            permissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
+            return
+        }
+        startVoice(speech, networkConsent) { showNetworkConsent = true }
+    }
+
     val newestAccountId = accounts.maxByOrNull { it.createdAt.orEmpty() }?.id
-    androidx.compose.runtime.LaunchedEffect(newestAccountId, accounts.size) {
+    LaunchedEffect(newestAccountId, accounts.size) {
         if (accountId.isBlank() && newestAccountId != null) {
             accountId = newestAccountId
         }
@@ -85,6 +242,7 @@ fun QuickAddSheet(
             category.isNotBlank() ||
             member.isNotBlank() ||
             comment.isNotBlank() ||
+            voiceTranscript.isNotBlank() ||
             editing != null
 
     FormEditorSheet(
@@ -122,6 +280,13 @@ fun QuickAddSheet(
                     localError = "Сначала создайте и выберите счёт."
                     return@FormEditorSheet
                 }
+                val offer =
+                    VoiceHabitLogic.shouldOfferLearn(
+                        categorySource = lastCategorySource,
+                        habitCandidate = lastHabitCandidate,
+                        habitMatch = lastHabitMatch,
+                        finalCategory = category,
+                    )
                 viewModel.saveTransaction(
                     id = editing?.id,
                     type = kind,
@@ -131,12 +296,55 @@ fun QuickAddSheet(
                     category = category,
                     member = member,
                     comment = comment,
-                    onDone = onDismiss,
+                    onDone = {
+                        if (offer != null) {
+                            pendingLearn = offer
+                        } else {
+                            onDismiss()
+                        }
+                    },
                 )
             }
         },
     ) {
         SynthDataBanner(state.mode)
+
+        if (editing == null) {
+            Row(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    voiceStatus ?: if (voiceListening) "Слушаю…" else "Голосовой ввод",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = if (voiceListening) TealPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Row {
+                    if (voiceListening) {
+                        IconButton(onClick = { speech.cancel() }) {
+                            Icon(Icons.Filled.Stop, contentDescription = "Стоп")
+                        }
+                    } else {
+                        IconButton(onClick = { requestVoice() }) {
+                            Icon(Icons.Filled.Mic, contentDescription = "Микрофон", tint = TealPrimary)
+                        }
+                    }
+                }
+            }
+            val shown = voicePartial.ifBlank { voiceTranscript }
+            if (shown.isNotBlank()) {
+                Text(
+                    "«$shown»",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            voiceWarnings.forEach { w ->
+                Text(w, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
+            }
+        }
+
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf("expense" to "Расход", "income" to "Доход", "transfer" to "Перевод").forEach { (id, label) ->
                 if (editing != null && id == "transfer") return@forEach
@@ -230,6 +438,76 @@ fun QuickAddSheet(
                 )
             },
         )
+    }
+
+    if (showNetworkConsent) {
+        AlertDialog(
+            onDismissRequest = { showNetworkConsent = false },
+            title = { Text("Распознавание речи") },
+            text = {
+                Text(
+                    "Локальное распознавание может быть недоступно. " +
+                        "Системная служба может передать аудио по сети. Продолжить?",
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        networkConsent = true
+                        showNetworkConsent = false
+                        speech.start(preferOffline = false)
+                    },
+                ) { Text("Разрешить") }
+            },
+            dismissButton = {
+                TextButton(onClick = { showNetworkConsent = false }) { Text("Отмена") }
+            },
+        )
+    }
+
+    pendingLearn?.let { offer ->
+        AlertDialog(
+            onDismissRequest = {
+                pendingLearn = null
+                onDismiss()
+            },
+            title = { Text(if (offer.mode == "update") "Обновить привычку?" else "Сохранить привычку?") },
+            text = { Text("«${offer.phrase}» → ${offer.category}") },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        viewModel.upsertVoiceHabit(offer.phrase, offer.category) {
+                            pendingLearn = null
+                            onDismiss()
+                        }
+                    },
+                ) { Text("Сохранить") }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = {
+                        pendingLearn = null
+                        onDismiss()
+                    },
+                ) { Text("Не сейчас") }
+            },
+        )
+    }
+}
+
+private fun startVoice(
+    speech: SpeechCaptureController,
+    networkConsent: Boolean,
+    askConsent: () -> Unit,
+) {
+    if (!speech.isRecognitionAvailable()) {
+        askConsent()
+        return
+    }
+    // Prefer offline first; if user already consented to network, allow online.
+    speech.start(preferOffline = !networkConsent)
+    if (networkConsent) {
+        // already online-capable
     }
 }
 

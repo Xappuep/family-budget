@@ -63,6 +63,7 @@ import com.xappuep.familybudget.ui.screens.MoreScreen
 import com.xappuep.familybudget.ui.screens.OperationsScreen
 import com.xappuep.familybudget.ui.screens.QuickAddSheet
 import com.xappuep.familybudget.ui.screens.TransfersScreen
+import com.xappuep.familybudget.ui.screens.VoiceHabitsScreen
 import com.xappuep.familybudget.ui.theme.FinanceColors
 import com.xappuep.familybudget.ui.theme.TealOnPrimary
 
@@ -71,6 +72,10 @@ import com.xappuep.familybudget.ui.theme.TealOnPrimary
 fun FamilyBudgetAppShell(
     themeMode: ThemeMode,
     onThemeModeChange: (ThemeMode) -> Unit,
+    voiceSoundMode: com.xappuep.familybudget.data.preferences.VoiceInputSoundMode =
+        com.xappuep.familybudget.data.preferences.VoiceInputSoundMode.MUTE,
+    onVoiceSoundModeChange: (com.xappuep.familybudget.data.preferences.VoiceInputSoundMode) -> Unit =
+        {},
     storageStatus: StorageUiStatus,
     onRetryStorage: () -> Unit,
     financeViewModel: FinanceViewModel = viewModel(),
@@ -175,10 +180,13 @@ fun FamilyBudgetAppShell(
                 MoreScreen(
                     themeMode = themeMode,
                     onThemeModeChange = onThemeModeChange,
+                    voiceSoundMode = voiceSoundMode,
+                    onVoiceSoundModeChange = onVoiceSoundModeChange,
                     onOpenLicenses = { showLicenses = true },
                     onOpenImport = { showImport = true },
                     onOpenAccounts = { destination = AppDestination.ACCOUNTS },
                     onOpenTransfers = { destination = AppDestination.TRANSFERS },
+                    onOpenVoiceHabits = { destination = AppDestination.VOICE_HABITS },
                     storageStatus = storageStatus,
                     onRetryStorage = onRetryStorage,
                     financeState = financeState,
@@ -194,6 +202,13 @@ fun FamilyBudgetAppShell(
                 )
             AppDestination.TRANSFERS ->
                 TransfersScreen(
+                    state = financeState,
+                    viewModel = financeViewModel,
+                    onBack = { destination = AppDestination.MORE },
+                    modifier = contentModifier,
+                )
+            AppDestination.VOICE_HABITS ->
+                VoiceHabitsScreen(
                     state = financeState,
                     viewModel = financeViewModel,
                     onBack = { destination = AppDestination.MORE },

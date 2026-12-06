@@ -162,6 +162,60 @@ class FinanceRepository(
 
     suspend fun insertVoiceHabit(entity: VoiceHabitEntity) = voiceHabits.insert(entity)
 
+    suspend fun updateVoiceHabit(entity: VoiceHabitEntity) = voiceHabits.update(entity)
+
+    suspend fun deleteVoiceHabitById(id: String): Boolean {
+        if (voiceHabits.getById(id) == null) return false
+        voiceHabits.deleteById(id)
+        return true
+    }
+
+    /** Clears only the voice dictionary — never finance tables. */
+    suspend fun clearVoiceHabitsOnly(): Int = voiceHabits.deleteAll()
+
+    /**
+     * Upsert by normalizedPhrase. Does not write finance operations.
+     * @return upserted entity or null if rejected (generic / empty).
+     */
+    suspend fun upsertVoiceHabit(
+        phrase: String,
+        category: String,
+        nowIso: String,
+    ): VoiceHabitEntity? {
+        val cleanPhrase = phrase.trim()
+        val cleanCategory = category.trim()
+        val normalized =
+            com.xappuep.familybudget.data.voice.VoiceHabitPhraseNormalizer.normalize(cleanPhrase)
+        if (cleanPhrase.isEmpty() || cleanCategory.isEmpty() || normalized.isEmpty()) return null
+        if (com.xappuep.familybudget.domain.voice.VoiceHabitLogic.isGenericPhrase(normalized)) {
+            return null
+        }
+        val existing = voiceHabits.getByNormalizedPhrase(normalized)
+        return if (existing == null) {
+            val created =
+                VoiceHabitEntity(
+                    id = "habit-${java.util.UUID.randomUUID()}",
+                    phrase = cleanPhrase,
+                    normalizedPhrase = normalized,
+                    category = cleanCategory,
+                    createdAt = nowIso,
+                    updatedAt = nowIso,
+                    sourceIndex = voiceHabits.count(),
+                )
+            voiceHabits.insert(created)
+            created
+        } else {
+            val updated =
+                existing.copy(
+                    phrase = cleanPhrase,
+                    category = cleanCategory,
+                    updatedAt = nowIso,
+                )
+            voiceHabits.update(updated)
+            updated
+        }
+    }
+
     suspend fun <T> runInTransaction(block: suspend () -> T): T = db.withTransaction(block)
 
     suspend fun getAccount(id: String) = accounts.getById(id)

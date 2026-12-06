@@ -7,4 +7,5 @@ enum class AppDestination {
     MORE,
     ACCOUNTS,
     TRANSFERS,
+    VOICE_HABITS,
 }

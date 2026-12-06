@@ -4,6 +4,7 @@ import android.app.Application
 import com.xappuep.familybudget.data.finance.FinanceWorkspace
 import com.xappuep.familybudget.data.importdata.ImportWizardService
 import com.xappuep.familybudget.data.preferences.ThemePreferencesRepository
+import com.xappuep.familybudget.data.preferences.VoiceInputPreferencesRepository
 import com.xappuep.familybudget.data.secure.EncryptedDatabaseProvider
 import com.xappuep.familybudget.data.secure.SecureStorageGateway
 import com.xappuep.familybudget.data.secure.StorageFailure
@@ -19,6 +20,9 @@ class FamilyBudgetApp : Application() {
     private val appScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     lateinit var themePreferencesRepository: ThemePreferencesRepository
+        private set
+
+    lateinit var voiceInputPreferencesRepository: VoiceInputPreferencesRepository
         private set
 
     lateinit var secureStorage: SecureStorageGateway
@@ -37,6 +41,7 @@ class FamilyBudgetApp : Application() {
     override fun onCreate() {
         super.onCreate()
         themePreferencesRepository = ThemePreferencesRepository(this)
+        voiceInputPreferencesRepository = VoiceInputPreferencesRepository(this)
         val provider = EncryptedDatabaseProvider(this)
         secureStorage = provider
         importWizardService = ImportWizardService(this, secureStorage)

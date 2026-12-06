@@ -1,7 +1,7 @@
 ﻿# Android Roadmap — этапы 10.1 … 10.14
 
 **10.1 DONE** (03.12.2026).
-**10.2 DONE** (05.12.2026) · **10.2.1–10.2.9 DONE** · **10.3 DONE** (05.12.2026) · **10.4 DONE** (06.12.2026) · **10.5–10.14 PLANNED**.
+**10.2 DONE** (05.12.2026) · **10.2.1–10.2.9 DONE** · **10.3 DONE** (05.12.2026) · **10.4 DONE** (06.12.2026) · **10.5 DONE** (06.12.2026) · **10.6–10.14 PLANNED**.
 **Этап 9 OPTIONAL**. PWA **0–8.2 DONE**. **R11 CLOSED**. **R24 OPEN**.
 Архитектура утверждена **03.12.2026**. Матрица стека — **10.2.1**. Каркас — `STAGE_10_2_2_ANDROID_SCAFFOLD.md`.
 
@@ -143,15 +143,18 @@
 
 ---
 
-## 10.5 — Голосовой ввод и привычки
+## 10.5 — Голосовой ввод и привычки — DONE (06.12.2026)
 
 | | |
 |--|--|
 | **Цель** | Speech + parser parity + словарь привычек |
-| **Объём** | preview/confirm; секция привычек **свёрнута** по умолчанию; **число в заголовке**; поиск; edit/delete; clear с confirm; свернуть ≠ отключить распознавание |
+| **Объём** | preview/confirm; habits UI свёрнут + счётчик; search/edit/delete/clear; voice transfer; Long копейки |
 | **Зависимости** | 10.4 |
-| **Приёмка** | нет записи операции без подтверждения; habits UI критерии выше |
-| **Ограничение** | offline ASR не обещать |
+| **Принятая сборка** | Debug **0.1.19 (20)** · SHA-256 `AC175F4A22580A17B3569246D1B9FC8C2E7744FDFC8F88525000BB3FD38D0A62` |
+| **Отчёт** | `docs/android/STAGE_10_5_VOICE.md` |
+| **Приёмка** | Владелец Redmi **06.12.2026**. ASR/MIUI system beeps — out of acceptance scope by owner decision |
+| **Ограничения** | R24 OPEN; 16KB / instrumented / process-kill / extended 27 / offline ASR — **NOT TESTED** |
+| **R24** | **OPEN** |
 
 ---
 

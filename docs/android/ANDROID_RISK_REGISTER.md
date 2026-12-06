@@ -130,7 +130,7 @@
 - **Остаток:** runtime поведение на устройстве/эмуляторе с **PAGE_SIZE=16KB** — **NOT TESTED** (нет подходящего окружения; Redmi = 4KB).
 - **Меры:** при появлении 16KB test device/emulator — smoke open DB + self-check/instrumented; до 10.14 не закрывать R24 без этого доказательства; следить за обновлениями sqlcipher-android/NDK alignment.
 
-**Статус:** **OPEN**. После приёмки 10.4 (06.12.2026, Debug 0.1.17/18): 16KB runtime **не** снят. Instrumented 10.2.5–10.2.8 / process-kill mid-tx / полный ручной confirm extended 27 на устройстве — NOT TESTED. Не закрывать без runtime 16KB.
+**Статус:** **OPEN**. После приёмки 10.5 (06.12.2026, Debug 0.1.19/20): 16KB runtime **не** снят. Instrumented 10.2.5–10.2.8 / process-kill mid-tx / полный ручной confirm extended 27 — NOT TESTED. Не закрывать без runtime 16KB.
 
 ## R25. Scope cut
 

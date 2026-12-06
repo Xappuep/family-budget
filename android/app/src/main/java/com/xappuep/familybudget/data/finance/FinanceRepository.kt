@@ -20,6 +20,31 @@ class FinanceRepository(
 
     suspend fun insertAccount(entity: AccountEntity) = accounts.insert(entity)
 
+    suspend fun updateAccount(entity: AccountEntity) {
+        require(accounts.getById(entity.id) != null) { "unknown account id=${entity.id}" }
+        accounts.update(entity)
+    }
+
+    /**
+     * @return null on success, Russian error message on guard failure.
+     */
+    suspend fun deleteAccountById(id: String): String? {
+        val block =
+            AccountDeletePolicy.blockReason(
+                accountId = id,
+                accountCount = accounts.count(),
+                transactionAccountIds =
+                    transactions.getAll().map { it.accountId },
+                transferFromIds = transfers.getAll().map { it.fromAccountId },
+                transferToIds = transfers.getAll().map { it.toAccountId },
+                contributionAccountIds = contributions.getAll().map { it.accountId },
+            )
+        if (block != null) return AccountDeletePolicy.messageRu(block)
+        if (accounts.getById(id) == null) return "Счёт не найден."
+        accounts.deleteById(id)
+        return null
+    }
+
     suspend fun insertTransfer(entity: TransferEntity) {
         require(entity.fromAccountId != entity.toAccountId) {
             "transfer from/to must differ"
@@ -33,6 +58,26 @@ class FinanceRepository(
         transfers.insert(entity)
     }
 
+    suspend fun updateTransfer(entity: TransferEntity) {
+        require(entity.fromAccountId != entity.toAccountId) {
+            "transfer from/to must differ"
+        }
+        require(accounts.getById(entity.fromAccountId) != null) {
+            "unknown fromAccountId=${entity.fromAccountId}"
+        }
+        require(accounts.getById(entity.toAccountId) != null) {
+            "unknown toAccountId=${entity.toAccountId}"
+        }
+        require(transfers.getById(entity.id) != null) { "unknown transfer id=${entity.id}" }
+        transfers.update(entity)
+    }
+
+    suspend fun deleteTransferById(id: String): Boolean {
+        if (transfers.getById(id) == null) return false
+        transfers.deleteById(id)
+        return true
+    }
+
     suspend fun insertTransaction(entity: TransactionEntity) {
         require(entity.type == "income" || entity.type == "expense") {
             "invalid transaction type=${entity.type}"
@@ -43,11 +88,47 @@ class FinanceRepository(
         transactions.insert(entity)
     }
 
+    suspend fun updateTransaction(entity: TransactionEntity) {
+        require(entity.type == "income" || entity.type == "expense") {
+            "invalid transaction type=${entity.type}"
+        }
+        require(accounts.getById(entity.accountId) != null) {
+            "unknown accountId=${entity.accountId}"
+        }
+        require(transactions.getById(entity.id) != null) {
+            "unknown transaction id=${entity.id}"
+        }
+        transactions.update(entity)
+    }
+
+    suspend fun deleteTransactionById(id: String): Boolean {
+        if (transactions.getById(id) == null) return false
+        transactions.deleteById(id)
+        return true
+    }
+
     suspend fun insertGoal(entity: GoalEntity) {
         require(entity.type == "deposit" || entity.type == "credit") {
             "invalid goal type=${entity.type}"
         }
         goals.insert(entity)
+    }
+
+    suspend fun updateGoal(entity: GoalEntity) {
+        require(entity.type == "deposit" || entity.type == "credit") {
+            "invalid goal type=${entity.type}"
+        }
+        require(goals.getById(entity.id) != null) { "unknown goal id=${entity.id}" }
+        goals.update(entity)
+    }
+
+    suspend fun deleteGoalById(id: String): String? {
+        if (contributions.countForGoal(id) > 0) {
+            return "Сначала удалите взносы по цели."
+        }
+        if (goals.getById(id) == null) return "Цель не найдена."
+        goals.deleteById(id)
+        return null
     }
 
     suspend fun insertContribution(entity: ContributionEntity) {
@@ -58,6 +139,25 @@ class FinanceRepository(
             "unknown accountId=${entity.accountId}"
         }
         contributions.insert(entity)
+    }
+
+    suspend fun updateContribution(entity: ContributionEntity) {
+        require(goals.getById(entity.goalId) != null) {
+            "unknown goalId=${entity.goalId}"
+        }
+        require(accounts.getById(entity.accountId) != null) {
+            "unknown accountId=${entity.accountId}"
+        }
+        require(contributions.getById(entity.id) != null) {
+            "unknown contribution id=${entity.id}"
+        }
+        contributions.update(entity)
+    }
+
+    suspend fun deleteContributionById(id: String): Boolean {
+        if (contributions.getById(id) == null) return false
+        contributions.deleteById(id)
+        return true
     }
 
     suspend fun insertVoiceHabit(entity: VoiceHabitEntity) = voiceHabits.insert(entity)
@@ -99,6 +199,19 @@ class FinanceRepository(
     suspend fun getAllGoals() = goals.getAll()
 
     suspend fun getAllContributions() = contributions.getAll()
+
+    /**
+     * Wipe finance tables only. Keeps voice_habits, storage_probe controls, DEK, theme.
+     */
+    suspend fun clearFinanceTablesOnly() {
+        db.withTransaction {
+            contributions.deleteAll()
+            transfers.deleteAll()
+            transactions.deleteAll()
+            goals.deleteAll()
+            accounts.deleteAll()
+        }
+    }
 
     /**
      * Atomic replace of finance + voice habits for **isolated synthetic** import only.

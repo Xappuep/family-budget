@@ -2,6 +2,7 @@ package com.xappuep.familybudget.data.importdata
 
 import android.content.Context
 import android.net.Uri
+import com.xappuep.familybudget.data.finance.DebugFinancePrefs
 import com.xappuep.familybudget.data.finance.FinanceRepository
 import com.xappuep.familybudget.data.secure.DatabaseKeyManager
 import com.xappuep.familybudget.data.secure.DekContainerStore
@@ -42,6 +43,9 @@ class ImportWizardService(
 
     @Volatile
     private var synthAlias: String? = null
+
+    @Volatile
+    private var synthNamespace: String? = null
 
     data class Session(
         val id: String,
@@ -184,6 +188,119 @@ class ImportWizardService(
             synthSnapshotLocked().hasAny
         }
 
+    /** Product UI / Debug synth mode: active isolated finance repository, if any. */
+    suspend fun synthFinanceRepositoryOrNull(): FinanceRepository? =
+        mutex.withLock {
+            synthProvider?.financeRepositoryOrNull()
+        }
+
+    /** Currently open synth namespace, if any (in-memory handle). */
+    fun currentSynthNamespace(): String? = synthNamespace
+
+    /**
+     * Open or create EncryptedDatabaseProvider with a FIXED namespace/alias so product-UI
+     * synth survives process death. Reuses existing disk files; never wipes on open.
+     */
+    suspend fun ensureOpenPersistentSynth(
+        namespace: String = DebugFinancePrefs.DEFAULT_SYNTH_NAMESPACE,
+        alias: String = DebugFinancePrefs.DEFAULT_SYNTH_ALIAS,
+    ): Boolean =
+        withContext(Dispatchers.IO) {
+            mutex.withLock {
+                ensureOpenPersistentSynthLocked(namespace, alias)
+            }
+        }
+
+    private suspend fun ensureOpenPersistentSynthLocked(
+        namespace: String,
+        alias: String,
+    ): Boolean {
+        if (synthProvider != null &&
+            synthPaths != null &&
+            synthNamespace == namespace
+        ) {
+            return try {
+                if (synthProvider?.isAvailable() != true) {
+                    synthProvider?.open()
+                }
+                synthProvider?.isAvailable() == true
+            } catch (_: Throwable) {
+                false
+            }
+        }
+        if (synthProvider != null && synthNamespace != namespace) {
+            // Switch handle without deleting previous disk files (orphans stay until wipe).
+            runCatching { synthProvider?.close() }
+            synthProvider = null
+            synthPaths = null
+            synthAlias = null
+            synthNamespace = null
+        }
+        return try {
+            val paths = SecureStoragePaths(context, testNamespace = namespace)
+            ImportReplacePolicy.requireSyntheticIsolated(paths)
+            val protector = KeystoreAesGcmProtector(alias = alias)
+            val store = DekContainerStore(paths)
+            val keys = DatabaseKeyManager(paths, protector, store)
+            val provider =
+                EncryptedDatabaseProvider(
+                    context = context,
+                    paths = paths,
+                    protector = protector,
+                    containerStore = store,
+                    keyManager = keys,
+                )
+            // Reuses existing DEK/DB files for this namespace when present (no wipe).
+            provider.open()
+            provider.withDatabase {
+                it.storageProbeDao().upsert(
+                    StorageProbeEntity(
+                        "wiz-probe",
+                        "WIZ",
+                        "synth",
+                        System.currentTimeMillis(),
+                    ),
+                )
+            }
+            synthProvider = provider
+            synthPaths = paths
+            synthAlias = alias
+            synthNamespace = namespace
+            provider.isAvailable()
+        } catch (_: Throwable) {
+            false
+        }
+    }
+
+    /**
+     * Debug helper: validate + confirm + write [bytes] into isolated synth DB in one call.
+     * Production DB is never written. Returns write report.
+     * Uses the stable [DebugFinancePrefs.DEFAULT_SYNTH_NAMESPACE] when opening a new DB.
+     */
+    suspend fun debugImportBytes(
+        bytes: ByteArray,
+        displayName: String,
+        preferPersistentNamespace: Boolean = true,
+    ): ImportTransferReport {
+        // Do not call ensureOpenPersistentSynth() here — executeConfirmedImport already
+        // opens the stable namespace under the same mutex (non-reentrant).
+        val preview =
+            loadAndValidateBytes(bytes, displayName).getOrElse {
+                return rejectedReport(
+                    (it as? ImportPolicyException)?.messageRu
+                        ?: it.message
+                        ?: "Ошибка проверки файла.",
+                )
+            }
+        if (!markImportConfirmed(preview.contentFingerprint)) {
+            return rejectedReport("Не удалось подтвердить импорт.")
+        }
+        if (needsClearHabitsConfirmation()) {
+            markClearHabitsConfirmed(preview.contentFingerprint)
+        }
+        return executeConfirmedImport(preferPersistentNamespace = preferPersistentNamespace)
+    }
+
     private suspend fun synthSnapshotLocked(): SynthSnap {
         val provider = synthProvider ?: return SynthSnap(0, 0, false)
         val finance = provider.financeRepositoryOrNull() ?: return SynthSnap(0, 0, false)
@@ -199,7 +316,9 @@ class ImportWizardService(
         val hasAny: Boolean,
     )
 
-    suspend fun executeConfirmedImport(): ImportTransferReport =
+    suspend fun executeConfirmedImport(
+        preferPersistentNamespace: Boolean = true,
+    ): ImportTransferReport =
         withContext(Dispatchers.IO) {
             mutex.withLock {
                 if (!importing.compareAndSet(false, true)) {
@@ -245,6 +364,18 @@ class ImportWizardService(
                         paths = synthPaths!!
                         provider = synthProvider!!
                         ImportReplacePolicy.requireSyntheticIsolated(paths)
+                    } else if (preferPersistentNamespace) {
+                        if (!ensureOpenPersistentSynthLocked(
+                                DebugFinancePrefs.DEFAULT_SYNTH_NAMESPACE,
+                                DebugFinancePrefs.DEFAULT_SYNTH_ALIAS,
+                            )
+                        ) {
+                            return@withLock rejectedReport(
+                                "Защищённое тестовое хранилище недоступно.",
+                            )
+                        }
+                        paths = synthPaths!!
+                        provider = synthProvider!!
                     } else {
                         val ns = "wiz_${UUID.randomUUID().toString().replace("-", "").take(16)}"
                         val alias = "fb_wiz_$ns"
@@ -275,6 +406,7 @@ class ImportWizardService(
                         synthProvider = provider
                         synthPaths = paths
                         synthAlias = alias
+                        synthNamespace = ns
                     }
 
                     val finance =
@@ -415,6 +547,7 @@ class ImportWizardService(
         synthProvider = null
         synthPaths = null
         synthAlias = null
+        synthNamespace = null
         runCatching { provider?.close() }
         runCatching { paths?.dekContainerFile?.parentFile?.deleteRecursively() }
         if (alias != null) {

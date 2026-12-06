@@ -5,4 +5,6 @@ enum class AppDestination {
     OPERATIONS,
     GOALS,
     MORE,
+    ACCOUNTS,
+    TRANSFERS,
 }

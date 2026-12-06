@@ -96,8 +96,8 @@ android/
 | Данные | Где |
 |--------|-----|
 | Финансы | Room + SQLCipher CE |
-| Voice habits | отдельная таблица Room (в той же зашифрованной БД) |
-| Theme / UI | DataStore |
+| Voice habits | отдельная таблица Room (в той же зашифрованной БД); UI/ASR — этап **10.5** |
+| Theme / UI | DataStore; main finance Compose UI — этап **10.4 DONE** (06.12.2026) |
 | Installation ID / license proofs | app-private; не в Auto Backup |
 | Ключ рабочей БД | генерируется на устройстве; защищается Android Keystore; **не** в исходниках / логах / APK |
 

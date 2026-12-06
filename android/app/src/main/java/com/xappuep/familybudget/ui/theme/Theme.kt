@@ -7,30 +7,59 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 import com.xappuep.familybudget.data.preferences.ThemeMode
 
 private val LightColors =
     lightColorScheme(
-        primary = GreenPrimaryLight,
-        onPrimary = GreenOnPrimaryLight,
-        secondary = GreenSecondaryLight,
+        primary = TealPrimary,
+        onPrimary = Color.White,
+        primaryContainer = Color(0xFFCCFBF1),
+        onPrimaryContainer = Color(0xFF134E4A),
+        secondary = Color(0xFF0F766E),
+        onSecondary = Color.White,
+        secondaryContainer = Color(0xFFCCFBF1),
+        onSecondaryContainer = Color(0xFF134E4A),
+        tertiary = SavingsAmber,
+        onTertiary = Color(0xFF422006),
+        tertiaryContainer = Color(0xFFFEF3C7),
+        onTertiaryContainer = Color(0xFF78350F),
+        background = BgLight,
+        onBackground = OnLight,
         surface = SurfaceLight,
-        onSurface = OnSurfaceLight,
-        background = SurfaceLight,
-        onBackground = OnSurfaceLight,
+        onSurface = OnLight,
+        surfaceVariant = Color(0xFFE2E8F0),
+        onSurfaceVariant = OnLightMuted,
+        outline = Color(0xFF94A3B8),
+        error = ExpenseRed,
+        onError = Color.White,
     )
 
 private val DarkColors =
     darkColorScheme(
-        primary = GreenPrimaryDark,
-        onPrimary = GreenOnPrimaryDark,
-        secondary = GreenSecondaryDark,
+        primary = TealPrimaryDark,
+        onPrimary = TealOnPrimary,
+        primaryContainer = TealContainer,
+        onPrimaryContainer = OnTealContainer,
+        secondary = TealPrimary,
+        onSecondary = TealOnPrimary,
+        secondaryContainer = TealContainer,
+        onSecondaryContainer = OnTealContainer,
+        tertiary = SavingsAmber,
+        onTertiary = Color(0xFF422006),
+        tertiaryContainer = Color(0xFF78350F),
+        onTertiaryContainer = Color(0xFFFEF3C7),
+        background = BgDark,
+        onBackground = OnDark,
         surface = SurfaceDark,
-        onSurface = OnSurfaceDark,
-        background = SurfaceDark,
-        onBackground = OnSurfaceDark,
+        onSurface = OnDark,
+        surfaceVariant = CardDark,
+        onSurfaceVariant = OnDarkMuted,
+        outline = Color(0xFF64748B),
+        error = ExpenseRed,
+        onError = Color.White,
     )
 
 @Composable

@@ -1,6 +1,7 @@
 package com.xappuep.familybudget
 
 import android.app.Application
+import com.xappuep.familybudget.data.finance.FinanceWorkspace
 import com.xappuep.familybudget.data.importdata.ImportWizardService
 import com.xappuep.familybudget.data.preferences.ThemePreferencesRepository
 import com.xappuep.familybudget.data.secure.EncryptedDatabaseProvider
@@ -27,6 +28,9 @@ class FamilyBudgetApp : Application() {
     lateinit var importWizardService: ImportWizardService
         private set
 
+    lateinit var financeWorkspace: FinanceWorkspace
+        private set
+
     private val _storageStatus = MutableStateFlow<StorageUiStatus>(StorageUiStatus.Initializing)
     val storageStatus: StateFlow<StorageUiStatus> = _storageStatus.asStateFlow()
 
@@ -36,6 +40,7 @@ class FamilyBudgetApp : Application() {
         val provider = EncryptedDatabaseProvider(this)
         secureStorage = provider
         importWizardService = ImportWizardService(this, secureStorage)
+        financeWorkspace = FinanceWorkspace(secureStorage, importWizardService, this)
         appScope.launch { openStorage(provider) }
     }
 
@@ -48,6 +53,8 @@ class FamilyBudgetApp : Application() {
         _storageStatus.value = StorageUiStatus.Initializing
         try {
             provider.open()
+            // Debug only: reattach stable synth DB if prefs say DEBUG_SYNTH (no fixture reload).
+            runCatching { financeWorkspace.restorePersistedModeIfNeeded() }
             _storageStatus.value =
                 StorageUiStatus.Ready(
                     cipherVersion = provider.cipherVersionOrNull().orEmpty(),
